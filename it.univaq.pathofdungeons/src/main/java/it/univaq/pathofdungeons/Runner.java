@@ -1,4 +1,4 @@
-package change.it;
+package it.univaq.pathofdungeons;
 
 public class Runner {
 

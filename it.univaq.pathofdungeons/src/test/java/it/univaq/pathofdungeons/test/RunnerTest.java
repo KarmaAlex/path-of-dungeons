@@ -1,11 +1,11 @@
-package change.it.test;
+package it.univaq.pathofdungeons.test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import change.it.Runner;
+import it.univaq.pathofdungeons.Runner;
 
 class RunnerTest {
 	
