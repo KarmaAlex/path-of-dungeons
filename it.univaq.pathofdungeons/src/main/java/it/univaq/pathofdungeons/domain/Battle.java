@@ -2,6 +2,8 @@ package it.univaq.pathofdungeons.domain;
 
 import java.util.LinkedList;
 
+import it.univaq.pathofdungeons.domain.entity.Entity;
+
 public class Battle {
     private LinkedList<Entity> battlers;
     private int turns;

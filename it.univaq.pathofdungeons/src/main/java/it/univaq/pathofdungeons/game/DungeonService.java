@@ -1,6 +1,6 @@
 package it.univaq.pathofdungeons.game;
 
-import it.univaq.pathofdungeons.domain.Room;
+import it.univaq.pathofdungeons.domain.dungeon.Room;
 
 public interface DungeonService {
     Room populateDungeon();

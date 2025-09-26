@@ -1,7 +1,7 @@
 package it.univaq.pathofdungeons.game.impl;
 
+import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.game.Effect;
-import it.univaq.pathofdungeons.domain.Entity;
 
 public class Burn extends Effect{
     private static final int BURN_DAMAGE = 10;

@@ -1,4 +1,4 @@
-package it.univaq.pathofdungeons.domain;
+package it.univaq.pathofdungeons.domain.entity;
 
 import java.util.LinkedList;
 

@@ -1,7 +1,7 @@
 package it.univaq.pathofdungeons.game.impl;
 
+import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.game.EntityService;
-import it.univaq.pathofdungeons.domain.Entity;
 
 public class PlayerServiceImpl implements EntityService{
     public void attack(Entity source, Entity target){}

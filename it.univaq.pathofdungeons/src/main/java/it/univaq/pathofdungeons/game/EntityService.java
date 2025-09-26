@@ -1,6 +1,6 @@
 package it.univaq.pathofdungeons.game;
 
-import it.univaq.pathofdungeons.domain.Entity;
+import it.univaq.pathofdungeons.domain.entity.Entity;
 
 public interface EntityService {
     void attack(Entity source, Entity target);
