@@ -4,15 +4,19 @@ package it.univaq.pathofdungeons.domain.dungeon;
  * Enumerator that represents the possible directions that can be taken when moving from (or generating) a room
  */
 public enum DungeonDirections {
-    LEFT(0),
-    RIGHT(1),
-    UP(2),
-    DOWN(3);
+    LEFT(0, -1, 0),
+    RIGHT(1, 1, 0),
+    UP(2, 0, -1),
+    DOWN(3, 0, 1);
 
     private final int index;
+    private final int offsetX;
+    private final int offsetY;
 
-    private DungeonDirections(int index){
+    private DungeonDirections(int index, int offsetX, int offsetY){
         this.index = index;
+        this.offsetX = offsetX;
+        this.offsetY = offsetY;
     }
 
     /**
@@ -20,6 +24,9 @@ public enum DungeonDirections {
      * @return the index of the corresponding entry
      */
     public int index(){ return this.index; }
+
+    public int offsetX(){ return this.offsetX; }
+    public int offsetY(){ return this.offsetY; }
 
     /**
      * Static method to get an entry given a numerical index

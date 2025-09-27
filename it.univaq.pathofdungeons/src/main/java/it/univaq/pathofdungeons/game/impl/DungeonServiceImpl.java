@@ -9,50 +9,63 @@ import it.univaq.pathofdungeons.domain.dungeon.DungeonCoords;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonDirections;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonGrid;
 import it.univaq.pathofdungeons.domain.dungeon.Room;
-import it.univaq.pathofdungeons.domain.dungeon.StartingRoom;
 
 public class DungeonServiceImpl {
 
     private static final int DOOR_GEN_CHANCE_PERC = 50;
-    private static final int ROOM_GEN_CHANCE_PERC = 30;
+    private static final int ROOM_GEN_CHANCE_PERC = 70;
 
     public Dungeon populateDungeon(int size){
-        Room startingRoom = new StartingRoom();
-        //TODO: copy rooms into a grid to check room adjacency after generation
+        Room startingRoom = new Room();
         DungeonGrid grid = new DungeonGrid();
         Room currentRoom = startingRoom;
         int numRooms = 1;
         Random rand = new Random();
+        DungeonCoords currentCoords = new DungeonCoords(0,0);
 
-        grid.add(new DungeonCoords(0, 0), currentRoom);
+        grid.add(currentCoords, currentRoom);
         //Used for traversing dungeon rooms breadth-first
-        LinkedList<Room> toCheck = new LinkedList<>();
-        toCheck.add(currentRoom);
+        LinkedList<DungeonCoords> toCheck = new LinkedList<>();
+        toCheck.add(currentCoords);
 
-        while(numRooms < size || toCheck.size() > 0){
+        while(numRooms < size){
+            if(toCheck.size() > 0) currentCoords = toCheck.removeFirst();
+            //TODO: Fix occasional errors here
+            currentRoom = grid.get(currentCoords);
             ArrayList<Room> adjacent = currentRoom.getAdjacent();
-            for(DungeonDirections d: DungeonDirections.values()){
-                if(adjacent.get(d.index()) == null){
-                    Room adj = grid.getAdj(d, currentRoom);
+            for(DungeonDirections dir: DungeonDirections.values()){
+                int oldWidth = grid.getWidth();
+                int oldHeight = grid.getHeight();
+                if(adjacent.get(dir.index()) == null){
+                    Room adj = grid.getAdj(dir, currentCoords);
                     if(adj == null){
                         Room tempRoom = generateRoom();
                         if(tempRoom != null){
-                            currentRoom.setRoom(d, tempRoom);
-                            toCheck.add(tempRoom);
-                            grid.add(d, tempRoom, currentRoom);
+                            currentRoom.setRoom(dir, tempRoom);
+                            tempRoom.setRoom(DungeonDirections.fromIndex(dir.getOpposite()), currentRoom);
+                            grid.add(dir, tempRoom, currentCoords);
+                            // If adding rooms left or above and array is shifted the room coords need to be updated
+                            if((dir == DungeonDirections.LEFT && oldWidth != grid.getWidth()) || (dir == DungeonDirections.UP && oldHeight != grid.getHeight())){
+                                currentCoords = DungeonCoords.move(currentCoords, DungeonDirections.fromIndex(dir.getOpposite()));
+                                for(int i = 0; i < toCheck.size(); i++){
+                                    toCheck.set(i, DungeonCoords.move(toCheck.get(i), DungeonDirections.fromIndex(dir.getOpposite())));
+                                }
+                            }
+                            toCheck.add(DungeonCoords.move(currentCoords, dir));
+                            numRooms++;
                         }
                     }
                     else if(rand.nextInt(100) < DOOR_GEN_CHANCE_PERC) {
-                        currentRoom.setRoom(d, adj);
-                        adj.setRoom(DungeonDirections.fromIndex(d.getOpposite()), currentRoom);
+                        currentRoom.setRoom(dir, adj);
+                        adj.setRoom(DungeonDirections.fromIndex(dir.getOpposite()), currentRoom);
                     }
                 }
                 // Add a connection to the adjacent room if it doesn't already exist with a 50% chance
-                else if(currentRoom.getRoom(d).getRoom(DungeonDirections.fromIndex(d.getOpposite())) != currentRoom){
-                    if(rand.nextInt(100) < DOOR_GEN_CHANCE_PERC) currentRoom.getRoom(d).setRoom(DungeonDirections.fromIndex(d.getOpposite()), currentRoom);
+                else if(currentRoom.getRoom(dir).getRoom(DungeonDirections.fromIndex(dir.getOpposite())) != currentRoom){
+                    if(rand.nextInt(100) < DOOR_GEN_CHANCE_PERC) currentRoom.getRoom(dir).setRoom(DungeonDirections.fromIndex(dir.getOpposite()), currentRoom);
                 }
+                if (numRooms >= size) break;
             }
-            currentRoom = toCheck.removeFirst();
         }
         //TODO: Make the last added room the boss room
         return new Dungeon(startingRoom, grid);

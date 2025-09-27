@@ -15,6 +15,9 @@ public class Room {
     public Room(){
         items = new LinkedList<>();
         adjacent = new ArrayList<>(DungeonDirections.values().length);
+        for(DungeonDirections d: DungeonDirections.values()){
+            adjacent.add(null);
+        }
     }
 
     public Room getRoom(DungeonDirections index){ return this.adjacent.get(index.index()); }

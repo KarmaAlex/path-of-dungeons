@@ -30,8 +30,7 @@ public class DungeonGrid {
         
     }
 
-    public Room getAdj(DungeonDirections dir, Room source){
-        DungeonCoords coords = this.find(source);
+    public Room getAdj(DungeonDirections dir, DungeonCoords coords){
         if(coords == null) return null;
         try{
             switch (dir) {
@@ -62,6 +61,12 @@ public class DungeonGrid {
             grid.get(coords.getX());
         } catch(IndexOutOfBoundsException e){
             this.extendCols(coords.getX());
+        }
+        try{
+            grid.get(coords.getX()).set(coords.getY(), room);
+        } catch(IndexOutOfBoundsException e){
+            this.extendRow(coords.getX(), coords.getY());
+            grid.get(coords.getX()).set(coords.getY(), room);
         }
         return true;
     }
@@ -119,12 +124,13 @@ public class DungeonGrid {
         return true;
     }
 
+    // Currently not needed but may be later
     /**
      * Finds a room and returs its coordinates
      * @param room Room object to find in the grid
      * @return DungeonCoords object containing the position of the room if found, null otherwise
      */
-    private DungeonCoords find(Room room){
+    /* private DungeonCoords find(Room room){
         if(room == null) return null;
         try{
             for(int i = 0; i < grid.size(); i++){
@@ -137,18 +143,17 @@ public class DungeonGrid {
             return null;
         }
         return null;
-    }
+    } */
 
     /**
      * Directional version of the add function, attempts to add a room adjacent to the source room
      * in the specified direction
      * @param dir Direction to add the room in
      * @param room Room to be added
-     * @param source Room that serves as the starting point
+     * @param coords DungeonCoords representing the position of the source room
      * @return true if addition is successful, false otherwise
      */
-    public boolean add(DungeonDirections dir, Room room, Room source){
-        DungeonCoords coords = find(source);
+    public boolean add(DungeonDirections dir, Room room, DungeonCoords coords){
         if(coords == null) return false;
         switch(dir){
             case LEFT:
@@ -157,10 +162,15 @@ public class DungeonGrid {
                     extendRow(0, coords.getY());
                     grid.get(0).set(coords.getY(), room);
                 }
-                else grid.get(coords.getX() - 1).set(coords.getY(), room);
+                else{
+                    extendRow(coords.getX() - 1, coords.getY());
+                    grid.get(coords.getX() - 1).set(coords.getY(), room);
+                }
                 break;
             case RIGHT:
-                if(grid.get(coords.getX() + 1) == null) grid.add(new ArrayList<>());
+                if(coords.getX() + 1 == grid.size()){
+                    grid.add(new ArrayList<>());
+                }
                 this.extendRow(coords.getX() + 1, coords.getY());
                 grid.get(coords.getX() + 1).set(coords.getY(), room);
                 break;

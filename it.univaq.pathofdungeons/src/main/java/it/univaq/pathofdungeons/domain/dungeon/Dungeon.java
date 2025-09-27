@@ -9,20 +9,55 @@ public class Dungeon {
         this.grid = dg;
     }
 
+    public Room getStartingRoom(){ return this.startingRoom; }
+
     @Override
     public String toString(){
         StringBuilder sb = new StringBuilder();
-        String[][] out = new String[grid.getWidth()][grid.getHeight()];
+        String[][] out = new String[grid.getWidth() * 2][grid.getHeight() * 2];
+
+        for(int i = 0; i < out.length; i += 2){
+            for(int j = 0; j < out[i].length; j += 2){
+                Room currentRoom = grid.get(new DungeonCoords(i/2, j/2));
+                if(currentRoom != null){
+                    out[i][j] = currentRoom.icon;
+                    for(DungeonDirections d: DungeonDirections.values()){
+                        if(currentRoom.getRoom(d) != null){
+                            out[i + d.offsetX()][j + d.offsetY()] = "-";
+                        }
+                        else{
+                            try{
+                                if(out[i + d.offsetX()][j + d.offsetY()] == null) out[i + d.offsetX()][j + d.offsetY()] = " ";
+                            } catch(IndexOutOfBoundsException e){
+                                continue;
+                            }
+                        }
+                    }
+                }
+                else {
+                    out[i][j] = " ";
+                    for(DungeonDirections d: DungeonDirections.values()){
+                        try{
+                            if(out[i + d.offsetX()][j + d.offsetY()] == null) out[i + d.offsetX()][j + d.offsetY()] = " ";
+                        } catch(IndexOutOfBoundsException e){
+                            continue;
+                        }
+                    }
+                }
+            }
+        }
+
+        for(int i = 1; i < out.length; i += 2){
+            for(int j = 0; j < out[i].length; j++){
+                if(out[i][j] == null) out[i][j] = " ";
+            }
+        }
 
         for(int i = 0; i < out.length; i++){
             for(int j = 0; j < out[i].length; j++){
-                try{
-                    if(grid.get(new DungeonCoords(i, j)) != null) out[i][j] = grid.get(new DungeonCoords(i, j)).icon;
-                    else out[i][j] = " ";
-                } catch(IndexOutOfBoundsException e){
-                    out[i][j] = " ";
-                }
+                sb.append(out[i][j]);
             }
+            sb.append("\n");
         }
 
         return sb.toString();
