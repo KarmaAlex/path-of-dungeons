@@ -1,5 +1,8 @@
 package it.univaq.pathofdungeons.domain.dungeon;
 
+/**
+ * Enumerator that represents the possible sizes of the dungeon
+ */
 public enum DungeonSizes {
     SMALL(30),
     MEDIUM(50),

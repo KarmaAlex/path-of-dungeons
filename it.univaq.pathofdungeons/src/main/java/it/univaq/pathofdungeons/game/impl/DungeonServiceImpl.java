@@ -8,6 +8,7 @@ import it.univaq.pathofdungeons.domain.dungeon.Dungeon;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonCoords;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonDirections;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonGrid;
+import it.univaq.pathofdungeons.domain.dungeon.DungeonSizes;
 import it.univaq.pathofdungeons.domain.dungeon.Room;
 
 public class DungeonServiceImpl {
@@ -15,7 +16,15 @@ public class DungeonServiceImpl {
     private static final int DOOR_GEN_CHANCE_PERC = 30;
     private static final int ROOM_GEN_CHANCE_PERC = 60;
 
-    public Dungeon populateDungeon(int size){
+    /**
+     * Generates a dungeon of a given size by adding rooms to its map randomly. This happens by exploring
+     * existing room using a Breadth-First search and randomly adding adjacent rooms. Connections between
+     * rooms are also randomly added if two disconnected rooms are adjacent.
+     * @param size Desired size of the dungeon as a DungeonSizes object
+     * @return New Dungeon containing the starting room and a grid representation of the map
+     */
+    public Dungeon populateDungeon(DungeonSizes s){
+        int size = s.size();
         Room startingRoom = new Room();
         DungeonGrid grid = new DungeonGrid();
         Room currentRoom = startingRoom;
@@ -88,6 +97,10 @@ public class DungeonServiceImpl {
         return new Dungeon(startingRoom, grid);
     }
 
+    /**
+     * Has a chance to return a random room chosen using a weighted random function
+     * @return A new instance of a randomly chosen room type
+     */
     private Room generateRoom(){
         //TODO: Implement this
         Random rand = new Random();

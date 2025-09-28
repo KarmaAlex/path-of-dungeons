@@ -30,6 +30,12 @@ public class DungeonGrid {
         
     }
 
+    /**
+     * Returns the room adjacent to the one in the given coordinates and given direction
+     * @param dir Direction to check adjacency in
+     * @param coords Room to check adjacency from
+     * @return The adjacent room, null otherwise
+     */
     public Room getAdj(DungeonDirections dir, DungeonCoords coords){
         if(coords == null) return null;
         try{
