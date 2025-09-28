@@ -3,6 +3,7 @@ package it.univaq.pathofdungeons.test;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
 
 import it.univaq.pathofdungeons.Runner;
@@ -29,11 +30,21 @@ class RunnerTest {
 		return true;
 	}
 
+	@RepeatedTest(value = 100)
+	void testDungeonMapRepeated(){
+		DungeonServiceImpl ds = new DungeonServiceImpl();
+		Dungeon dungeon = ds.populateDungeon(DungeonSizes.EXTRA_LARGE.size());
+		assertTrue(true);
+	}
+
 	@Test
 	void testDungeonMap(){
+		long startTime = System.currentTimeMillis();
 		DungeonServiceImpl ds = new DungeonServiceImpl();
-		Dungeon dungeon = ds.populateDungeon(DungeonSizes.SMALL.size());
+		Dungeon dungeon = ds.populateDungeon(DungeonSizes.LARGE.size());
+		long endTime = System.currentTimeMillis();
 		System.out.println(dungeon);
+		System.out.println("Execution time: " + (endTime - startTime) + "ms");
 		assertTrue(true);
 	}
 

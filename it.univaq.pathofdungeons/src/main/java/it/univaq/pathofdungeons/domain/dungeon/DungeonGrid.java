@@ -175,9 +175,8 @@ public class DungeonGrid {
                 grid.get(coords.getX() + 1).set(coords.getY(), room);
                 break;
             case UP:
-                // Check if there is a place to put the room in
-                if(this.get(new DungeonCoords(coords.getX(), coords.getY() - 1)) == null){
-                    //If adding a room on top of one that is at the topmost edge expand all rows by one
+                // If attempting to put a room out of bounds shift all other rooms down by 1
+                if(coords.getY() == 0){
                     for(ArrayList<Room> ar: grid){
                         ar.add(0, null);
                     }

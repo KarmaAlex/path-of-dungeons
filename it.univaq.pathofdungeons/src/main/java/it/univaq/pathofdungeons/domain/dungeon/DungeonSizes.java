@@ -3,7 +3,8 @@ package it.univaq.pathofdungeons.domain.dungeon;
 public enum DungeonSizes {
     SMALL(30),
     MEDIUM(50),
-    LARGE(100);
+    LARGE(100),
+    EXTRA_LARGE(5000);
 
     private int size;
 
