@@ -1,5 +1,6 @@
 package it.univaq.pathofdungeons.domain.entity;
 
+import java.util.HashMap;
 import java.util.LinkedList;
 
 import it.univaq.pathofdungeons.game.EntityService;
@@ -8,90 +9,35 @@ import it.univaq.pathofdungeons.game.Effect;
 public abstract class Entity {
     protected String name;
 
-    protected int health;
-    protected int healthRegen;
-    protected int mana;
-    protected int manaRegen;
-    protected int physAttack;
-    protected int magicAttack;
-    protected int critChance;
-    protected int spellCritChance;
-    protected int physDefence;
-    protected int magicDefence;
-    protected int speed;
-    protected int moveDistance;
+    protected HashMap<EntityStats, Integer> stats;
     
-    protected LinkedList<Effect> onHitEffects = new LinkedList<>();
-    protected LinkedList<Effect> turnEndEffects = new LinkedList<>();
+    protected LinkedList<Effect> onHitEffects;
+    protected LinkedList<Effect> turnEndEffects;
 
     protected EntityService characterService;
 
-    public Entity(String name, int health, int healthRegen, int mana, int manaRegen, int physAttack, int magicAttack, int critChance, int spellCritChance, int physDefence, int magicDefence, int speed, int moveDistance, EntityService characterService){
+    public Entity(String name, EntityService characterService){
         this.name = name;
-        this.health = health;
-        this.healthRegen = healthRegen;
-        this.mana = mana;
-        this.manaRegen = manaRegen;
-        this.physAttack = physAttack;
-        this.magicAttack = magicAttack;
-        this.critChance = critChance;
-        this.spellCritChance = spellCritChance;
-        this.physDefence = physDefence;
-        this.magicDefence = magicDefence;
-        this.speed = speed;
-        this.moveDistance = moveDistance;
         this.characterService = characterService;
+        onHitEffects = new LinkedList<>();
+        turnEndEffects = new LinkedList<>();
     }
 
     public String getName() { return name; }
 
-    public int getHealth() { return health; }
+    public void updateStat(EntityStats stat, int amount){
+        if(stat == EntityStats.HEALTH) updateHealth(amount);
+        else if(stat == EntityStats.MANA) updateMana(amount); 
+        else this.stats.put(stat, this.stats.get(stat) + amount);
+    }
 
-    public void updateHealth(int amount) { this.health = Math.max(this.health - amount, 0); }
+    public int getStat(EntityStats stat){
+        return stats.get(stat);
+    }
 
-    public int getHealthRegen() { return healthRegen; }
+    private void updateHealth(int amount){ this.stats.put(EntityStats.HEALTH, Math.min(Math.max(this.stats.get(EntityStats.HEALTH) + amount, 0), this.stats.get(EntityStats.MAXHEALTH))); }
 
-    public void setHealthRegen(int healthRegen) { this.healthRegen = healthRegen; }
-
-    public int getMana() { return mana; }
-
-    public void setMana(int mana) { this.mana = mana; }
-
-    public int getManaRegen() { return manaRegen; }
-
-    public void setManaRegen(int manaRegen) { this.manaRegen = manaRegen; }
-
-    public int getPhysAttack() { return physAttack; }
-
-    public void setPhysAttack(int physAttack) { this.physAttack = physAttack; }
-
-    public int getMagicAttack() { return magicAttack; }
-
-    public void setMagicAttack(int magicAttack) { this.magicAttack = magicAttack; }
-
-    public int getCritChance() { return critChance; }
-
-    public void setCritChance(int critChance) { this.critChance = critChance; }
-
-    public int getSpellCritChance() { return spellCritChance; }
-
-    public void setSpellCritChance(int spellCritChance) { this.spellCritChance = spellCritChance; }
-
-    public int getPhysDefence() { return physDefence; }
-
-    public void setPhysDefence(int physDefence) { this.physDefence = physDefence; }
-
-    public int getMagicDefence() { return magicDefence; }
-
-    public void setMagicDefence(int magicDefence) { this.magicDefence = magicDefence; }
-
-    public int getSpeed() { return speed; }
-
-    public void setSpeed(int speed) { this.speed = speed; }
-
-    public int getMoveDistance() { return moveDistance; }
-
-    public void setMoveDistance(int moveDistance) { this.moveDistance = moveDistance; }
+    private void updateMana(int amount){ this.stats.put(EntityStats.MANA, Math.min(Math.max(this.stats.get(EntityStats.MANA) + amount, 0), this.stats.get(EntityStats.MAXMANA))); }
 
     public LinkedList<Effect> getOnHitEffects() { return new LinkedList<>(onHitEffects); }
 

@@ -2,21 +2,24 @@ package it.univaq.pathofdungeons.domain;
 
 import java.util.LinkedList;
 
+import it.univaq.pathofdungeons.domain.entity.Enemy;
 import it.univaq.pathofdungeons.domain.entity.Entity;
+import it.univaq.pathofdungeons.domain.entity.Player;
 
 public class Battle {
-    private LinkedList<Entity> battlers;
+    private LinkedList<Player> players;
+    private LinkedList<Enemy> enemies;
     private int turns;
 
     public Battle(LinkedList<Entity> players, LinkedList<Entity> enemies){
         turns = 0;
-        battlers = new LinkedList<>(players);
-        battlers.addAll(enemies);
+        players = new LinkedList<>(players);
+        enemies = new LinkedList<>(enemies);
     }
 
-    public int getTurns(){ return turns; }
-    public void addTurn(){ turns++; }
-    public LinkedList<Entity> getBattlers(){ return new LinkedList<>(battlers); }
-    public void addBattler(Entity character){ battlers.add(character); }
-    public void removeBattler(Entity character){ battlers.remove(character); }
+    public int getTurns(){ return this.turns; }
+    public void addTurn(){ this.turns++; }
+    public void removePlayer(Player player){ this.players.remove(player); }
+    public void addEnemy(Enemy enemy){ this.enemies.add(enemy); }
+    public void removeEnemy(Enemy enemy){ this.enemies.remove(enemy); }
 }

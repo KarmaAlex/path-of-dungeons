@@ -1,6 +1,7 @@
 package it.univaq.pathofdungeons.game.impl;
 
 import it.univaq.pathofdungeons.domain.entity.Entity;
+import it.univaq.pathofdungeons.domain.entity.EntityStats;
 import it.univaq.pathofdungeons.game.Effect;
 
 public class Burn extends Effect{
@@ -22,7 +23,7 @@ public class Burn extends Effect{
         }
         else{
             turnsLeft--;
-            target.updateHealth(-BURN_DAMAGE);
+            target.updateStat(EntityStats.HEALTH, -BURN_DAMAGE);
         }
     }
 }
