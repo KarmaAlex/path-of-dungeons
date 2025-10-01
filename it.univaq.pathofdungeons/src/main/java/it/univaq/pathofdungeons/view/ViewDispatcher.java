@@ -2,6 +2,7 @@ package it.univaq.pathofdungeons.view;
 
 import java.io.IOException;
 
+import it.univaq.pathofdungeons.domain.Game;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -23,8 +24,15 @@ public class ViewDispatcher {
         this.stage = stage;
         Parent mainMenu = loadView("mainMenu").getView();
         Scene scene = new Scene(mainMenu);
-        stage.setScene(scene);
-        stage.show();
+        this.stage.setScene(scene);
+        this.stage.show();
+    }
+
+    public void gameView(Game game) throws ViewException{
+        Parent gameMenu = loadView("gameView").getView();
+        Scene scene = new Scene(gameMenu);
+        this.stage.setScene(scene);
+        this.stage.show();
     }
 
     private <T> View<T> loadView(String viewName) throws ViewException {

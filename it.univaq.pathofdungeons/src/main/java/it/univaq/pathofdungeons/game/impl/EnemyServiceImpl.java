@@ -2,6 +2,7 @@ package it.univaq.pathofdungeons.game.impl;
 
 import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
+import it.univaq.pathofdungeons.domain.spells.Spell;
 import it.univaq.pathofdungeons.game.EntityService;
 
 public class EnemyServiceImpl implements EntityService {
@@ -15,8 +16,9 @@ public class EnemyServiceImpl implements EntityService {
         if(source.getStat(EntityStats.HEALTH) < 1) this.onDeath(source);
     }
 
-    public void spell(Entity source, Entity target){}
+    public void spell(Spell spell, Entity source, Entity target){}
 
     public void onDeath(Entity source){}
 
+    public void special(Entity source, Entity target){};
 }

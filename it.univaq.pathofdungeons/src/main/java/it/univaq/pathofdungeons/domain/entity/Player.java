@@ -5,8 +5,8 @@ import it.univaq.pathofdungeons.game.EntityService;
 public class Player extends Entity {
     private boolean savingThrow;
 
-    public Player(String name, EntityService characterService){
-        super(name, characterService);
+    public Player(EntityService characterService){
+        super(characterService);
         this.savingThrow = true;
     }
 

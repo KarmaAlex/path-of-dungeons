@@ -10,4 +10,11 @@ public class Game {
     Dungeon dungeon;
     LinkedList<Player> players;
     BattleService battleManager;
+
+    public Game(LinkedList<Player> players, Dungeon dungeon){
+        this.players = players;
+        this.dungeon = dungeon;
+    }
+
+    public Dungeon getDungeon(){ return this.dungeon; }
 }

@@ -23,8 +23,7 @@ public class DungeonServiceImpl {
      * @param size Desired size of the dungeon as a DungeonSizes object
      * @return New Dungeon containing the starting room and a grid representation of the map
      */
-    public Dungeon populateDungeon(DungeonSizes s){
-        int size = s.size();
+    public Dungeon populateDungeon(int size){
         Room startingRoom = new Room();
         DungeonGrid grid = new DungeonGrid();
         Room currentRoom = startingRoom;

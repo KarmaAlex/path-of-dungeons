@@ -3,8 +3,8 @@ package it.univaq.pathofdungeons.domain.entity;
 import java.util.HashMap;
 import java.util.LinkedList;
 
+import it.univaq.pathofdungeons.domain.effects.Effect;
 import it.univaq.pathofdungeons.game.EntityService;
-import it.univaq.pathofdungeons.game.Effect;
 
 public abstract class Entity {
     protected String name;
@@ -12,15 +12,14 @@ public abstract class Entity {
     protected HashMap<EntityStats, Integer> stats;
     
     protected LinkedList<Effect> onHitEffects;
-    protected LinkedList<Effect> turnEndEffects;
+    protected LinkedList<Effect> effects;
 
-    protected EntityService characterService;
+    protected EntityService entityService;
 
-    public Entity(String name, EntityService characterService){
-        this.name = name;
-        this.characterService = characterService;
+    public Entity(EntityService characterService){
+        this.entityService = characterService;
         onHitEffects = new LinkedList<>();
-        turnEndEffects = new LinkedList<>();
+        effects = new LinkedList<>();
     }
 
     public String getName() { return name; }
@@ -45,11 +44,13 @@ public abstract class Entity {
 
     public void removeOnHitEffect(Effect effect) { onHitEffects.remove(effect); }
 
-    public LinkedList<Effect> getTurnEndEffects() { return new LinkedList<>(turnEndEffects); }
+    public LinkedList<Effect> getEffects() { return new LinkedList<>(effects); }
 
-    public void addTurnEndEffect(Effect effect) { turnEndEffects.add(effect); }
+    public void addEffect(Effect effect) { effects.add(effect); }
 
-    public void removeTurnEndEffect(Effect effect) { turnEndEffects.remove(effect); }
+    public void removeEffect(Effect effect) { effects.remove(effect); }
 
-    public EntityService getCharacterService() { return characterService; }
+    public EntityService getEntityService() { return entityService; }
+
+    public void setName(String name){ this.name = name; }
 }
