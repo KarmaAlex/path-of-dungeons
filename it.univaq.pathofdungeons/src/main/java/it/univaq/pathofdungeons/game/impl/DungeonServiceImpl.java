@@ -1,110 +1,63 @@
 package it.univaq.pathofdungeons.game.impl;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.Random;
-
 import it.univaq.pathofdungeons.domain.dungeon.Dungeon;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonCoords;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonDirections;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonGrid;
-import it.univaq.pathofdungeons.domain.dungeon.DungeonSizes;
 import it.univaq.pathofdungeons.domain.dungeon.Room;
+import it.univaq.pathofdungeons.domain.dungeon.RoomTypes;
+import it.univaq.pathofdungeons.game.DungeonService;
 
-public class DungeonServiceImpl {
+public class DungeonServiceImpl implements DungeonService{
+    Dungeon dungeon;
 
-    private static final int DOOR_GEN_CHANCE_PERC = 30;
-    private static final int ROOM_GEN_CHANCE_PERC = 60;
+    public void setDungeon(Dungeon dungeon){
+        this.dungeon = dungeon;
+    }
 
-    /**
-     * Generates a dungeon of a given size by adding rooms to its map randomly. This happens by exploring
-     * existing room using a Breadth-First search and randomly adding adjacent rooms. Connections between
-     * rooms are also randomly added if two disconnected rooms are adjacent.
-     * @param size Desired size of the dungeon as a DungeonSizes object
-     * @return New Dungeon containing the starting room and a grid representation of the map
-     */
-    public Dungeon populateDungeon(int size){
-        Room startingRoom = new Room();
-        DungeonGrid grid = new DungeonGrid();
-        Room currentRoom = startingRoom;
-        int numRooms = 1;
-        Random rand = new Random();
-        DungeonCoords currentCoords = new DungeonCoords(0,0);
+    @Override
+    public RoomTypes[][] getRoomGrid(int size){
+        RoomTypes[][] out = new RoomTypes[size][size];
+        DungeonGrid grid = dungeon.getGrid();
+        DungeonCoords currentCoords = grid.find(dungeon.getCurrentRoom());
+        int x = Math.max(currentCoords.getX() - size / 4, 0);
+        int yBase = Math.max(currentCoords.getY() - size / 4, 0);
+        int y = 0;
 
-        grid.add(currentCoords, currentRoom);
-        //Used for traversing dungeon rooms breadth-first
-        LinkedList<DungeonCoords> toCheck = new LinkedList<>();
-        LinkedList<DungeonCoords> backup = new LinkedList<>();
-
-        while(numRooms < size){
-            int numAdj = 0;
-            currentRoom = grid.get(currentCoords);
-            ArrayList<Room> adjacent = currentRoom.getAdjacent();
-            for(DungeonDirections dir: DungeonDirections.values()){
-                int oldWidth = grid.getWidth();
-                int oldHeight = grid.getHeight();
-                if(adjacent.get(dir.index()) == null){
-                    Room adj = grid.getAdj(dir, currentCoords);
-                    if(adj == null){
-                        Room tempRoom = generateRoom();
-                        if(tempRoom != null){
-                            currentRoom.setRoom(dir, tempRoom);
-                            tempRoom.setRoom(DungeonDirections.fromIndex(dir.getOpposite()), currentRoom);
-                            grid.add(dir, tempRoom, currentCoords);
-                            // If adding rooms left or above and array is shifted the room coords need to be updated
-                            if((dir == DungeonDirections.LEFT && oldWidth != grid.getWidth()) || (dir == DungeonDirections.UP && oldHeight != grid.getHeight())){
-                                currentCoords = DungeonCoords.move(currentCoords, DungeonDirections.fromIndex(dir.getOpposite()));
-                                for(int i = 0; i < toCheck.size(); i++){
-                                    toCheck.set(i, DungeonCoords.move(toCheck.get(i), DungeonDirections.fromIndex(dir.getOpposite())));
-                                }
-                                for(int i = 0; i < backup.size(); i++){
-                                    backup.set(i, DungeonCoords.move(backup.get(i), DungeonDirections.fromIndex(dir.getOpposite())));
-                                }
-                            }
-                            toCheck.add(DungeonCoords.move(currentCoords, dir));
-                            numAdj++;
-                            numRooms++;
-                        }
+        for(int i = 1; i < out.length; i+=2){
+            y = yBase;
+            for(int j = 1; j < out[i].length; j+=2){
+                Room room = grid.get(new DungeonCoords(x, y));
+                if(room != null){
+                    out[i][j] = room.getRoomType();
+                    for(DungeonDirections d: DungeonDirections.values()){
+                        try{
+                            RoomTypes type;
+                            if(d == DungeonDirections.LEFT || d == DungeonDirections.RIGHT) type = RoomTypes.CORRIDORH;
+                            else type = RoomTypes.CORRIDORV;
+                            if(room.getRoom(d) != null){ out[i + d.offsetX()][j + d.offsetY()] = type; }
+                            else out[i + d.offsetX()][j + d.offsetY()] = RoomTypes.NONE;
+                        } catch(IndexOutOfBoundsException e){ continue; }
                     }
-                    else if(rand.nextInt(100) < DOOR_GEN_CHANCE_PERC) {
-                        currentRoom.setRoom(dir, adj);
-                        adj.setRoom(DungeonDirections.fromIndex(dir.getOpposite()), currentRoom);
-                        numAdj++;
-                    } else numAdj ++;
                 }
-                // Add a connection to the adjacent room if it doesn't already exist with a 30% chance
-                else if(currentRoom.getRoom(dir).getRoom(DungeonDirections.fromIndex(dir.getOpposite())) != currentRoom){
-                    if(rand.nextInt(100) < DOOR_GEN_CHANCE_PERC) currentRoom.getRoom(dir).setRoom(DungeonDirections.fromIndex(dir.getOpposite()), currentRoom);
-                    numAdj++;
-                }
-                else numAdj++;
-                if (numRooms >= size) break;
+                y++;
             }
-            if(numAdj < 4){
-                if(toCheck.size() > 0){
-                    backup.add(currentCoords);
-                    currentCoords = toCheck.removeFirst();
-                } else if(backup.size() > 0){
-                    backup.add(currentCoords);
-                    currentCoords = backup.removeFirst();
-                }
-            }
-            else if(toCheck.size() > 0) currentCoords = toCheck.removeFirst();
-            else if(backup.size() > 0) currentCoords = backup.removeFirst();
+            x++;
         }
-        //TODO: Make the last added room the boss room
-        return new Dungeon(startingRoom, grid);
+        return out;
     }
 
-    /**
-     * Has a chance to return a random room chosen using a weighted random function
-     * @return A new instance of a randomly chosen room type
-     */
-    private Room generateRoom(){
-        //TODO: Implement this
-        Random rand = new Random();
-        if(rand.nextInt(100) < ROOM_GEN_CHANCE_PERC) return new Room();
-        return null;
+    @Override
+    public void movePlayers(DungeonDirections dir){
+        Room currentRoom = dungeon.getCurrentRoom();
+        if(currentRoom.getRoom(dir) != null){
+            dungeon.setCurrentRoom(currentRoom.getRoom(dir));
+        }
     }
 
+    @Override
+    public void interact(Room currentRoom){
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'interact'");
+    }
 }

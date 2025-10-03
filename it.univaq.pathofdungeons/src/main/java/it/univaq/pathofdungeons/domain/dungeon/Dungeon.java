@@ -1,15 +1,30 @@
 package it.univaq.pathofdungeons.domain.dungeon;
 
+import it.univaq.pathofdungeons.game.DungeonService;
+
 public class Dungeon {
     private Room startingRoom;
     private DungeonGrid grid;
+    private Room currentRoom;
+    private DungeonService dungeonService;
 
     public Dungeon(Room sr, DungeonGrid dg){
         this.startingRoom = sr;
         this.grid = dg;
+        this.currentRoom = sr;
     }
 
+    public DungeonService getDungeonService(){ return this.dungeonService; }
+
+    public Room getCurrentRoom(){ return this.currentRoom; }
+
+    public void setCurrentRoom(Room room){ this.currentRoom = room; }
+
     public Room getStartingRoom(){ return this.startingRoom; }
+
+    public DungeonGrid getGrid(){ return this.grid; }
+
+    public void setService(DungeonService ds){ ds.setDungeon(this); this.dungeonService = ds;}
 
     @Override
     public String toString(){
@@ -20,7 +35,8 @@ public class Dungeon {
             for(int j = 0; j < out[i].length; j += 2){
                 Room currentRoom = grid.get(new DungeonCoords(i/2, j/2));
                 if(currentRoom != null){
-                    out[i][j] = currentRoom.icon;
+                    if(currentRoom.equals(this.currentRoom)) out[i][j] = "S";
+                    else out[i][j] = currentRoom.icon;
                     for(DungeonDirections d: DungeonDirections.values()){
                         if(currentRoom.getRoom(d) != null){
                             out[i + d.offsetX()][j + d.offsetY()] = "-";

@@ -8,10 +8,11 @@ import it.univaq.pathofdungeons.domain.EntityTypes;
 import it.univaq.pathofdungeons.domain.Game;
 import it.univaq.pathofdungeons.domain.dungeon.Dungeon;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonSizes;
-import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.domain.entity.Player;
-import it.univaq.pathofdungeons.game.impl.DungeonServiceImpl;
+import it.univaq.pathofdungeons.game.impl.DungeonGenerator;
 import it.univaq.pathofdungeons.game.impl.EntityFactory;
+import it.univaq.pathofdungeons.view.ViewDispatcher;
+import it.univaq.pathofdungeons.view.ViewException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -19,7 +20,7 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
-public class MainMenuController {
+public class MainMenuController implements DataInitializable<Object>{
     private static final int MAX_PLAYERS = 4;
 
     @FXML
@@ -81,6 +82,7 @@ public class MainMenuController {
                 names.get(i).setVisible(true);
             }
             playBtn.setVisible(true);
+            // TODO disable the submit button after it has been clicked once
         });
 
         playBtn.setOnAction((ActionEvent event) -> {
@@ -92,9 +94,18 @@ public class MainMenuController {
                 }
                 else if (t.getText() == null){ return; }
             }
-            Dungeon dungeon = new DungeonServiceImpl().populateDungeon(dungeonSize);
+            Dungeon dungeon = DungeonGenerator.createDungeon(dungeonSize);
             Game game = new Game(players, dungeon);
+            try{
+                ViewDispatcher.getInstance().gameView(game);
+            } catch(ViewException e){
+                e.printStackTrace();
+            }
+            
         });
         //TODO: find a boolean expression that disables the play button untill all selected players have input a name
     }
+
+    @Override
+    public void initialize(Object o){};
 }

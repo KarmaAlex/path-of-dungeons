@@ -20,6 +20,11 @@ public abstract class Entity {
         this.entityService = characterService;
         onHitEffects = new LinkedList<>();
         effects = new LinkedList<>();
+        stats = new HashMap<>();
+        //TODO temporary
+        for(EntityStats e: EntityStats.values()){
+            stats.put(e, 0);
+        }
     }
 
     public String getName() { return name; }

@@ -136,7 +136,7 @@ public class DungeonGrid {
      * @param room Room object to find in the grid
      * @return DungeonCoords object containing the position of the room if found, null otherwise
      */
-    /* private DungeonCoords find(Room room){
+    public DungeonCoords find(Room room){
         if(room == null) return null;
         try{
             for(int i = 0; i < grid.size(); i++){
@@ -149,7 +149,7 @@ public class DungeonGrid {
             return null;
         }
         return null;
-    } */
+    }
 
     /**
      * Directional version of the add function, attempts to add a room adjacent to the source room

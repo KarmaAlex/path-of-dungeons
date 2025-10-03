@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import it.univaq.pathofdungeons.Runner;
 import it.univaq.pathofdungeons.domain.dungeon.Dungeon;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonSizes;
-import it.univaq.pathofdungeons.game.impl.DungeonServiceImpl;
+import it.univaq.pathofdungeons.game.impl.DungeonGenerator;
 
 class RunnerTest {
 	
@@ -37,16 +37,14 @@ class RunnerTest {
 
 	@SuppressWarnings("all")
 	void testDungeonMapSingle(){
-		DungeonServiceImpl ds = new DungeonServiceImpl();
-		Dungeon dungeon = ds.populateDungeon(DungeonSizes.EXTRA_LARGE.size());
+		Dungeon dungeon = DungeonGenerator.createDungeon(DungeonSizes.EXTRA_LARGE.size());
 	}
 
 	
 	@Test
 	void testDungeonMap(){
 		long startTime = System.currentTimeMillis();
-		DungeonServiceImpl ds = new DungeonServiceImpl();
-		Dungeon dungeon = ds.populateDungeon(DungeonSizes.LARGE.size());
+		Dungeon dungeon = DungeonGenerator.createDungeon(DungeonSizes.LARGE.size());
 		long endTime = System.currentTimeMillis();
 		System.out.println(dungeon);
 		System.out.println("Single dungeon generation test completed. Execution time: " + (endTime - startTime) + "ms");

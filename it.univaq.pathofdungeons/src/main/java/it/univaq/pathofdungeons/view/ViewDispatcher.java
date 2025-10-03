@@ -29,7 +29,9 @@ public class ViewDispatcher {
     }
 
     public void gameView(Game game) throws ViewException{
-        Parent gameMenu = loadView("gameView").getView();
+        View<Game> view = loadView("gameView");
+        view.getController().initialize(game);
+        Parent gameMenu = view.getView();
         Scene scene = new Scene(gameMenu);
         this.stage.setScene(scene);
         this.stage.show();
@@ -39,7 +41,7 @@ public class ViewDispatcher {
 		try {
 			FXMLLoader loader = new FXMLLoader(getClass().getResource(BASE + viewName + SUFFIX));
 			Parent parent = (Parent) loader.load();
-			return new View<>(parent, loader.getController());
+			return new View<T>(parent, loader.getController());
 
 		} catch (IOException ex) {
 			throw new ViewException(ex);

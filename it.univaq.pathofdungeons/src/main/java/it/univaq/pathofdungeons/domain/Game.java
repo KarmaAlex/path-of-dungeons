@@ -17,4 +17,6 @@ public class Game {
     }
 
     public Dungeon getDungeon(){ return this.dungeon; }
+
+    public LinkedList<Player> getPlayers(){ return this.players; }
 }

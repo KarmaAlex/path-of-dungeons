@@ -4,5 +4,6 @@ public enum BattleActions {
     ATTACK,
     SPELL,
     SPECIAL,
-    DEFEND
+    DEFEND,
+    ITEM
 }
