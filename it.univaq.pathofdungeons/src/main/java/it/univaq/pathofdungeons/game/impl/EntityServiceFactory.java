@@ -1,8 +1,8 @@
 package it.univaq.pathofdungeons.game.impl;
 
-import it.univaq.pathofdungeons.domain.entity.Enemy;
 import it.univaq.pathofdungeons.domain.entity.Entity;
-import it.univaq.pathofdungeons.domain.entity.Player;
+import it.univaq.pathofdungeons.domain.entity.enemies.Enemy;
+import it.univaq.pathofdungeons.domain.entity.player.Player;
 import it.univaq.pathofdungeons.game.EntityService;
 
 public class EntityServiceFactory {

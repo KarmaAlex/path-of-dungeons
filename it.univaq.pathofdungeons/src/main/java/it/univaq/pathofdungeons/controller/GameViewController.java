@@ -7,7 +7,7 @@ import it.univaq.pathofdungeons.domain.Game;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonDirections;
 import it.univaq.pathofdungeons.domain.dungeon.RoomTypes;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
-import it.univaq.pathofdungeons.domain.entity.Player;
+import it.univaq.pathofdungeons.domain.entity.player.Player;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -88,7 +88,9 @@ public class GameViewController implements DataInitializable<Game>{
     }
 
     private void renderDungeon(){
-        RoomTypes[][] typesMap = game.getDungeon().getDungeonService().getRoomGrid(dungeonMap.getColumnCount());
+        //In case of a rectangular map ignore additional rows/columns and revert to a square
+        int size = dungeonMap.getColumnCount() == dungeonMap.getRowCount() ? dungeonMap.getColumnCount() : Math.min(dungeonMap.getColumnCount(), dungeonMap.getRowCount());
+        RoomTypes[][] typesMap = game.getDungeon().getDungeonService().getRoomGrid(size);
         for(int i = 0; i < typesMap.length; i++){
             for(int j = 0; j < typesMap[i].length; j++){
                 if(typesMap[i][j] == null) {
@@ -111,9 +113,6 @@ public class GameViewController implements DataInitializable<Game>{
                     case NONE:
                         dungeonGrid[i][j].setVisible(false);
                         break;
-                    case CURRENT:
-                        dungeonGrid[i][j].setVisible(true);
-                        dungeonGrid[i][j].setText("Current");
                     default:
                         break;
                 }

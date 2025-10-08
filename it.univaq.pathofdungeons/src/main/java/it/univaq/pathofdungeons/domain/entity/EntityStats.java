@@ -14,4 +14,9 @@ public enum EntityStats {
     PHYSDEFENCE,
     MAGICDEFENCE,
     SPEED;
+
+    @Override
+    public String toString(){
+        return this.name().toLowerCase();
+    }
 }

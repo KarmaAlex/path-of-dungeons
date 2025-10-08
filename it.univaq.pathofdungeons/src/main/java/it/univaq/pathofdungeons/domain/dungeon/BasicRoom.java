@@ -2,7 +2,7 @@ package it.univaq.pathofdungeons.domain.dungeon;
 
 import java.util.LinkedList;
 
-import it.univaq.pathofdungeons.domain.entity.Player;
+import it.univaq.pathofdungeons.domain.entity.player.Player;
 
 public class BasicRoom extends Room{
     public BasicRoom(){

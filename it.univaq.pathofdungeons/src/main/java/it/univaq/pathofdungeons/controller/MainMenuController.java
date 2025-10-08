@@ -4,11 +4,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedList;
 
-import it.univaq.pathofdungeons.domain.EntityTypes;
 import it.univaq.pathofdungeons.domain.Game;
 import it.univaq.pathofdungeons.domain.dungeon.Dungeon;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonSizes;
-import it.univaq.pathofdungeons.domain.entity.Player;
+import it.univaq.pathofdungeons.domain.entity.player.Player;
+import it.univaq.pathofdungeons.domain.entity.player.PlayerClasses;
+import it.univaq.pathofdungeons.game.EntityStatsNotFoundException;
 import it.univaq.pathofdungeons.game.impl.DungeonGenerator;
 import it.univaq.pathofdungeons.game.impl.EntityFactory;
 import it.univaq.pathofdungeons.view.ViewDispatcher;
@@ -48,12 +49,22 @@ public class MainMenuController implements DataInitializable<Object>{
     private TextField playerName4;
 
     @FXML
+    private ChoiceBox<String> classInput1;
+    @FXML
+    private ChoiceBox<String> classInput2;
+    @FXML
+    private ChoiceBox<String> classInput3;
+    @FXML
+    private ChoiceBox<String> classInput4;
+
+    @FXML
     private Button submitBtn;
     @FXML
     private Button playBtn;
 
     private ArrayList<Label> labels;
     private ArrayList<TextField> names;
+    private ArrayList<ChoiceBox<String>> classes;
     private int dungeonSize;
     private int numPlayers;
     
@@ -66,11 +77,17 @@ public class MainMenuController implements DataInitializable<Object>{
     public void initialize(){
         labels = new ArrayList<>(Arrays.asList(playerLabel1, playerLabel2, playerLabel3, playerLabel4));
         names = new ArrayList<>(Arrays.asList(playerName1, playerName2, playerName3, playerName4));
+        classes = new ArrayList<>(Arrays.asList(classInput1, classInput2, classInput3, classInput4));
         for(DungeonSizes ds: DungeonSizes.values()){
             sizeInput.getItems().add(ds.size());
         }
         for(int i = 0; i < MAX_PLAYERS; i++){
             playersInput.getItems().add(i+1);
+        }
+        for(ChoiceBox<String> c: classes){
+            for(PlayerClasses p: PlayerClasses.values()){
+                c.getItems().add(p.toString());
+            }
         }
         submitBtn.disableProperty().bind(sizeInput.valueProperty().isNull().or(playersInput.valueProperty().isNull()));
 
@@ -80,6 +97,7 @@ public class MainMenuController implements DataInitializable<Object>{
             for(int i = 0; i < numPlayers; i++){
                 labels.get(i).setVisible(true);
                 names.get(i).setVisible(true);
+                classes.get(i).setVisible(true);
             }
             playBtn.setVisible(true);
             // TODO disable the submit button after it has been clicked once
@@ -87,12 +105,17 @@ public class MainMenuController implements DataInitializable<Object>{
 
         playBtn.setOnAction((ActionEvent event) -> {
             LinkedList<Player> players = new LinkedList<>();
-            for(TextField t: names){
-                if(t.isVisible() && t.getText() != null){
-                    players.add((Player) EntityFactory.getEntity(EntityTypes.PLAYER));
-                    players.getLast().setName(t.getText());
-                }
-                else if (t.getText() == null){ return; }
+            //Check that all names and classes have been input before proceding
+            for(int i = 0; i < numPlayers; i++){if((names.get(i).isVisible() && names.get(i).getText() == null) || classes.get(i).valueProperty() == null) return;}
+            for(int i = 0; i < numPlayers; i++){
+                try{
+                        players.add(EntityFactory.getPlayer(PlayerClasses.fromString(classes.get(i).valueProperty().get())));
+                        players.getLast().setName(names.get(i).getText());
+                    } catch(EntityStatsNotFoundException e){
+                        //TODO add error label for missing stats
+                        System.out.println(e.getMessage());
+                        return;
+                    }
             }
             Dungeon dungeon = DungeonGenerator.createDungeon(dungeonSize);
             Game game = new Game(players, dungeon);
@@ -103,7 +126,7 @@ public class MainMenuController implements DataInitializable<Object>{
             }
             
         });
-        //TODO: find a boolean expression that disables the play button untill all selected players have input a name
+        //TODO: find a boolean expression that disables the play button untill all selected players have input a name and selected a class
     }
 
     @Override

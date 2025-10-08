@@ -2,9 +2,9 @@ package it.univaq.pathofdungeons.domain;
 
 import java.util.LinkedList;
 
-import it.univaq.pathofdungeons.domain.entity.Enemy;
 import it.univaq.pathofdungeons.domain.entity.Entity;
-import it.univaq.pathofdungeons.domain.entity.Player;
+import it.univaq.pathofdungeons.domain.entity.enemies.Enemy;
+import it.univaq.pathofdungeons.domain.entity.player.Player;
 
 public class Battle {
     private LinkedList<Player> players;

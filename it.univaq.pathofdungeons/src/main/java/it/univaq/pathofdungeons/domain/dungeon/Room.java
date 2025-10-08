@@ -3,7 +3,7 @@ package it.univaq.pathofdungeons.domain.dungeon;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
-import it.univaq.pathofdungeons.domain.entity.Player;
+import it.univaq.pathofdungeons.domain.entity.player.Player;
 import it.univaq.pathofdungeons.domain.items.Item;
 
 public abstract class Room {

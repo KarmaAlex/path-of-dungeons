@@ -9,6 +9,5 @@ public enum RoomTypes {
     COMBAT,
     BOSS,
     CORRIDORV,
-    CORRIDORH,
-    CURRENT
+    CORRIDORH
 }
