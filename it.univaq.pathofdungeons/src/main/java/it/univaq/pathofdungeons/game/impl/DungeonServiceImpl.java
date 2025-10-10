@@ -4,8 +4,8 @@ import it.univaq.pathofdungeons.domain.dungeon.Dungeon;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonCoords;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonDirections;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonGrid;
-import it.univaq.pathofdungeons.domain.dungeon.Room;
-import it.univaq.pathofdungeons.domain.dungeon.RoomTypes;
+import it.univaq.pathofdungeons.domain.dungeon.rooms.Room;
+import it.univaq.pathofdungeons.domain.dungeon.rooms.RoomTypes;
 import it.univaq.pathofdungeons.game.DungeonService;
 
 public class DungeonServiceImpl implements DungeonService{
@@ -15,6 +15,12 @@ public class DungeonServiceImpl implements DungeonService{
         this.dungeon = dungeon;
     }
 
+    /**
+     * Generates a square representation of the rooms surrounding the current
+     * room. Each entry of the matrix contains only the type of the room.
+     * @param size size of one of the sides of the square
+     * @return a square matrix with the current room at the center
+     */
     @Override
     public RoomTypes[][] getRoomGrid(int size){
         RoomTypes[][] out = new RoomTypes[size][size];
@@ -29,7 +35,8 @@ public class DungeonServiceImpl implements DungeonService{
             for(int j = 1; j < out[i].length; j+=2){
                 Room room = grid.get(new DungeonCoords(x, y));
                 if(room != null){
-                    out[i][j] = room.getRoomType();
+                    if(!room.getExplored()) out[i][j] = RoomTypes.UNEXPLORED;
+                    else out[i][j] = room.getRoomType();
                     for(DungeonDirections d: DungeonDirections.values()){
                         try{
                             RoomTypes type;
@@ -47,11 +54,16 @@ public class DungeonServiceImpl implements DungeonService{
         return out;
     }
 
+    /**
+     * Moves the players in the dungeon in the given direction by changing the dungeon's current room value
+     * @param dir direction to move in
+     */
     @Override
     public void movePlayers(DungeonDirections dir){
         Room currentRoom = dungeon.getCurrentRoom();
         if(currentRoom.getRoom(dir) != null){
             dungeon.setCurrentRoom(currentRoom.getRoom(dir));
+            currentRoom.getRoom(dir).onEnter();
         }
     }
 

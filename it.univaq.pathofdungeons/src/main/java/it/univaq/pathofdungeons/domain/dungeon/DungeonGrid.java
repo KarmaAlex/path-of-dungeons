@@ -2,6 +2,8 @@ package it.univaq.pathofdungeons.domain.dungeon;
 
 import java.util.ArrayList;
 
+import it.univaq.pathofdungeons.domain.dungeon.rooms.Room;
+
 //TODO: Switch to coordinate based room parameters, finding is O(n^2) so it should be used rarely
 
 /**

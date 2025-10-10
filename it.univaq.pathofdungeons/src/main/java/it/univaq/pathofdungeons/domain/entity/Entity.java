@@ -26,9 +26,14 @@ public abstract class Entity {
     public String getName() { return name; }
 
     public void updateStat(EntityStats stat, int amount){
+        System.out.println("attempting to update stat: " + stat);
         if(stat == EntityStats.HEALTH) updateHealth(amount);
         else if(stat == EntityStats.MANA) updateMana(amount); 
         else this.stats.put(stat, this.stats.get(stat) + amount);
+    }
+
+    public void setStat(EntityStats stat, int amount){
+        this.stats.put(stat, amount);
     }
 
     public int getStat(EntityStats stat){

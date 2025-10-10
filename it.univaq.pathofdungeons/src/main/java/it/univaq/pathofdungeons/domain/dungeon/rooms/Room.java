@@ -1,8 +1,10 @@
-package it.univaq.pathofdungeons.domain.dungeon;
+package it.univaq.pathofdungeons.domain.dungeon.rooms;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
 
+import it.univaq.pathofdungeons.domain.dungeon.DungeonDirections;
+import it.univaq.pathofdungeons.domain.entity.enemies.Enemy;
 import it.univaq.pathofdungeons.domain.entity.player.Player;
 import it.univaq.pathofdungeons.domain.items.Item;
 
@@ -11,9 +13,7 @@ public abstract class Room {
     private LinkedList<Item> items;
     private RoomTypes roomType;
     private boolean explored = false;
-
-    //TODO: Remove, testing only
-    public String icon = "R";
+    private LinkedList<Enemy> enemies;
 
     public Room(RoomTypes roomType){
         items = new LinkedList<>();
@@ -22,6 +22,7 @@ public abstract class Room {
             adjacent.add(null);
         }
         this.roomType = roomType;
+        this.enemies = new LinkedList<>();
     }
 
     /**
@@ -52,9 +53,21 @@ public abstract class Room {
 
     public LinkedList<Item> getItems(){ return this.items; }
 
+    public Item swapItems(Item pickup, Item equipped){
+        if(items.remove(pickup)){
+            this.items.add(equipped);
+            return pickup;
+        }
+        return null; 
+    }
+
+    public Item getItem(int i){ return this.items.get(i); }
+
+    public LinkedList<Enemy> getEnemies(){ return this.enemies; }
+
     protected void setExplored(boolean explored){ this.explored = explored; }
 
-    public abstract void onEnter(LinkedList<Player> players);
+    public abstract void onEnter();
 
     public abstract void onInteract(LinkedList<Player> players);
 }

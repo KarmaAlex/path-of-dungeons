@@ -1,4 +1,4 @@
-package it.univaq.pathofdungeons.domain.dungeon;
+package it.univaq.pathofdungeons.domain.dungeon.rooms;
 
 import java.util.LinkedList;
 
@@ -10,10 +10,8 @@ public class BasicRoom extends Room{
     }
 
     @Override
-    public void onEnter(LinkedList<Player> players) {
+    public void onEnter(){
         this.setExplored(true);
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'onEnter'");
     }
 
     @Override

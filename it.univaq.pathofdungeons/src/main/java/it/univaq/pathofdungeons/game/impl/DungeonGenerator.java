@@ -4,12 +4,17 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Random;
 
-import it.univaq.pathofdungeons.domain.dungeon.BasicRoom;
 import it.univaq.pathofdungeons.domain.dungeon.Dungeon;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonCoords;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonDirections;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonGrid;
-import it.univaq.pathofdungeons.domain.dungeon.Room;
+import it.univaq.pathofdungeons.domain.dungeon.rooms.BasicRoom;
+import it.univaq.pathofdungeons.domain.dungeon.rooms.CombatRoom;
+import it.univaq.pathofdungeons.domain.dungeon.rooms.GenRooms;
+import it.univaq.pathofdungeons.domain.dungeon.rooms.NPCRoom;
+import it.univaq.pathofdungeons.domain.dungeon.rooms.Room;
+import it.univaq.pathofdungeons.domain.dungeon.rooms.SecretRoom;
+import it.univaq.pathofdungeons.domain.dungeon.rooms.Shop;
 
 public class DungeonGenerator{
     private static final int DOOR_GEN_CHANCE_PERC = 30;
@@ -102,9 +107,30 @@ public class DungeonGenerator{
      * @return A new instance of a randomly chosen room type
      */
     private static Room generateRoom(){
-        //TODO: Implement this
         Random rand = new Random();
-        if(rand.nextInt(100) < ROOM_GEN_CHANCE_PERC) return new BasicRoom();
+        if(rand.nextInt(100) < ROOM_GEN_CHANCE_PERC){
+            GenRooms type = null;
+            int r = rand.nextInt(100) + 1;
+            for(int i = 0; i < GenRooms.values().length; i++){
+                r -= GenRooms.values()[i].getWeight();
+                if(r <= 0){
+                    type = GenRooms.values()[i];
+                    break;
+                }
+            }
+            switch (type) {
+                case BASIC:
+                    return new BasicRoom();
+                case COMBAT:
+                    return new CombatRoom();
+                case NPC:
+                    return new NPCRoom();
+                case SECRET:
+                    return new SecretRoom();
+                case SHOP:
+                    return new Shop();
+            }
+        }
         return null;
     }
 }

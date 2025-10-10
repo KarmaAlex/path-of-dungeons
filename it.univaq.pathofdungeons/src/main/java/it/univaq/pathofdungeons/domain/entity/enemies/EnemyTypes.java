@@ -1,12 +1,20 @@
 package it.univaq.pathofdungeons.domain.entity.enemies;
 
 public enum EnemyTypes {
-    ZOMBIE,
-    SKELETON,
-    SPIDER,
-    SLIME,
-    MAGMASLIME,
-    GOLEM;
+    ZOMBIE(30),
+    SKELETON(15),
+    SPIDER(20),
+    SLIME(20),
+    MAGMASLIME(10),
+    GOLEM(5);
+
+    private int weight;
+
+    private EnemyTypes(int weight){
+        this.weight = weight;
+    }
+
+    public int getWeight(){ return this.weight; }
 
     @Override
     public String toString(){

@@ -1,4 +1,4 @@
-package it.univaq.pathofdungeons.domain.dungeon;
+package it.univaq.pathofdungeons.domain.dungeon.rooms;
 
 public enum RoomTypes {
     NONE,
@@ -9,5 +9,6 @@ public enum RoomTypes {
     COMBAT,
     BOSS,
     CORRIDORV,
-    CORRIDORH
+    CORRIDORH,
+    UNEXPLORED;
 }

@@ -1,5 +1,6 @@
 package it.univaq.pathofdungeons.domain.dungeon;
 
+import it.univaq.pathofdungeons.domain.dungeon.rooms.Room;
 import it.univaq.pathofdungeons.game.DungeonService;
 
 public class Dungeon {
@@ -35,8 +36,8 @@ public class Dungeon {
             for(int j = 0; j < out[i].length; j += 2){
                 Room currentRoom = grid.get(new DungeonCoords(i/2, j/2));
                 if(currentRoom != null){
-                    if(currentRoom.equals(this.currentRoom)) out[i][j] = "S";
-                    else out[i][j] = currentRoom.icon;
+                    if(currentRoom.equals(this.currentRoom)) out[i][j] = "C";
+                    else out[i][j] = "R";
                     for(DungeonDirections d: DungeonDirections.values()){
                         if(currentRoom.getRoom(d) != null){
                             out[i + d.offsetX()][j + d.offsetY()] = "-";

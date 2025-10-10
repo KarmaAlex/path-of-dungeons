@@ -5,11 +5,10 @@ import java.util.LinkedList;
 
 import it.univaq.pathofdungeons.domain.Game;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonDirections;
-import it.univaq.pathofdungeons.domain.dungeon.RoomTypes;
+import it.univaq.pathofdungeons.domain.dungeon.rooms.RoomTypes;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
 import it.univaq.pathofdungeons.domain.entity.player.Player;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
@@ -87,6 +86,10 @@ public class GameViewController implements DataInitializable<Game>{
         moveRight.setOnAction((event)->{ game.getDungeon().getDungeonService().movePlayers(DungeonDirections.RIGHT); renderDungeon();});
     }
 
+    /**
+     * Takes a grid representation of the rooms surrounding the current room and
+     * uses it to replace objects in the grid with assets corresponding to the room type
+     */
     private void renderDungeon(){
         //In case of a rectangular map ignore additional rows/columns and revert to a square
         int size = dungeonMap.getColumnCount() == dungeonMap.getRowCount() ? dungeonMap.getColumnCount() : Math.min(dungeonMap.getColumnCount(), dungeonMap.getRowCount());
@@ -100,7 +103,31 @@ public class GameViewController implements DataInitializable<Game>{
                 switch(typesMap[i][j]){
                     case BASIC:
                         dungeonGrid[i][j].setVisible(true);
-                        dungeonGrid[i][j].setText("[ ]");
+                        dungeonGrid[i][j].setText("[B]");
+                        break;
+                    case SECRET:
+                        dungeonGrid[i][j].setVisible(true);
+                        dungeonGrid[i][j].setText("[S]");
+                        break;
+                    case SHOP:
+                        dungeonGrid[i][j].setVisible(true);
+                        dungeonGrid[i][j].setText("[$]");
+                        break;
+                    case UNEXPLORED:
+                        dungeonGrid[i][j].setVisible(true);
+                        dungeonGrid[i][j].setText("[?]");
+                        break;
+                    case NPC:
+                        dungeonGrid[i][j].setVisible(true);
+                        dungeonGrid[i][j].setText("[N]");
+                        break;
+                    case COMBAT:
+                        dungeonGrid[i][j].setVisible(true);
+                        dungeonGrid[i][j].setText("[C]");
+                        break;
+                    case BOSS:
+                        dungeonGrid[i][j].setVisible(true);
+                        dungeonGrid[i][j].setText("[B]");
                         break;
                     case CORRIDORH:
                         dungeonGrid[i][j].setVisible(true);
@@ -113,12 +140,9 @@ public class GameViewController implements DataInitializable<Game>{
                     case NONE:
                         dungeonGrid[i][j].setVisible(false);
                         break;
-                    default:
-                        break;
                 }
             }
         }
-        //System.out.println(game.getDungeon());
     }
     
 }
