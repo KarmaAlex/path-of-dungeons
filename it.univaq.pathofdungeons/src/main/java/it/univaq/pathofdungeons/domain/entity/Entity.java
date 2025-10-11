@@ -6,7 +6,7 @@ import java.util.LinkedList;
 import it.univaq.pathofdungeons.domain.effects.Effect;
 import it.univaq.pathofdungeons.game.EntityService;
 
-public abstract class Entity {
+public abstract class Entity implements Comparable<Entity>{
     protected String name;
 
     protected HashMap<EntityStats, Integer> stats;
@@ -59,4 +59,9 @@ public abstract class Entity {
     public EntityService getEntityService() { return entityService; }
 
     public void setName(String name){ this.name = name; }
+
+    @Override
+    public int compareTo(Entity e){
+        return this.getStat(EntityStats.SPEED)-e.getStat(EntityStats.SPEED);
+    }
 }

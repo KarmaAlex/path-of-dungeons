@@ -57,14 +57,18 @@ public class DungeonServiceImpl implements DungeonService{
     /**
      * Moves the players in the dungeon in the given direction by changing the dungeon's current room value
      * @param dir direction to move in
+     * @return true if the room was already explored, false if no movement happened or the room wasn't explored
      */
     @Override
-    public void movePlayers(DungeonDirections dir){
+    public boolean movePlayers(DungeonDirections dir){
         Room currentRoom = dungeon.getCurrentRoom();
         if(currentRoom.getRoom(dir) != null){
             dungeon.setCurrentRoom(currentRoom.getRoom(dir));
-            currentRoom.getRoom(dir).onEnter();
+            boolean wasExplored = dungeon.getCurrentRoom().getExplored();
+            dungeon.getCurrentRoom().onEnter();
+            return wasExplored;
         }
+        return false;
     }
 
     @Override

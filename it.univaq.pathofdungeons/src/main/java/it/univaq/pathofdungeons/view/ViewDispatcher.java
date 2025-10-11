@@ -2,6 +2,7 @@ package it.univaq.pathofdungeons.view;
 
 import java.io.IOException;
 
+import it.univaq.pathofdungeons.domain.Battle;
 import it.univaq.pathofdungeons.domain.Game;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -15,6 +16,7 @@ public class ViewDispatcher {
 
     private Stage stage;
     private static ViewDispatcher viewDispatcher = new ViewDispatcher();
+    private Parent lastView;
 
     private ViewDispatcher(){}
 
@@ -35,6 +37,22 @@ public class ViewDispatcher {
         Scene scene = new Scene(gameMenu);
         this.stage.setScene(scene);
         this.stage.show();
+        view.getController().postInitialize();
+    }
+
+    public void battleMenu(Battle battle) throws ViewException{
+        System.out.println(battle.getPlayers());
+        View<Battle> view = loadView("battleView");
+        view.getController().initialize(battle);
+        Parent battleView = view.getView();
+        lastView = this.stage.getScene().getRoot();
+        this.stage.getScene().setRoot(battleView);
+        view.getController().postInitialize();
+    }
+
+    public void returnToGame() throws ViewException{
+        this.stage.getScene().setRoot(lastView);
+        this.stage.getScene().getRoot().requestFocus();
     }
 
     private <T> View<T> loadView(String viewName) throws ViewException {

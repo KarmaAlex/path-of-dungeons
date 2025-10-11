@@ -8,6 +8,6 @@ import it.univaq.pathofdungeons.domain.dungeon.rooms.RoomTypes;
 public interface DungeonService {
     void setDungeon(Dungeon dungeon);
     RoomTypes[][] getRoomGrid(int size);
-    void movePlayers(DungeonDirections dir);
+    boolean movePlayers(DungeonDirections dir);
     void interact(Room currentRoom);
 }

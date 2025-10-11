@@ -1,43 +1,34 @@
 package it.univaq.pathofdungeons.controller;
 
-import java.util.Arrays;
 import java.util.LinkedList;
 
+import it.univaq.pathofdungeons.domain.Battle;
 import it.univaq.pathofdungeons.domain.Game;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonDirections;
+import it.univaq.pathofdungeons.domain.dungeon.rooms.Room;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.RoomTypes;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
 import it.univaq.pathofdungeons.domain.entity.player.Player;
+import it.univaq.pathofdungeons.view.ViewDispatcher;
+import it.univaq.pathofdungeons.view.ViewException;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 
 public class GameViewController implements DataInitializable<Game>{
     @FXML
-    Label player1Name;
+    HBox root;
     @FXML
-    Label player1Health;
+    VBox playerName;
     @FXML
-    Label player1Mana;
+    VBox playerHealth;
     @FXML
-    Label player2Name;
-    @FXML
-    Label player2Health;
-    @FXML
-    Label player2Mana;
-    @FXML
-    Label player3Name;
-    @FXML
-    Label player3Health;
-    @FXML
-    Label player3Mana;
-    @FXML
-    Label player4Name;
-    @FXML
-    Label player4Health;
-    @FXML
-    Label player4Mana;
+    VBox playerMana;
     @FXML
     GridPane dungeonMap;
     @FXML
@@ -48,30 +39,18 @@ public class GameViewController implements DataInitializable<Game>{
     Button moveUp;
     @FXML
     Button moveDown;
+    @FXML
+    Button interactBtn;
 
     private Game game;
     private Label[][] dungeonGrid;
-
-    @FXML
-    public void initialize(){ }
+    LinkedList<EntityStatus> playerStatuses;
 
     @Override
     public void initialize(Game data){
         this.game = data;
-        LinkedList<Label[]> playerInfo = new LinkedList<>(Arrays.asList(new Label[] {player1Name, player1Health, player1Mana}, 
-        new Label[] {player2Name, player2Health, player2Mana}, new Label[] {player3Name, player3Health, player3Mana}, 
-        new Label[] {player4Name, player4Health, player4Mana}));
-        LinkedList<PlayerStatus> playerStatuses = new LinkedList<>();
-        for(int i = 0; i < game.getPlayers().size(); i++){
-            Label name = playerInfo.get(i)[0];
-            Label health = playerInfo.get(i)[1];
-            Label mana = playerInfo.get(i)[2];
-            Player player = game.getPlayers().get(i);
-            playerStatuses.add(new PlayerStatus(name, health, mana, player.getName(), 
-            player.getStat(EntityStats.HEALTH), player.getStat(EntityStats.MAXHEALTH), 
-            player.getStat(EntityStats.MANA), player.getStat(EntityStats.MAXMANA)));
-        }
-        playerInfo = null;
+        playerStatuses = new LinkedList<>();
+        this.updateStatus();
         dungeonGrid = new Label[dungeonMap.getColumnCount()][dungeonMap.getRowCount()];
         for(int i = 0; i < dungeonGrid.length; i++){
             for(int j = 0; j < dungeonGrid[i].length; j++){
@@ -80,10 +59,25 @@ public class GameViewController implements DataInitializable<Game>{
             }
         }
         renderDungeon();
-        moveLeft.setOnAction((event)->{ game.getDungeon().getDungeonService().movePlayers(DungeonDirections.LEFT); renderDungeon();});
-        moveUp.setOnAction((event)->{ game.getDungeon().getDungeonService().movePlayers(DungeonDirections.UP); renderDungeon();});
-        moveDown.setOnAction((event)->{ game.getDungeon().getDungeonService().movePlayers(DungeonDirections.DOWN); renderDungeon();});
-        moveRight.setOnAction((event)->{ game.getDungeon().getDungeonService().movePlayers(DungeonDirections.RIGHT); renderDungeon();});
+        moveLeft.setOnAction((event)->{ this.move(DungeonDirections.LEFT); });
+        moveUp.setOnAction((event)->{ this.move(DungeonDirections.UP); });
+        moveDown.setOnAction((event)->{ this.move(DungeonDirections.DOWN); });
+        moveRight.setOnAction((event)->{ this.move(DungeonDirections.RIGHT); });
+        interactBtn.setOnAction((event)->{ game.getDungeon().getCurrentRoom().onInteract(game.getPlayers()); });
+
+        System.out.println(root);
+
+        root.setOnKeyReleased((event)->{
+                    if(event.getCode() == KeyCode.A || event.getCode() == KeyCode.LEFT){ moveLeft.fire(); }
+                    else if(event.getCode() == KeyCode.D || event.getCode() == KeyCode.RIGHT){ moveRight.fire(); }
+                    else if(event.getCode() == KeyCode.W || event.getCode() == KeyCode.UP){ moveUp.fire(); }
+                    else if(event.getCode() == KeyCode.S || event.getCode() == KeyCode.DOWN){ moveDown.fire(); }
+                    else if(event.getCode() == KeyCode.SPACE || event.getCode() == KeyCode.E){ interactBtn.fire(); }
+                });
+    }
+
+    public void postInitialize(){
+        root.requestFocus();
     }
 
     /**
@@ -141,6 +135,44 @@ public class GameViewController implements DataInitializable<Game>{
                         dungeonGrid[i][j].setVisible(false);
                         break;
                 }
+            }
+        }
+    }
+
+    private void move(DungeonDirections dir){
+        Room lastRoom = game.getDungeon().getCurrentRoom();
+        if(!game.getDungeon().getDungeonService().movePlayers(dir) && game.getDungeon().getCurrentRoom() != lastRoom && game.getDungeon().getCurrentRoom().getRoomType() == RoomTypes.COMBAT){
+            try{
+                ViewDispatcher.getInstance().battleMenu(new Battle(game.getPlayers(), game.getDungeon().getCurrentRoom().getEnemies()));
+            } catch(ViewException e){
+                e.printStackTrace();
+            }
+        }
+        renderDungeon();
+    }
+
+    private void updateStatus(){
+        LinkedList<Player> players = game.getPlayers();
+        if(players.size() < playerStatuses.size() || playerStatuses.size() == 0){
+            LinkedList<LinkedList<Node>> playerInfo = new LinkedList<>();
+            playerInfo.add(new LinkedList<>(playerName.getChildren()));
+            playerInfo.add(new LinkedList<>(playerHealth.getChildren()));
+            playerInfo.add(new LinkedList<>(playerMana.getChildren()));
+            playerStatuses = new LinkedList<>();
+            for(int i = 0; i < players.size(); i++){
+                Player player = players.get(i);
+                playerStatuses.add(new EntityStatus((Label)playerInfo.get(0).get(i), (Label)playerInfo.get(1).get(i), (Label)playerInfo.get(2).get(i),
+                player.getName(), player.getStat(EntityStats.HEALTH), player.getStat(EntityStats.MAXHEALTH), 
+                player.getStat(EntityStats.MANA), player.getStat(EntityStats.MAXMANA)));
+            }
+            playerInfo = null;
+        }
+        else{
+            for(int i = 0; i < players.size(); i++){
+                playerStatuses.get(i).setHealth(players.get(i).getStat(EntityStats.HEALTH));
+                playerStatuses.get(i).setMaxHealth(players.get(i).getStat(EntityStats.MAXHEALTH));
+                playerStatuses.get(i).setMana(players.get(i).getStat(EntityStats.MANA));
+                playerStatuses.get(i).setMaxMana(players.get(i).getStat(EntityStats.MAXMANA));
             }
         }
     }

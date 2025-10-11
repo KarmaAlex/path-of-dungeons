@@ -7,5 +7,6 @@ public enum Effects {
     STUN,
     FREEZE,
     ELECTROCUTE,
-    REGENERATION
+    REGENERATION,
+    DEFEND
 }

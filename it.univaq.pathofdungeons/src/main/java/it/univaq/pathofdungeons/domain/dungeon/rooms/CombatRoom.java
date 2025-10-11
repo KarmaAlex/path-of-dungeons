@@ -21,7 +21,7 @@ public class CombatRoom extends Room{
         if(!this.getExplored()){
             Random rand = new Random();
             LinkedList<Enemy> enemies = this.getEnemies();
-            for(int i = 0; i < rand.nextInt(MAX_ENEMIES); i++){
+            for(int i = 0; i < rand.nextInt(MAX_ENEMIES) + 1; i++){
                 try{
                     enemies.add(EntityFactory.getEnemy());
                 } catch(EntityStatsNotFoundException e){

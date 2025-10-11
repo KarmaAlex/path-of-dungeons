@@ -9,8 +9,8 @@ public class Burn extends Effect{
 
     private int turnsLeft;
 
-    public Burn(Entity target){
-        super(target);
+    public Burn(){
+        super(Effects.BURN);
         turnsLeft = BURN_DURATION;
     }
 
@@ -23,6 +23,11 @@ public class Burn extends Effect{
     @Override
     public void onTurnEnd(Entity target) {
         if(turnsLeft < 1) target.removeEffect(this);
+    }
+
+    @Override
+    public void addStack(){
+        this.turnsLeft += BURN_DURATION;
     }
 
 }
