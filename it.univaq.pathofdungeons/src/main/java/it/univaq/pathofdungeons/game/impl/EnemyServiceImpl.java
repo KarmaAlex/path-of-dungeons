@@ -1,24 +1,60 @@
 package it.univaq.pathofdungeons.game.impl;
 
+import java.util.Random;
+
+import it.univaq.pathofdungeons.domain.BattleActions;
 import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
-import it.univaq.pathofdungeons.domain.spells.Spell;
+import it.univaq.pathofdungeons.domain.entity.player.Player;
+import it.univaq.pathofdungeons.game.BattleService;
 import it.univaq.pathofdungeons.game.EntityService;
+import it.univaq.pathofdungeons.game.MissingManaException;
+import it.univaq.pathofdungeons.game.MissingTargetException;
 
 public class EnemyServiceImpl implements EntityService {
 
-    public void attack(Entity source, Entity target){}
+    private Random rand = new Random();
+    private static final BattleActions[] enemyActions = new BattleActions[] {BattleActions.ATTACK, BattleActions.DEFEND, BattleActions.SPELL};
 
-    public void move(Entity source){}
-
-    public void updateHealth(Entity source, int amount){
-        source.updateStat(EntityStats.HEALTH, amount);
-        if(source.getStat(EntityStats.HEALTH) < 1) this.onDeath(source);
+    //TODO: possibly implement slightly more sophisticated AI
+    @Override
+    public boolean chooseAction(BattleService bs, Entity entity){
+        BattleActions ba = enemyActions[new Random().nextInt(enemyActions.length)];
+        Player target = bs.getBattle().getPlayers().get(rand.nextInt(bs.getBattle().getPlayers().size()));
+        switch (ba) {
+            case ATTACK:
+            try{
+                bs.attack(target);
+                break;
+            } catch(MissingTargetException e){
+                e.printStackTrace();
+                break;
+            }
+            case DEFEND:
+                bs.defend();
+                break;
+            case SPELL:
+            try{
+                if(entity.getSpells().size() < 1) bs.attack(target);
+                else bs.spell(target, entity.getSpells().get(rand.nextInt(entity.getSpells().size())));
+                break;
+            } catch (MissingTargetException e){
+                e.printStackTrace();
+                break;
+            } catch(MissingManaException e){
+                e.printStackTrace();
+                break;
+            }
+            default:
+                break;
+        }
+        System.out.println(entity + " chose action " + ba + " targeting player: " + target);
+        return true;
     }
 
-    public void spell(Spell spell, Entity source, Entity target){}
+    @Override
+    public void updateHealth(Entity source, int amount){
+        source.updateStat(EntityStats.HEALTH, amount);
+    }
 
-    public void onDeath(Entity source){}
-
-    public void special(Entity source, Entity target){};
 }

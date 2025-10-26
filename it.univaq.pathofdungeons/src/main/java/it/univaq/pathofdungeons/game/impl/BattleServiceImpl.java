@@ -12,6 +12,8 @@ import it.univaq.pathofdungeons.domain.entity.EntityStats;
 import it.univaq.pathofdungeons.domain.items.Item;
 import it.univaq.pathofdungeons.domain.spells.Spell;
 import it.univaq.pathofdungeons.game.BattleService;
+import it.univaq.pathofdungeons.game.MissingManaException;
+import it.univaq.pathofdungeons.game.MissingTargetException;
 
 public class BattleServiceImpl implements BattleService {
     Battle battle;
@@ -24,15 +26,23 @@ public class BattleServiceImpl implements BattleService {
         this.turnOrder = new LinkedList<>(battle.getPlayers());
         this.turnOrder.addAll(battle.getEnemies());
         Collections.sort(turnOrder);
-        this.head = turnOrder.getFirst();
+        this.head = turnOrder.removeFirst();
         this.turnHolder = head;
+        this.turnOrder.add(turnHolder);
     }
 
     @Override
-    public void attack(Entity target){
+    public Battle getBattle(){ return this.battle; }
+
+    @Override
+    public void attack(Entity target) throws MissingTargetException{
         float mult = 1;
         if(new Random().nextInt(100) < turnHolder.getStat(EntityStats.CRITCHANCE)) mult = 1.5f;
-        target.updateStat(EntityStats.HEALTH, (int)(turnHolder.getStat(EntityStats.PHYSATTACK) * mult) - target.getStat(EntityStats.PHYSDEFENCE));
+        target.updateStat(EntityStats.HEALTH, Math.min(-((int)(turnHolder.getStat(EntityStats.PHYSATTACK) * mult) - target.getStat(EntityStats.PHYSDEFENCE)), -1));
+        for(Effect e: this.turnHolder.getOnHitEffects()){
+            e.apply(target);
+        }
+        this.checkDeath(target);
     }
 
     @Override
@@ -53,37 +63,52 @@ public class BattleServiceImpl implements BattleService {
     }
 
     @Override
-    public void spell(Entity target, Spell spell) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'spell'");
+    public void spell(Entity target, Spell spell) throws MissingTargetException, MissingManaException{
+        //TODO: Handle missing mana
+        if(turnHolder.getStat(EntityStats.MANA) < spell.getCost()) throw new MissingManaException();
+        spell.applySpell(turnHolder, target);
+        this.turnHolder.updateStat(EntityStats.MANA, -spell.getCost());
+        this.checkDeath(target);
     }
 
     @Override
-    public void turnStart(){
+    public boolean turnStart(){
         for(Effect e: turnHolder.getEffects()){
             e.onTurnStart(turnHolder);
         }
+        return this.turnHolder.getEntityService().chooseAction(this, turnHolder);
     }
 
     @Override
     public void turnEnd(){
-        for(Effect e: turnHolder.getEffects()){
-            e.onTurnEnd(turnHolder);
+        for(Effect e: this.turnHolder.getEffects()){
+            e.onTurnEnd(this.turnHolder);
         }
-        if(turnOrder.getFirst().equals(head)){
-            Collections.sort(turnOrder);
-            head = turnOrder.getFirst();
-            turnHolder = head;
+        this.checkDeath(turnHolder);
+        if(turnOrder.getFirst().equals(this.head)){
+            Collections.sort(this.turnOrder);
+            this.head = this.turnOrder.removeFirst();
+            this.turnHolder = this.head;
+            this.turnOrder.add(this.turnHolder);
         }
         else{
-            turnHolder = turnOrder.removeFirst();
-            turnOrder.add(turnHolder);
+            this.turnHolder = this.turnOrder.removeFirst();
+            this.turnOrder.add(this.turnHolder);
         }
     }
 
     @Override
     public int diceRoll(int faces){
-        return new Random().nextInt(faces);
+        return new Random().nextInt(faces) + 1;
     }
+
+    private void checkDeath(Entity target){
+        if(target.getStat(EntityStats.HEALTH) < 1){
+            this.battle.removeEntity(target);
+            this.turnOrder.remove(target);
+        }
+    }
+
+    public Entity getTurnHolder(){ return this.turnHolder; }
 
 }

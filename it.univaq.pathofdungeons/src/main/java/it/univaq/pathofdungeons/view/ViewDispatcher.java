@@ -41,7 +41,6 @@ public class ViewDispatcher {
     }
 
     public void battleMenu(Battle battle) throws ViewException{
-        System.out.println(battle.getPlayers());
         View<Battle> view = loadView("battleView");
         view.getController().initialize(battle);
         Parent battleView = view.getView();

@@ -2,6 +2,7 @@ package it.univaq.pathofdungeons.domain;
 
 import java.util.LinkedList;
 
+import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.domain.entity.enemies.Enemy;
 import it.univaq.pathofdungeons.domain.entity.player.Player;
 import it.univaq.pathofdungeons.game.BattleService;
@@ -27,5 +28,7 @@ public class Battle {
     public void removePlayer(Player player){ this.players.remove(player); }
     public void addEnemy(Enemy enemy){ this.enemies.add(enemy); }
     public void removeEnemy(Enemy enemy){ this.enemies.remove(enemy); }
+    public void removeEntity(Entity entity){ this.enemies.remove(entity); this.players.remove(entity); }
     public BattleService getBattleService(){ return this.battleService; }
+    public boolean isFinished(){ return this.enemies.size() < 1 || this.players.size() < 1; }
 }

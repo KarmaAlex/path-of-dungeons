@@ -65,8 +65,6 @@ public class GameViewController implements DataInitializable<Game>{
         moveRight.setOnAction((event)->{ this.move(DungeonDirections.RIGHT); });
         interactBtn.setOnAction((event)->{ game.getDungeon().getCurrentRoom().onInteract(game.getPlayers()); });
 
-        System.out.println(root);
-
         root.setOnKeyReleased((event)->{
                     if(event.getCode() == KeyCode.A || event.getCode() == KeyCode.LEFT){ moveLeft.fire(); }
                     else if(event.getCode() == KeyCode.D || event.getCode() == KeyCode.RIGHT){ moveRight.fire(); }

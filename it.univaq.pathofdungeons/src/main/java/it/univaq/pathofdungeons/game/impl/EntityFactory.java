@@ -11,12 +11,14 @@ import it.univaq.pathofdungeons.domain.entity.enemies.Enemy;
 import it.univaq.pathofdungeons.domain.entity.enemies.EnemyTypes;
 import it.univaq.pathofdungeons.domain.entity.player.Player;
 import it.univaq.pathofdungeons.domain.entity.player.PlayerClasses;
+import it.univaq.pathofdungeons.domain.spells.Spells;
 import it.univaq.pathofdungeons.game.EntityStatsNotFoundException;
 
 public class EntityFactory {
     private static final String EXT = ".properties";
     private static final String PLAYER_BASE = "config/player/";
     private static final String ENEMY_BASE = "config/enemy/";
+    private static final String STARTING_SPELL = "startingspell";
 
     /**
      * Generates a new player with the given class
@@ -76,9 +78,6 @@ public class EntityFactory {
      */
     private static void getStats(Entity ent, String type, String base) throws EntityStatsNotFoundException{
         Properties prop = new Properties();
-        //String absolutePath = "/home/alex/development/LPO/univaq-dungeon-quest-path-of-dungeons/it.univaq.pathofdungeons/target/classes/" + base + type.toLowerCase() + EXT;
-        //System.out.println("Attempting to load resource: " + absolutePath); // Debugging line
-        //try (InputStream stream = new java.io.FileInputStream(absolutePath)) {
         try(InputStream stream = Thread.currentThread().getContextClassLoader().getResourceAsStream(base + type.toLowerCase() + EXT)){
             prop.load(stream);
             for(EntityStats stat: EntityStats.values()){
@@ -86,6 +85,8 @@ public class EntityFactory {
                 else if(stat == EntityStats.MANA) ent.setStat(EntityStats.MANA, ent.getStat(EntityStats.MAXMANA));
                 else ent.setStat(stat, Integer.parseInt(prop.getProperty(stat.toString())));
             }
+            String spell = prop.getProperty(STARTING_SPELL);
+            if (spell != null) ent.addSpell(SpellFactory.getSpell(Spells.valueOf(spell.toUpperCase())));
         } catch(IOException e){
             throw new EntityStatsNotFoundException("Errore nella lettura del file per l'entità " + type);
         } catch(NullPointerException e){

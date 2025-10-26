@@ -29,7 +29,7 @@ public abstract class Effect {
     public boolean equals(Object e){
         if(!(e instanceof Effect)) return false;
         Effect eff = (Effect)e;
-        if (this.effectType == eff.effectType) return true;
+        if (this.effectType.equals(eff.effectType)) return true;
         return false;
     }
 }

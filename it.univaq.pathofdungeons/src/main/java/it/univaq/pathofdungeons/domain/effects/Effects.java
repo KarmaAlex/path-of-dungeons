@@ -8,5 +8,6 @@ public enum Effects {
     FREEZE,
     ELECTROCUTE,
     REGENERATION,
-    DEFEND
+    DEFEND,
+    HEAL
 }

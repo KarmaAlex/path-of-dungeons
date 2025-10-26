@@ -109,7 +109,7 @@ public class MainMenuController implements DataInitializable<Object>{
             for(int i = 0; i < numPlayers; i++){if((names.get(i).isVisible() && names.get(i).getText() == null) || classes.get(i).valueProperty() == null) return;}
             for(int i = 0; i < numPlayers; i++){
                 try{
-                        players.add(EntityFactory.getPlayer(PlayerClasses.fromString(classes.get(i).valueProperty().get())));
+                        players.add(EntityFactory.getPlayer(PlayerClasses.valueOf(classes.get(i).valueProperty().get().toUpperCase())));
                         players.getLast().setName(names.get(i).getText());
                     } catch(EntityStatsNotFoundException e){
                         //TODO add error label for missing stats

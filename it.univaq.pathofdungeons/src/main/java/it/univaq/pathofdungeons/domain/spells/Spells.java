@@ -4,5 +4,11 @@ public enum Spells {
     FIREBALL,
     HEAL,
     POISONBOLT,
-    ICICLE
+    ICICLE,
+    MAGMASHOT,
+    MAGICSLASH,
+    MAGICSHIELD,
+    HARDEN,
+    LIFESTEAL,
+    HASTE
 }
