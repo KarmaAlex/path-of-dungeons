@@ -4,8 +4,6 @@ import java.util.ArrayList;
 
 import it.univaq.pathofdungeons.domain.dungeon.rooms.Room;
 
-//TODO: Switch to coordinate based room parameters, finding is O(n^2) so it should be used rarely
-
 /**
  * Class that represents the grid representation of the map of the dungeon
  * Used primarily to check for room adjacency when deciding passages between them and for drawing the map on the interface

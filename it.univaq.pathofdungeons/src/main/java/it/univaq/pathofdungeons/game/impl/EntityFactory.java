@@ -14,6 +14,9 @@ import it.univaq.pathofdungeons.domain.entity.player.PlayerClasses;
 import it.univaq.pathofdungeons.domain.spells.Spells;
 import it.univaq.pathofdungeons.game.EntityStatsNotFoundException;
 
+/**
+ * Factory that returns new instances of entitites of various types.
+ */
 public class EntityFactory {
     private static final String EXT = ".properties";
     private static final String PLAYER_BASE = "config/player/";

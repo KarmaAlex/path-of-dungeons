@@ -17,6 +17,7 @@ public class EnemyServiceImpl implements EntityService {
     private static final BattleActions[] enemyActions = new BattleActions[] {BattleActions.ATTACK, BattleActions.DEFEND, BattleActions.SPELL};
 
     //TODO: possibly implement slightly more sophisticated AI
+    //TODO: update using new targeting system
     @Override
     public boolean chooseAction(BattleService bs, Entity entity){
         BattleActions ba = enemyActions[new Random().nextInt(enemyActions.length)];

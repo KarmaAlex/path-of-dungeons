@@ -16,9 +16,14 @@ import it.univaq.pathofdungeons.domain.dungeon.rooms.Room;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.SecretRoom;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.Shop;
 
+/**
+ * Utility class that contains the logic for generating the dungeon map.
+ */
 public class DungeonGenerator{
     private static final int DOOR_GEN_CHANCE_PERC = 30;
     private static final int ROOM_GEN_CHANCE_PERC = 60;
+    
+    private DungeonGenerator(){}
 
     /**
      * Generates a dungeon of a given size by adding rooms to its map randomly. This happens by exploring

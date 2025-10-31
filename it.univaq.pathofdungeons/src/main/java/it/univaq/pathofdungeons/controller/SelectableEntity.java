@@ -6,16 +6,11 @@ import javafx.scene.control.Button;
 public class SelectableEntity {
     private Button button;
     private Entity entity;
-    private BattleViewController controller;
 
-    public SelectableEntity(Button b, Entity e, BattleViewController bvc){
+    public SelectableEntity(Button b, Entity e){
         this.button = b;
         this.entity = e;
-        this.controller = bvc;
-
-        this.button.setOnAction((event) -> {
-            this.controller.setSelected(this);
-        });
+        this.button.setDisable(true);
     }
 
     public Entity getEntity(){ return this.entity; }

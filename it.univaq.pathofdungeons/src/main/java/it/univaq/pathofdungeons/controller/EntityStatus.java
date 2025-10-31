@@ -3,13 +3,13 @@ package it.univaq.pathofdungeons.controller;
 import javafx.scene.control.Labeled;
 
 public class EntityStatus {
-    Labeled nameLabel;
-    Labeled healthLabel;
-    int health;
-    int maxHealth;
-    Labeled manaLabel;
-    int mana;
-    int maxMana;
+    private Labeled nameLabel;
+    private Labeled healthLabel;
+    private int health;
+    private int maxHealth;
+    private Labeled manaLabel;
+    private int mana;
+    private int maxMana;
 
     public EntityStatus(SelectableEntity nameL, Labeled healthL, Labeled manaL, String name, int health, int maxHealth, int mana, int maxMana){
         this(nameL.getButton(), healthL, manaL, name, health, maxHealth, mana, maxMana);

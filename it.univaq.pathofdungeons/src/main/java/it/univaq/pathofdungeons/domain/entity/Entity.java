@@ -3,15 +3,26 @@ package it.univaq.pathofdungeons.domain.entity;
 import java.util.HashMap;
 import java.util.LinkedList;
 
+import it.univaq.pathofdungeons.domain.BasicAttack;
+import it.univaq.pathofdungeons.domain.BattleAction;
+import it.univaq.pathofdungeons.domain.BattleActions;
+import it.univaq.pathofdungeons.domain.Defend;
+import it.univaq.pathofdungeons.domain.SpecialAttack;
+import it.univaq.pathofdungeons.domain.TargetTypes;
 import it.univaq.pathofdungeons.domain.effects.Effect;
 import it.univaq.pathofdungeons.domain.spells.Spell;
 import it.univaq.pathofdungeons.game.EntityService;
 
+/**
+ * Class that represents a generic entity with stats, a series of actions they can perform in battle,
+ * spells they can use, effects and an associated EntityService.
+ */
 public abstract class Entity implements Comparable<Entity>{
     private final static int MAX_SPELLS = 5;
     private String name;
 
     private HashMap<EntityStats, Integer> stats;
+    private HashMap<BattleActions, BattleAction> battleActions;
     
     private LinkedList<Effect> onHitEffects;
     private LinkedList<Effect> effects;
@@ -21,27 +32,43 @@ public abstract class Entity implements Comparable<Entity>{
 
     public Entity(EntityService characterService){
         this.entityService = characterService;
-        onHitEffects = new LinkedList<>();
-        effects = new LinkedList<>();
-        stats = new HashMap<>();
-        spells = new LinkedList<>();
+        this.onHitEffects = new LinkedList<>();
+        this.effects = new LinkedList<>();
+        this.stats = new HashMap<>();
+        this.spells = new LinkedList<>();
+        this.battleActions = new HashMap<>();
+        this.battleActions.put(BattleActions.ATTACK, new BasicAttack());
+        this.battleActions.put(BattleActions.DEFEND, new Defend());
+    }
+
+    public Entity(EntityService characterService, SpecialAttack spA){
+        this(characterService);
+        this.battleActions.put(BattleActions.SPECIAL, spA);
     }
 
     public String getName() { return name; }
 
+    /**
+     * Updates the entity's stat by adding amount
+     * @param stat EntityStats object of the stat that needs to be updated
+     * @param amount amount to add to the stat's value
+     */
     public void updateStat(EntityStats stat, int amount){
         if(stat == EntityStats.HEALTH) updateHealth(amount);
         else if(stat == EntityStats.MANA) updateMana(amount); 
         else this.stats.put(stat, this.stats.get(stat) + amount);
     }
 
+    /**
+     * Sets the entity's stat to a specific amount
+     * @param stat stat to be updated
+     * @param amount value to set the stat to
+     */
     public void setStat(EntityStats stat, int amount){
         this.stats.put(stat, amount);
     }
 
-    public int getStat(EntityStats stat){
-        return stats.get(stat);
-    }
+    public int getStat(EntityStats stat){ return stats.get(stat); }
 
     private void updateHealth(int amount){ this.stats.put(EntityStats.HEALTH, Math.min(Math.max(this.stats.get(EntityStats.HEALTH) + amount, 0), this.stats.get(EntityStats.MAXHEALTH))); }
 
@@ -65,6 +92,11 @@ public abstract class Entity implements Comparable<Entity>{
 
     public LinkedList<Spell> getSpells(){ return new LinkedList<>(this.spells); }
 
+    /**
+     * Adds a spell to the entity's spell list as long as its size does not exceed MAX_SPELLS value
+     * @param spell spell to be added
+     * @return true if the spell is added, false otherwise
+     */
     public boolean addSpell(Spell spell){
         if(this.spells.size() == MAX_SPELLS) return false;
         this.spells.add(spell);
@@ -72,6 +104,13 @@ public abstract class Entity implements Comparable<Entity>{
     }
 
     public void removeSpell(Spell spell){ spells.remove(spell); }
+
+    /**
+     * Returns the target type of the given action
+     * @param ba BattleActions object of the action we want to know the targeting of
+     * @return TargetTypes object representing the targeting type of the action
+     */
+    public TargetTypes getActionTargets(BattleActions ba){ return this.battleActions.get(ba).equals(null) ? null : this.battleActions.get(ba).getTargets(); }
 
     @Override
     public int compareTo(Entity e){

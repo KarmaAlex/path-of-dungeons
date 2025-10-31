@@ -15,6 +15,10 @@ import it.univaq.pathofdungeons.game.BattleService;
 import it.univaq.pathofdungeons.game.MissingManaException;
 import it.univaq.pathofdungeons.game.MissingTargetException;
 
+/**
+ * Implementation of the BattleService interface that handles actions entities can take in battle,
+ * turn orders and the eventual death of entities.
+ */
 public class BattleServiceImpl implements BattleService {
     Battle battle;
     LinkedList<Entity> turnOrder;
@@ -102,6 +106,10 @@ public class BattleServiceImpl implements BattleService {
         return new Random().nextInt(faces) + 1;
     }
 
+    /**
+     * Check if the target entity has died, in that case we remove it from the turn order and from the battle
+     * @param target Entity to check the state of 
+     */
     private void checkDeath(Entity target){
         if(target.getStat(EntityStats.HEALTH) < 1){
             this.battle.removeEntity(target);

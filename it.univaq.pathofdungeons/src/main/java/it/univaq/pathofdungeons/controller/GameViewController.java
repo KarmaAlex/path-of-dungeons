@@ -19,7 +19,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-
+//TODO: update stats when switching back from battle
 public class GameViewController implements DataInitializable<Game>{
     @FXML
     HBox root;

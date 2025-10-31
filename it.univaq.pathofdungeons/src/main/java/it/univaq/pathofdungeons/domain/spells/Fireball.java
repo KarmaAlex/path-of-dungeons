@@ -2,6 +2,7 @@ package it.univaq.pathofdungeons.domain.spells;
 
 import java.util.Random;
 
+import it.univaq.pathofdungeons.domain.TargetTypes;
 import it.univaq.pathofdungeons.domain.effects.Effects;
 import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.game.MissingTargetException;
@@ -13,7 +14,7 @@ public class Fireball extends Spell{
     private static final int BURN_CHANCE = 50;
 
     public Fireball(){
-        super(SPELL_NAME, Effects.BURN, FIREBALL_DAMAGE, FIREBALL_COST);
+        super(SPELL_NAME, Effects.BURN, FIREBALL_DAMAGE, FIREBALL_COST, TargetTypes.ENEMY);
     }
 
     @Override

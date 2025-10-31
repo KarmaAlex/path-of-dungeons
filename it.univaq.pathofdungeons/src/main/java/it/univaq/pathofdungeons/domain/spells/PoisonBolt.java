@@ -1,5 +1,6 @@
 package it.univaq.pathofdungeons.domain.spells;
 
+import it.univaq.pathofdungeons.domain.TargetTypes;
 import it.univaq.pathofdungeons.domain.effects.Effects;
 import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.game.MissingTargetException;
@@ -10,7 +11,7 @@ public class PoisonBolt extends Spell{
     private static final int SPELL_COST = 25;
 
     public PoisonBolt(){
-        super(SPELL_NAME, Effects.POISON, SPELL_DAMAGE, SPELL_COST);
+        super(SPELL_NAME, Effects.POISON, SPELL_DAMAGE, SPELL_COST, TargetTypes.ENEMY);
     }
 
     @Override
