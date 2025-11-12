@@ -29,6 +29,7 @@ public abstract class Entity implements Comparable<Entity>{
     private LinkedList<Spell> spells;
 
     private EntityService entityService;
+    private EntityInventory inventory;
 
     public Entity(EntityService characterService){
         this.entityService = characterService;
@@ -39,11 +40,17 @@ public abstract class Entity implements Comparable<Entity>{
         this.battleActions = new HashMap<>();
         this.battleActions.put(BattleActions.ATTACK, new BasicAttack());
         this.battleActions.put(BattleActions.DEFEND, new Defend());
+        inventory = new EntityInventory();
     }
 
     public Entity(EntityService characterService, SpecialAttack spA){
         this(characterService);
         this.battleActions.put(BattleActions.SPECIAL, spA);
+    }
+
+    public Entity(EntityService characterService, EntityInventory ei){
+        this(characterService);
+        this.inventory = ei;
     }
 
     public String getName() { return name; }
@@ -111,6 +118,8 @@ public abstract class Entity implements Comparable<Entity>{
      * @return TargetTypes object representing the targeting type of the action
      */
     public TargetTypes getActionTargets(BattleActions ba){ return this.battleActions.get(ba).equals(null) ? null : this.battleActions.get(ba).getTargets(); }
+
+    public EntityInventory getInventory(){ return this.inventory; }
 
     @Override
     public int compareTo(Entity e){

@@ -20,11 +20,6 @@ class RunnerTest {
 	}
 
 	@Test
-	void test() {
-		assertEquals(10, it.somma(5, 5));
-	}
-
-	@Test
 	void testDungeonMapRepeated(){
 		final int TEST_RUNS = 100;
 		long startTime = System.currentTimeMillis();

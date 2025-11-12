@@ -24,13 +24,16 @@ public class EntityFactory {
     private static final String STARTING_SPELL = "startingspell";
 
     /**
-     * Generates a new player with the given class
+     * Generates a new player with the given class and loads its corresponding loadout
      * @param pClass PlayerClasses object of the desired class
      * @return a new Player object with the specified class and associated stats
      * @throws EntityStatsNotFoundException in case the class has no associated stats/the file is not readable
      */
     public static Player getPlayer(PlayerClasses pClass) throws EntityStatsNotFoundException{
-        Player player = new Player(EntityServiceFactory.getService(Player.class), pClass);
+        Player player = new Player(
+            EntityServiceFactory.getService(Player.class),
+            pClass,
+            EquippableFactory.getPlayerLoadout(pClass));
         getStats(player, pClass.toString(), PLAYER_BASE);
         return player;
     }

@@ -9,9 +9,6 @@ public class Runner extends Application{
 
 	public static void main(String[] args) {
 		launch(args);
-
-		/* Runner x = new Runner();
-		System.out.println(x.somma(4,6)); */
 	}
 
 	@Override
@@ -22,9 +19,5 @@ public class Runner extends Application{
 		} catch (ViewException e){
 			e.printStackTrace();
 		}
-	}
-
-	public int somma(int x, int y) {
-		return x + y;
 	}
 }

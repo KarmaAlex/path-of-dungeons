@@ -41,6 +41,8 @@ public class GameViewController implements DataInitializable<Game>{
     Button moveDown;
     @FXML
     Button interactBtn;
+    @FXML
+    VBox playerInventory;
 
     private Game game;
     private Label[][] dungeonGrid;
@@ -64,6 +66,21 @@ public class GameViewController implements DataInitializable<Game>{
         moveDown.setOnAction((event)->{ this.move(DungeonDirections.DOWN); });
         moveRight.setOnAction((event)->{ this.move(DungeonDirections.RIGHT); });
         interactBtn.setOnAction((event)->{ game.getDungeon().getCurrentRoom().onInteract(game.getPlayers()); });
+
+        for(int i = 0; i < this.game.getPlayers().size(); i++){
+            Button b = (Button)playerInventory.getChildren().get(i);
+            int j = i;
+            b.setVisible(true);
+            b.setOnAction((event)->{
+                try{
+                    System.out.println(game.getPlayers().get(j));
+                    System.out.println(game.getPlayers().get(j).getInventory());
+                    ViewDispatcher.getInstance().inventoryMenu(game.getPlayers().get(j).getInventory());
+                } catch(ViewException e){
+                    e.printStackTrace();
+                }
+            });
+        }
 
         root.setOnKeyReleased((event)->{
                     if(event.getCode() == KeyCode.A || event.getCode() == KeyCode.LEFT){ moveLeft.fire(); }
