@@ -25,6 +25,8 @@ public abstract class Effect {
 
     public void onApply(Entity target){}
 
+    public Effects getType(){ return this.effectType; }
+
     @Override
     public boolean equals(Object e){
         if(!(e instanceof Effect)) return false;

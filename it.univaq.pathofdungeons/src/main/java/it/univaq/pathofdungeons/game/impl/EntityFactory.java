@@ -30,11 +30,9 @@ public class EntityFactory {
      * @throws EntityStatsNotFoundException in case the class has no associated stats/the file is not readable
      */
     public static Player getPlayer(PlayerClasses pClass) throws EntityStatsNotFoundException{
-        Player player = new Player(
-            EntityServiceFactory.getService(Player.class),
-            pClass,
-            EquippableFactory.getPlayerLoadout(pClass));
+        Player player = new Player(EntityServiceFactory.getService(Player.class), pClass);
         getStats(player, pClass.toString(), PLAYER_BASE);
+        InventoryServiceImpl.getInstance().loadLoadout(EquippableFactory.getPlayerLoadout(pClass), player);
         return player;
     }
 

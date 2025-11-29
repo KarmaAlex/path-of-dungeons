@@ -8,7 +8,7 @@
         "rarity":"COMMON",
         "stats":{
             "CRITCHANCE":1,
-            "HEALTH":15
+            "MAXHEALTH":15
         }
     }
 }

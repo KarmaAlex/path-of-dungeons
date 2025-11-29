@@ -220,7 +220,7 @@ public class BattleViewController implements DataInitializable<Battle>{
     private void handleTurnEnd(){
         if(this.battle.isFinished()){
             try{
-                ViewDispatcher.getInstance().returnToGame();
+                ViewDispatcher.getInstance().previousView();
             } catch(ViewException e){
                 e.printStackTrace();
             }

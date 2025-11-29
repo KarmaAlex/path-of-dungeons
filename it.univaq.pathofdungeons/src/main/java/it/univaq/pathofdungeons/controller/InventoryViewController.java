@@ -38,14 +38,13 @@ public class InventoryViewController implements DataInitializable<EntityInventor
 
     @Override
     public void initialize(EntityInventory data) {
-        System.out.println(data);
         this.initializeMap();
         for(EquipSlots es: EquipSlots.values()){
             if(data.getItemSlot(es) != null) this.inventory.get(es).setText(data.getItemSlot(es).getName());
         }
         backBtn.setOnAction((event)->{
             try{
-                ViewDispatcher.getInstance().returnToGame();
+                ViewDispatcher.getInstance().previousView();
             } catch(ViewException e){
                 e.printStackTrace();
             }

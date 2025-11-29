@@ -2,6 +2,7 @@ package it.univaq.pathofdungeons.view;
 
 import java.io.IOException;
 
+import it.univaq.pathofdungeons.controller.DataInitializable;
 import it.univaq.pathofdungeons.domain.Battle;
 import it.univaq.pathofdungeons.domain.Game;
 import it.univaq.pathofdungeons.domain.entity.EntityInventory;
@@ -22,6 +23,7 @@ public class ViewDispatcher {
     private Stage stage;
     private static ViewDispatcher viewDispatcher = new ViewDispatcher();
     private Parent lastView;
+    private DataInitializable<?> lastController;
 
     private ViewDispatcher(){}
 
@@ -45,26 +47,22 @@ public class ViewDispatcher {
         view.getController().postInitialize();
     }
 
-    public void battleMenu(Battle battle) throws ViewException{
-        View<Battle> view = loadView(BATTLE_VIEW);
-        view.getController().initialize(battle);
-        Parent battleView = view.getView();
-        lastView = this.stage.getScene().getRoot();
-        this.stage.getScene().setRoot(battleView);
-        view.getController().postInitialize();
-    }
+    public void battleMenu(Battle battle) throws ViewException{ changeViewReturnable(battle, BATTLE_VIEW); }
 
-    public void returnToGame() throws ViewException{
-        this.stage.getScene().setRoot(lastView);
-        this.stage.getScene().getRoot().requestFocus();
-    }
+    public void inventoryMenu(EntityInventory ei) throws ViewException{ changeViewReturnable(ei, INVENTORY_VIEW); }
 
-    public void inventoryMenu(EntityInventory ei) throws ViewException{
-        View<EntityInventory> view = loadView(INVENTORY_VIEW);
-        view.getController().initialize(ei);
-        Parent invView = view.getView();
-        lastView = this.stage.getScene().getRoot();
-        this.stage.getScene().setRoot(invView);
+    public void previousView() throws ViewException{
+        this.stage.getScene().setRoot(this.lastView);
+        this.lastController.postInitialize();
+    }
+    
+    private <T> void changeViewReturnable(T data, String viewName) throws ViewException{
+        View<T> view = loadView(viewName);
+        view.getController().initialize(data);
+        Parent curView = view.getView();
+        this.lastView = this.stage.getScene().getRoot();
+        this.lastController = view.getController();
+        this.stage.getScene().setRoot(curView);
         view.getController().postInitialize();
     }
 

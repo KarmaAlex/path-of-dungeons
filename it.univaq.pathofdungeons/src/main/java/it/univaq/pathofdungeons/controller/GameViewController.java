@@ -52,7 +52,6 @@ public class GameViewController implements DataInitializable<Game>{
     public void initialize(Game data){
         this.game = data;
         playerStatuses = new LinkedList<>();
-        this.updateStatus();
         dungeonGrid = new Label[dungeonMap.getColumnCount()][dungeonMap.getRowCount()];
         for(int i = 0; i < dungeonGrid.length; i++){
             for(int j = 0; j < dungeonGrid[i].length; j++){
@@ -73,8 +72,8 @@ public class GameViewController implements DataInitializable<Game>{
             b.setVisible(true);
             b.setOnAction((event)->{
                 try{
-                    System.out.println(game.getPlayers().get(j));
-                    System.out.println(game.getPlayers().get(j).getInventory());
+                    /* System.out.println(game.getPlayers().get(j));
+                    System.out.println(game.getPlayers().get(j).getInventory()); */
                     ViewDispatcher.getInstance().inventoryMenu(game.getPlayers().get(j).getInventory());
                 } catch(ViewException e){
                     e.printStackTrace();
@@ -93,6 +92,7 @@ public class GameViewController implements DataInitializable<Game>{
 
     public void postInitialize(){
         root.requestFocus();
+        this.updateStatus();
     }
 
     /**

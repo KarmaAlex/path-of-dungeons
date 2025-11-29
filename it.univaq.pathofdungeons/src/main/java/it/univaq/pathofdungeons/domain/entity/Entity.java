@@ -10,6 +10,7 @@ import it.univaq.pathofdungeons.domain.Defend;
 import it.univaq.pathofdungeons.domain.SpecialAttack;
 import it.univaq.pathofdungeons.domain.TargetTypes;
 import it.univaq.pathofdungeons.domain.effects.Effect;
+import it.univaq.pathofdungeons.domain.effects.Effects;
 import it.univaq.pathofdungeons.domain.spells.Spell;
 import it.univaq.pathofdungeons.game.EntityService;
 
@@ -48,11 +49,6 @@ public abstract class Entity implements Comparable<Entity>{
         this.battleActions.put(BattleActions.SPECIAL, spA);
     }
 
-    public Entity(EntityService characterService, EntityInventory ei){
-        this(characterService);
-        this.inventory = ei;
-    }
-
     public String getName() { return name; }
 
     /**
@@ -61,9 +57,22 @@ public abstract class Entity implements Comparable<Entity>{
      * @param amount amount to add to the stat's value
      */
     public void updateStat(EntityStats stat, int amount){
-        if(stat == EntityStats.HEALTH) updateHealth(amount);
-        else if(stat == EntityStats.MANA) updateMana(amount); 
-        else this.stats.put(stat, this.stats.get(stat) + amount);
+        switch(stat){
+            case HEALTH:
+                this.updateHealth(amount);
+                break;
+            case MANA:
+                this.updateMana(amount);
+                break;
+            case MAXHEALTH:
+                this.updateMaxHealth(amount);
+                break;
+            case MAXMANA:
+                this.updateMaxMana(amount);
+                break;
+            default:
+                this.stats.put(stat, this.stats.get(stat) + amount);
+        }
     }
 
     /**
@@ -81,11 +90,25 @@ public abstract class Entity implements Comparable<Entity>{
 
     private void updateMana(int amount){ this.stats.put(EntityStats.MANA, Math.min(Math.max(this.stats.get(EntityStats.MANA) + amount, 0), this.stats.get(EntityStats.MAXMANA))); }
 
+    private void updateMaxHealth(int amount){ this.stats.put(EntityStats.MAXHEALTH, this.stats.get(EntityStats.MAXHEALTH) + amount); this.updateHealth(amount); }
+
+    private void updateMaxMana(int amount){ this.stats.put(EntityStats.MAXMANA, this.stats.get(EntityStats.MAXMANA) + amount); this.updateMana(amount); }
+
     public LinkedList<Effect> getOnHitEffects() { return new LinkedList<>(onHitEffects); }
 
-    public void addOnHitEffect(Effect effect) { onHitEffects.add(effect); }
+    public void addOnHitEffect(Effect effect) { 
+        if(onHitEffects.contains(effect)) return;
+        onHitEffects.add(effect);
+    }
 
-    public void removeOnHitEffect(Effect effect) { onHitEffects.remove(effect); }
+    public boolean removeOnHitEffect(Effects effect) { 
+        for(Effect e: onHitEffects){
+            if(e.getType().equals(effect)) {
+                return onHitEffects.remove(e);
+            }
+        }
+        return false;
+    }
 
     public LinkedList<Effect> getEffects() { return new LinkedList<>(effects); }
 
