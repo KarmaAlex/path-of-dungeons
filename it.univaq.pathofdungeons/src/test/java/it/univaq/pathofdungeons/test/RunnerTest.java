@@ -8,7 +8,10 @@ import org.junit.jupiter.api.Test;
 import it.univaq.pathofdungeons.Runner;
 import it.univaq.pathofdungeons.domain.dungeon.Dungeon;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonSizes;
+import it.univaq.pathofdungeons.domain.items.equippable.Equippable;
+import it.univaq.pathofdungeons.domain.items.equippable.Rarities;
 import it.univaq.pathofdungeons.game.impl.DungeonGenerator;
+import it.univaq.pathofdungeons.game.impl.EquippableFactory;
 
 class RunnerTest {
 	
@@ -44,6 +47,22 @@ class RunnerTest {
 		System.out.println(dungeon);
 		System.out.println("Single dungeon generation test completed. Execution time: " + (endTime - startTime) + "ms");
 		assertTrue(true);
+	}
+
+	@Test
+	void testRandomItem(){
+		System.out.println(EquippableFactory.getRandomItem());
+		assertTrue(true);
+	}
+
+	@Test
+	void testRandomItems(){
+		for(int i = 0; i < 1000; i++){
+			Equippable item = EquippableFactory.getRandomItem();
+			assertEquals(item.getRarity().getNumStats(), item.getStats().size());
+			if(item.getRarity().equals(Rarities.EPIC) || item.getRarity().equals(Rarities.LEGENDARY)) assertNotNull(item.getEffect());
+			if(item.getRarity().equals(Rarities.LEGENDARY)) assertNotNull(item.getSpell());
+		}
 	}
 
 }
