@@ -7,7 +7,7 @@ public class Defend extends Effect{
     private static final float DEFENCE_MULT = 0.25f;
 
     public Defend(){
-        super(Effects.DEFEND);
+        super(Effects.DEFEND ,false);
     }
 
     @Override

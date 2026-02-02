@@ -44,6 +44,8 @@ public interface BattleService {
      * Handles actions to be ran at the end of the current turn
      */
     void turnEnd();
+    void battleEnd();
+    boolean isPlayerWin();
     int diceRoll(int faces);
     Battle getBattle();
     Entity getTurnHolder();

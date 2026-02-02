@@ -100,7 +100,6 @@ public class MainMenuController implements DataInitializable<Object>{
                 classes.get(i).setVisible(true);
             }
             playBtn.setVisible(true);
-            // TODO disable the submit button after it has been clicked once
         });
 
         playBtn.setOnAction((ActionEvent event) -> {

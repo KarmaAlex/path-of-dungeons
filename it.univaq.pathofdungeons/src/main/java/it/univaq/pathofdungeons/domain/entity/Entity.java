@@ -10,6 +10,7 @@ import it.univaq.pathofdungeons.domain.Defend;
 import it.univaq.pathofdungeons.domain.SpecialAttack;
 import it.univaq.pathofdungeons.domain.TargetTypes;
 import it.univaq.pathofdungeons.domain.effects.Effect;
+import it.univaq.pathofdungeons.domain.effects.EffectInfo;
 import it.univaq.pathofdungeons.domain.effects.Effects;
 import it.univaq.pathofdungeons.domain.spells.Spell;
 import it.univaq.pathofdungeons.game.EntityService;
@@ -26,7 +27,7 @@ public abstract class Entity implements Comparable<Entity>{
     private HashMap<BattleActions, BattleAction> battleActions;
     
     private LinkedList<Effect> onHitEffects;
-    private LinkedList<Effect> effects;
+    private HashMap<Effects, EffectInfo> effects;
     private LinkedList<Spell> spells;
 
     private EntityService entityService;
@@ -35,7 +36,7 @@ public abstract class Entity implements Comparable<Entity>{
     public Entity(EntityService characterService){
         this.entityService = characterService;
         this.onHitEffects = new LinkedList<>();
-        this.effects = new LinkedList<>();
+        this.effects = new HashMap<>();
         this.stats = new HashMap<>();
         this.spells = new LinkedList<>();
         this.battleActions = new HashMap<>();
@@ -110,11 +111,11 @@ public abstract class Entity implements Comparable<Entity>{
         return false;
     }
 
-    public LinkedList<Effect> getEffects() { return new LinkedList<>(effects); }
+    public HashMap<Effects, EffectInfo> getEffects() { return new HashMap<>(effects); }
 
-    public void addEffect(Effect effect) { effects.add(effect); }
+    public void addEffect(Effect effect) { effects.put(effect.getType(), new EffectInfo(effect)); }
 
-    public void removeEffect(Effect effect) { effects.remove(effect); }
+    public void removeEffect(Effect effect) { effects.remove(effect.getType()); }
 
     public EntityService getEntityService() { return entityService; }
 

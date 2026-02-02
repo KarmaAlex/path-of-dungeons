@@ -9,6 +9,8 @@ import it.univaq.pathofdungeons.domain.effects.Effect;
 import it.univaq.pathofdungeons.domain.effects.Effects;
 import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
+import it.univaq.pathofdungeons.domain.entity.enemies.Enemy;
+import it.univaq.pathofdungeons.domain.entity.player.Player;
 import it.univaq.pathofdungeons.domain.items.Item;
 import it.univaq.pathofdungeons.domain.spells.Spell;
 import it.univaq.pathofdungeons.game.BattleService;
@@ -20,10 +22,12 @@ import it.univaq.pathofdungeons.game.MissingTargetException;
  * turn orders and the eventual death of entities.
  */
 public class BattleServiceImpl implements BattleService {
-    Battle battle;
-    LinkedList<Entity> turnOrder;
-    Entity head;
-    Entity turnHolder;
+    private Battle battle;
+    private LinkedList<Entity> turnOrder;
+    private Entity head;
+    private Entity turnHolder;
+    private LinkedList<Enemy> initialEnemies;
+    private boolean playersWon;
 
     public BattleServiceImpl(Battle battle){ 
         this.battle = battle;
@@ -33,6 +37,8 @@ public class BattleServiceImpl implements BattleService {
         this.head = turnOrder.removeFirst();
         this.turnHolder = head;
         this.turnOrder.add(turnHolder);
+        this.initialEnemies = new LinkedList<>(battle.getEnemies());
+        this.playersWon = false;
     }
 
     @Override
@@ -44,7 +50,7 @@ public class BattleServiceImpl implements BattleService {
         if(new Random().nextInt(100) < turnHolder.getStat(EntityStats.CRITCHANCE)) mult = 1.5f;
         target.updateStat(EntityStats.HEALTH, Math.min(-((int)(turnHolder.getStat(EntityStats.PHYSATTACK) * mult) - target.getStat(EntityStats.PHYSDEFENCE)), -1));
         for(Effect e: this.turnHolder.getOnHitEffects()){
-            e.apply(target);
+            EffectService.applyEffect(e, target);
         }
         this.checkDeath(target);
     }
@@ -77,18 +83,22 @@ public class BattleServiceImpl implements BattleService {
 
     @Override
     public boolean turnStart(){
-        for(Effect e: turnHolder.getEffects()){
-            e.onTurnStart(turnHolder);
-        }
+        //TODO: find out why sometimes battles freeze on the player's turn
+        EffectService.onTurnStart(turnHolder);
         return this.turnHolder.getEntityService().chooseAction(this, turnHolder);
     }
 
     @Override
     public void turnEnd(){
-        for(Effect e: this.turnHolder.getEffects()){
-            e.onTurnEnd(this.turnHolder);
+        for(Entity e : turnOrder){
+            System.out.println(e.getEffects());
         }
+        EffectService.onTurnEnd(turnHolder);
         this.checkDeath(turnHolder);
+        if(battle.isFinished()){
+            this.battleEnd();
+            return;
+        }
         if(turnOrder.getFirst().equals(this.head)){
             Collections.sort(this.turnOrder);
             this.head = this.turnOrder.removeFirst();
@@ -100,6 +110,32 @@ public class BattleServiceImpl implements BattleService {
             this.turnOrder.add(this.turnHolder);
         }
     }
+
+    @Override
+    public void battleEnd(){
+        if(this.battle.getEnemies().size() < 1){
+            //Battle was won, generate drops
+            this.battle.getRoom().getItems().addAll(EquippableFactory.generateDrops(this.initialEnemies));
+            System.out.println("Battle finished and players won");
+            //Retrieve and give gold to players
+            int goldTotal = 0;
+            for(Enemy e: this.initialEnemies) goldTotal += e.getInventory().getGold();
+            int playersSize = this.getBattle().getPlayers().size();
+            //Split gold evenly, if not divisible by number of alive players give a random player the rest of the gold
+            if(goldTotal % playersSize != 0){
+                this.battle.getPlayers().get(new Random().nextInt(playersSize)).getInventory().addGold(goldTotal % playersSize);
+            }
+            for(Player p: this.battle.getPlayers()) p.getInventory().addGold(goldTotal / playersSize);
+            this.playersWon = true;
+            return;
+        }
+        this.playersWon = false;
+        System.out.println("Battle finished and enemies won");
+        //TODO: Battle has been lost
+    }
+
+    @Override
+    public boolean isPlayerWin(){ return this.playersWon; }
 
     @Override
     public int diceRoll(int faces){

@@ -20,6 +20,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 //TODO: update stats when switching back from battle
+//TODO: update borders using new css from inventory view
 public class GameViewController implements DataInitializable<Game>{
     @FXML
     HBox root;
@@ -74,7 +75,7 @@ public class GameViewController implements DataInitializable<Game>{
                 try{
                     /* System.out.println(game.getPlayers().get(j));
                     System.out.println(game.getPlayers().get(j).getInventory()); */
-                    ViewDispatcher.getInstance().inventoryMenu(game.getPlayers().get(j).getInventory());
+                    ViewDispatcher.getInstance().inventoryMenu(game.getPlayers().get(j));
                 } catch(ViewException e){
                     e.printStackTrace();
                 }
@@ -158,7 +159,7 @@ public class GameViewController implements DataInitializable<Game>{
         Room lastRoom = game.getDungeon().getCurrentRoom();
         if(!game.getDungeon().getDungeonService().movePlayers(dir) && game.getDungeon().getCurrentRoom() != lastRoom && game.getDungeon().getCurrentRoom().getRoomType() == RoomTypes.COMBAT){
             try{
-                ViewDispatcher.getInstance().battleMenu(new Battle(game.getPlayers(), game.getDungeon().getCurrentRoom().getEnemies()));
+                ViewDispatcher.getInstance().battleMenu(new Battle(game.getPlayers(), game.getDungeon().getCurrentRoom()));
             } catch(ViewException e){
                 e.printStackTrace();
             }

@@ -34,6 +34,8 @@ public class DungeonGenerator{
      */
     public static Dungeon createDungeon(int size){
         Room startingRoom = new BasicRoom();
+        //Explore the room we create
+        startingRoom.onEnter();
         DungeonGrid grid = new DungeonGrid();
         Room currentRoom = startingRoom;
         int numRooms = 1;

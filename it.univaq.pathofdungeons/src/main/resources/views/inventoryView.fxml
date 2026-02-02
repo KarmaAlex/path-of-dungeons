@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -8,8 +9,9 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.univaq.pathofdungeons.controller.InventoryViewController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" stylesheets="@inventoryView.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.univaq.pathofdungeons.controller.InventoryViewController">
    <children>
       <HBox prefHeight="400.0" prefWidth="200.0">
          <children>
@@ -35,22 +37,93 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Label fx:id="helmetSlot" text="Helmet" GridPane.columnIndex="1" />
-                  <Label fx:id="weaponSlot" text="Weapon" />
-                  <Label fx:id="chestpieceSlot" text="Chestpiece" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <Label fx:id="beltSlot" text="Belt" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                  <Label fx:id="leftringSlot" text="Left ring" GridPane.rowIndex="1" />
-                  <Label fx:id="rightringSlot" text="Right ring" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                  <Label fx:id="bootsSlot" text="Boots" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                  <Label fx:id="glovesSlot" text="Gloves" GridPane.rowIndex="2" />
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <Label fx:id="weaponSlot" alignment="CENTER" styleClass="unequipped" text="Weapon" />
+                     </children>
+                     <styleClass>
+                        <String fx:value="border" />
+                        <String fx:value="border-tl" />
+                     </styleClass>
+                  </VBox>
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1">
+                     <children>
+                        <Label fx:id="helmetSlot" styleClass="unequipped" text="Helmet" />
+                     </children>
+                     <styleClass>
+                        <String fx:value="border" />
+                        <String fx:value="border-tlr" />
+                     </styleClass>
+                  </VBox>
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                     <children>
+                        <Label fx:id="rightringSlot" styleClass="unequipped" text="Right ring" />
+                     </children>
+                     <styleClass>
+                        <String fx:value="border" />
+                        <String fx:value="border-brt" />
+                     </styleClass>
+                  </VBox>
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <children>
+                        <Label fx:id="chestpieceSlot" styleClass="unequipped" text="Chestpiece" />
+                     </children>
+                     <styleClass>
+                        <String fx:value="border" />
+                        <String fx:value="border-all" />
+                     </styleClass>
+                  </VBox>
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.rowIndex="1">
+                     <children>
+                        <Label fx:id="leftringSlot" styleClass="unequipped" text="Left ring" />
+                     </children>
+                     <styleClass>
+                        <String fx:value="border" />
+                        <String fx:value="border-tlb" />
+                     </styleClass>
+                  </VBox>
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.rowIndex="2">
+                     <children>
+                        <Label fx:id="glovesSlot" styleClass="unequipped" text="Gloves" />
+                     </children>
+                     <styleClass>
+                        <String fx:value="border" />
+                        <String fx:value="border-bl" />
+                     </styleClass>
+                  </VBox>
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                     <children>
+                        <Label fx:id="beltSlot" style="-fx-opacity: 0.4;" styleClass="unequipped" text="Belt" />
+                     </children>
+                     <styleClass>
+                        <String fx:value="border" />
+                        <String fx:value="border-brl" />
+                     </styleClass>
+                  </VBox>
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                     <children>
+                        <Label fx:id="bootsSlot" styleClass="unequipped" text="Boots" />
+                     </children>
+                     <styleClass>
+                        <String fx:value="border" />
+                        <String fx:value="border-brl" />
+                     </styleClass>
+                  </VBox>
                </children>
             </GridPane>
-            <VBox prefHeight="200.0" prefWidth="490.0" />
+            <VBox fx:id="statsPane" alignment="CENTER" prefHeight="200.0" prefWidth="490.0" styleClass="border-with-top" />
          </children>
       </HBox>
       <HBox prefHeight="400.0" prefWidth="200.0">
          <children>
-            <VBox prefHeight="200.0" prefWidth="390.0" />
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="390.0">
+               <children>
+                  <Label fx:id="gold" text="Label">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Label>
+               </children></VBox>
             <GridPane fx:id="inventoryGrid" gridLinesVisible="true">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />

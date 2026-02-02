@@ -17,6 +17,7 @@ public class EntityInventory {
     private ArrayList<Consumable> itemSlots;
     private int numEquips;
     private int numItems;
+    private int gold;
 
     public EntityInventory(){
         this.equips = new HashMap<>();
@@ -27,6 +28,7 @@ public class EntityInventory {
         itemSlots = new ArrayList<>(ITEM_SLOTS_NUM);
         numEquips = 0;
         numItems = 0;
+        gold = 0;
     }
 
     public EntityInventory(Loadout loadout){
@@ -79,8 +81,10 @@ public class EntityInventory {
     }
 
     public boolean isEquipSlotsFull(){ return numEquips >= EQUIP_SLOTS_NUM; }
-
     public boolean isItemSlotsFull(){ return numItems >= ITEM_SLOTS_NUM; }
+    public void addGold(int amount){ this.gold += amount; }
+    public void removeGold(int amount){ this.gold -= amount; }
+    public int getGold(){ return this.gold; }
 
     @Override
     public String toString(){

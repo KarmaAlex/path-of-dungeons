@@ -3,10 +3,19 @@ package it.univaq.pathofdungeons.domain.effects;
 import it.univaq.pathofdungeons.domain.entity.Entity;
 
 public abstract class Effect {
-    Effects effectType;
+    private Effects effectType;
+    private boolean stackable;
+    private int duration;
 
-    public Effect(Effects effect){
+    public Effect(Effects effect, boolean stackable){
         this.effectType = effect;
+        this.stackable = stackable;
+        this.duration = 0;
+    }
+
+    public Effect(Effects effect, boolean stackable, int dur){
+        this(effect, stackable);
+        this.duration = dur;
     }
 
     public void onTurnStart(Entity target){}
@@ -14,24 +23,16 @@ public abstract class Effect {
     public void onTurnEnd(Entity target){}
 
     public void apply(Entity target){
-        for(Effect e: target.getEffects()){
-            if(this.equals(e)) e.addStack();
-        }
+
         target.addEffect(this);
         this.onApply(target);
     }
-
-    public void addStack(){};
 
     public void onApply(Entity target){}
 
     public Effects getType(){ return this.effectType; }
 
-    @Override
-    public boolean equals(Object e){
-        if(!(e instanceof Effect)) return false;
-        Effect eff = (Effect)e;
-        if (this.effectType.equals(eff.effectType)) return true;
-        return false;
-    }
+    public int getDuration(){return this.duration;}
+
+    public boolean isStackable(){ return stackable; }
 }

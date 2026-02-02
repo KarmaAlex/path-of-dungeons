@@ -5,7 +5,7 @@ import java.io.IOException;
 import it.univaq.pathofdungeons.controller.DataInitializable;
 import it.univaq.pathofdungeons.domain.Battle;
 import it.univaq.pathofdungeons.domain.Game;
-import it.univaq.pathofdungeons.domain.entity.EntityInventory;
+import it.univaq.pathofdungeons.domain.entity.Entity;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -49,7 +49,7 @@ public class ViewDispatcher {
 
     public void battleMenu(Battle battle) throws ViewException{ changeViewReturnable(battle, BATTLE_VIEW); }
 
-    public void inventoryMenu(EntityInventory ei) throws ViewException{ changeViewReturnable(ei, INVENTORY_VIEW); }
+    public void inventoryMenu(Entity e) throws ViewException{ changeViewReturnable(e, INVENTORY_VIEW); }
 
     public void previousView() throws ViewException{
         this.stage.getScene().setRoot(this.lastView);

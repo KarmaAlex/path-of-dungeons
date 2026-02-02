@@ -5,6 +5,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.Random;
 import java.util.Set;
 
@@ -14,6 +15,7 @@ import it.univaq.pathofdungeons.domain.Loadout;
 import it.univaq.pathofdungeons.domain.effects.Debuffs;
 import it.univaq.pathofdungeons.domain.effects.Effects;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
+import it.univaq.pathofdungeons.domain.entity.enemies.Enemy;
 import it.univaq.pathofdungeons.domain.entity.player.PlayerClasses;
 import it.univaq.pathofdungeons.domain.items.EquipSlots;
 import it.univaq.pathofdungeons.domain.items.EquippableStatInfo;
@@ -35,6 +37,7 @@ public class EquippableFactory {
     private static final String BASES_BASE = "config/item_bases/";
     private static final String[] BASES_PATHS = new String[] {"belts", "boots", "chestpieces", "gloves", "helmets", "rings", "weapons"};
     private static final HashMap<EquipSlots, ArrayList<BaseItem>> basesMap;
+    private static final int DROP_GENERATION_CHANCE = 30;
 
     static {
         basesMap = new HashMap<>();
@@ -126,5 +129,15 @@ public class EquippableFactory {
             e.printStackTrace();
         }
         return null;
+    }
+
+    public static LinkedList<Equippable> generateDrops(LinkedList<Enemy> enemies){
+        //TODO: improve implementation
+        LinkedList<Equippable> drops = new LinkedList<>();
+        Random rand = new Random();
+        for(int i = 0; i < enemies.size(); i++){
+            if(rand.nextInt(100) < DROP_GENERATION_CHANCE) drops.add(EquippableFactory.getRandomItem());
+        }
+        return drops;
     }
 }

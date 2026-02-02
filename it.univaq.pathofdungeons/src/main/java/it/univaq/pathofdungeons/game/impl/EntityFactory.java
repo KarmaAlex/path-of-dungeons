@@ -22,6 +22,8 @@ public class EntityFactory {
     private static final String PLAYER_BASE = "config/player/";
     private static final String ENEMY_BASE = "config/enemy/";
     private static final String STARTING_SPELL = "startingspell";
+    private static final int MAX_ENEMY_GOLD = 100;
+    private static final int MIN_ENEMY_GOLD = 10;
 
     /**
      * Generates a new player with the given class and loads its corresponding loadout
@@ -45,6 +47,8 @@ public class EntityFactory {
     public static Enemy getEnemy(EnemyTypes type) throws EntityStatsNotFoundException{
         Enemy enemy = new Enemy(EntityServiceFactory.getService(Enemy.class), type);
         getStats(enemy, type.toString(), ENEMY_BASE);
+        //TODO: change gold given to entities based on their difficulty rating
+        enemy.getInventory().addGold(new Random().nextInt(MIN_ENEMY_GOLD, MAX_ENEMY_GOLD + 1));
         return enemy;
     }
 
@@ -87,7 +91,7 @@ public class EntityFactory {
             for(EntityStats stat: EntityStats.values()){
                 if(stat == EntityStats.HEALTH) ent.setStat(EntityStats.HEALTH, ent.getStat(EntityStats.MAXHEALTH));
                 else if(stat == EntityStats.MANA) ent.setStat(EntityStats.MANA, ent.getStat(EntityStats.MAXMANA));
-                else ent.setStat(stat, Integer.parseInt(prop.getProperty(stat.toString())));
+                else ent.setStat(stat, Integer.parseInt(prop.getProperty(stat.name().toLowerCase())));
             }
             String spell = prop.getProperty(STARTING_SPELL);
             if (spell != null) ent.addSpell(SpellFactory.getSpell(Spells.valueOf(spell.toUpperCase())));
