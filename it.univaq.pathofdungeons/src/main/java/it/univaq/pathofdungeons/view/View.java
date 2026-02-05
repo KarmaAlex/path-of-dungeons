@@ -3,6 +3,9 @@ package it.univaq.pathofdungeons.view;
 import it.univaq.pathofdungeons.controller.DataInitializable;
 import javafx.scene.Parent;
 
+/**
+ * Class that represents a view with its associated controller
+ */
 public class View<T> {
     private Parent view;
     private DataInitializable<T> mainMenuController;

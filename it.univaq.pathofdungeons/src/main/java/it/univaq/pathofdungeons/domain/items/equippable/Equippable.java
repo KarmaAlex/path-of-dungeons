@@ -15,12 +15,14 @@ public abstract class Equippable extends Item{
     BaseItem item;
     Spells spell;
 
-    public Equippable(BaseItem item, HashMap<EntityStats, Integer> stats, Effects effect, Rarities rarity, Spells spell){
-        this.item = item;
+    public Equippable(BaseItem base, HashMap<EntityStats, Integer> stats, Effects effect, Rarities rarity, Spells spell){
+        super(1,1, "test");
+        this.item = base;
         this.itemStats = stats;
         this.onHitEffect = effect;
         this.rarity = rarity;
         this.spell = spell;
+        this.setEquippable(true);
     }
 
     public EquipSlots getSlot(){ return this.item.getSlot(); }
@@ -28,7 +30,7 @@ public abstract class Equippable extends Item{
     public Effects getEffect(){ return this.onHitEffect; }
     public HashMap<EntityStats, Integer> getStats(){ return this.itemStats; }
     public Rarities getRarity(){ return this.rarity; }
-    public String getName(){ return this.item.toString(); }
+    public String getName(){ return this.item.getName(); }
     public BaseItem getBase(){ return this.item; }
     public void setBase(BaseItem b){ this.item = b; }
     public Spells getSpell(){ return this.spell; }

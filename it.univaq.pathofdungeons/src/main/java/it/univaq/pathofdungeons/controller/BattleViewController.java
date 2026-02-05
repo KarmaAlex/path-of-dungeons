@@ -31,51 +31,23 @@ import javafx.scene.input.KeyCode;
  */
 public class BattleViewController implements DataInitializable<Battle>{
     @FXML
-    HBox root;
+    private HBox root;
     @FXML
-    HBox playerStatus;
+    private HBox playerStatus, enemyStatus;
     @FXML
-    HBox enemyStatus;
+    private Button attackButton, spellButton, spellBtn1, spellBtn2, spellBtn3, spellBtn4, spellBtn5, defendButton, specialButton, itemButton, spellBack;
     @FXML
-    Button attackButton;
+    private GridPane actionsPane, spellsPane;
     @FXML
-    Button spellButton;
+    private TextFlow battleLog;
     @FXML
-    Button spellBtn1;
-    @FXML
-    Button spellBtn2;
-    @FXML
-    Button spellBtn3;
-    @FXML
-    Button spellBtn4;
-    @FXML
-    Button spellBtn5;
-    @FXML
-    Button defendButton;
-    @FXML
-    Button specialButton;
-    @FXML
-    Button itemButton;
-    @FXML
-    GridPane actionsPane;
-    @FXML
-    GridPane spellsPane;
-    @FXML
-    Button spellBack;
-    @FXML
-    TextFlow battleLog;
-    @FXML
-    ScrollPane scrollPane;
+    private ScrollPane scrollPane;
 
-    Battle battle;
-    LinkedList<EntityStatus> playerStatuses;
-    LinkedList<EntityStatus> enemyStatuses;
-    LinkedList<Button> actionButtons;
-    LinkedList<Button> spellButtons;
-    LinkedList<SelectableEntity> playerSelectors;
-    LinkedList<SelectableEntity> enemySelectors;
-    Entity turnHolder;
-    Entity lastTurnHolder;
+    private Battle battle;
+    private LinkedList<EntityStatus> playerStatuses, enemyStatuses;
+    private LinkedList<Button> actionButtons, spellButtons;
+    private LinkedList<SelectableEntity> playerSelectors, enemySelectors;
+    private Entity turnHolder, lastTurnHolder;
 
     @Override
     public void initialize(Battle data) {

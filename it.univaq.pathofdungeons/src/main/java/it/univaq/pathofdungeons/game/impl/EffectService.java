@@ -9,12 +9,20 @@ public class EffectService {
 
     private EffectService(){};
 
+    /**
+     * Resolves all effects that should be applied at the start of the turn
+     * @param turnHolder entity the effects should be resolved on
+     */
     public static void onTurnStart(Entity turnHolder) {
         for(Effects e: turnHolder.getEffects().keySet()){
             turnHolder.getEffects().get(e).getEffect().onTurnStart(turnHolder);
         }
     }
 
+    /**
+     * Resolves all effects that should be applied at the end of the turn
+     * @param turnHolder entity the effects should be resolved on
+     */
     public static void onTurnEnd(Entity turnHolder) {
         for(Effects e: turnHolder.getEffects().keySet()){
             turnHolder.getEffects().get(e).getEffect().onTurnEnd(turnHolder);
@@ -26,6 +34,11 @@ public class EffectService {
         
     }
 
+    /**
+     * Applies an effect to a given entity
+     * @param e effect to be applied
+     * @param target target of the effect
+     */
     public static void applyEffect(Effect e, Entity target) {
         if(target.getEffects().containsKey(e.getType()) && e.isStackable()){
             target.getEffects().get(e.getType()).incrStacks();
@@ -36,6 +49,11 @@ public class EffectService {
         }
     }
     
+    /**
+     * Removes an effect from the target's list of active effects
+     * @param e effect to be removed
+     * @param target entity to remove the effect from
+     */
     public static void removeEffect(Effect e, Entity target){
         target.getEffects().remove(e.getType());
     }

@@ -34,7 +34,7 @@ public class EntityFactory {
     public static Player getPlayer(PlayerClasses pClass) throws EntityStatsNotFoundException{
         Player player = new Player(EntityServiceFactory.getService(Player.class), pClass);
         getStats(player, pClass.toString(), PLAYER_BASE);
-        InventoryServiceImpl.getInstance().loadLoadout(EquippableFactory.getPlayerLoadout(pClass), player);
+        InventoryService.loadLoadout(EquippableFactory.getPlayerLoadout(pClass), player);
         return player;
     }
 
@@ -48,7 +48,7 @@ public class EntityFactory {
         Enemy enemy = new Enemy(EntityServiceFactory.getService(Enemy.class), type);
         getStats(enemy, type.toString(), ENEMY_BASE);
         //TODO: change gold given to entities based on their difficulty rating
-        enemy.getInventory().addGold(new Random().nextInt(MIN_ENEMY_GOLD, MAX_ENEMY_GOLD + 1));
+        InventoryService.addGold(enemy ,new Random().nextInt(MIN_ENEMY_GOLD, MAX_ENEMY_GOLD + 1));
         return enemy;
     }
 

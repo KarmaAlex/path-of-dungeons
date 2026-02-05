@@ -1,8 +1,10 @@
 package it.univaq.pathofdungeons.domain.items.equippable;
 
+import java.io.Serializable;
+
 import it.univaq.pathofdungeons.domain.items.EquipSlots;
 
-public class BaseItem {
+public class BaseItem implements Serializable{
     private String name;
     private EquipSlots slot;
 
@@ -15,5 +17,7 @@ public class BaseItem {
     public EquipSlots getSlot(){ return this.slot; }
 
     @Override
-    public String toString(){ return this.name; }
+    public String toString(){
+        return String.format("Name: %s, Slot: %s", this.name, this.slot);
+    }
 }

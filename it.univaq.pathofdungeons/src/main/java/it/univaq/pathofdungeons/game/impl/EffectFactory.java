@@ -9,6 +9,11 @@ import it.univaq.pathofdungeons.domain.effects.Heal;
 import it.univaq.pathofdungeons.domain.effects.Poison;
 
 public class EffectFactory{
+    /**
+     * Returns an instance of an effect based on the give Effects object
+     * @param effect object representing the type of effect wanted
+     * @return a new instance of that effect
+     */
     public static Effect getEffect(Effects effect){
         switch(effect){
             case BURN:

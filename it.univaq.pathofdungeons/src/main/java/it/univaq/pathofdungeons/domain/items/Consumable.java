@@ -2,15 +2,10 @@ package it.univaq.pathofdungeons.domain.items;
 
 public class Consumable extends Item{
     private ConsumableType type;
-    private int amount;
-    private int maxStack;
+    
 
-    public int getAmount(){ return this.amount; }
-
-    public boolean addStack(int amount){
-        if(this.amount + amount > maxStack) return false;
-        this.amount += amount;
-        return true;
+    public Consumable(int amount, int maxStack, String name){
+        super(amount, maxStack, name);
     }
 
     @Override

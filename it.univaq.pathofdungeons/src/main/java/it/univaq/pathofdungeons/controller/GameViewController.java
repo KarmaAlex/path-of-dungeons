@@ -23,31 +23,17 @@ import javafx.scene.layout.VBox;
 //TODO: update borders using new css from inventory view
 public class GameViewController implements DataInitializable<Game>{
     @FXML
-    HBox root;
+    private HBox root;
     @FXML
-    VBox playerName;
+    private VBox playerName, playerHealth, playerMana, playerInventory;
     @FXML
-    VBox playerHealth;
+    private GridPane dungeonMap;
     @FXML
-    VBox playerMana;
-    @FXML
-    GridPane dungeonMap;
-    @FXML
-    Button moveLeft;
-    @FXML
-    Button moveRight;
-    @FXML
-    Button moveUp;
-    @FXML
-    Button moveDown;
-    @FXML
-    Button interactBtn;
-    @FXML
-    VBox playerInventory;
+    private Button moveLeft, moveRight, moveUp, moveDown, interactBtn;
 
     private Game game;
     private Label[][] dungeonGrid;
-    LinkedList<EntityStatus> playerStatuses;
+    private LinkedList<EntityStatus> playerStatuses;
 
     @Override
     public void initialize(Game data){
@@ -81,7 +67,8 @@ public class GameViewController implements DataInitializable<Game>{
                 }
             });
         }
-
+        
+        //Add the ability to move using arrow keys or WASD
         root.setOnKeyReleased((event)->{
                     if(event.getCode() == KeyCode.A || event.getCode() == KeyCode.LEFT){ moveLeft.fire(); }
                     else if(event.getCode() == KeyCode.D || event.getCode() == KeyCode.RIGHT){ moveRight.fire(); }
@@ -155,6 +142,10 @@ public class GameViewController implements DataInitializable<Game>{
         }
     }
 
+    /**
+     * Shifts the grid of the dungeon by one tile in the given direction and renders it
+     * @param dir DungeonDirections direction to move the dungeon grid
+     */
     private void move(DungeonDirections dir){
         Room lastRoom = game.getDungeon().getCurrentRoom();
         if(!game.getDungeon().getDungeonService().movePlayers(dir) && game.getDungeon().getCurrentRoom() != lastRoom && game.getDungeon().getCurrentRoom().getRoomType() == RoomTypes.COMBAT){
@@ -167,6 +158,9 @@ public class GameViewController implements DataInitializable<Game>{
         renderDungeon();
     }
 
+    /**
+     * Updates the status of players on the left side of the screen in the game view
+     */
     private void updateStatus(){
         LinkedList<Player> players = game.getPlayers();
         if(players.size() < playerStatuses.size() || playerStatuses.size() == 0){

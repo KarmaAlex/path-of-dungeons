@@ -123,9 +123,10 @@ public class BattleServiceImpl implements BattleService {
             int playersSize = this.getBattle().getPlayers().size();
             //Split gold evenly, if not divisible by number of alive players give a random player the rest of the gold
             if(goldTotal % playersSize != 0){
-                this.battle.getPlayers().get(new Random().nextInt(playersSize)).getInventory().addGold(goldTotal % playersSize);
+                Player p = this.battle.getPlayers().get(new Random().nextInt(playersSize));
+                InventoryService.addGold(p, goldTotal % playersSize);
             }
-            for(Player p: this.battle.getPlayers()) p.getInventory().addGold(goldTotal / playersSize);
+            for(Player p: this.battle.getPlayers()) InventoryService.addGold(p, goldTotal / playersSize);
             this.playersWon = true;
             return;
         }

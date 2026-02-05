@@ -56,6 +56,12 @@ public class EquippableFactory {
         }
     }
 
+    /**
+     * Returns a random equippable item. Item generation happens in phases, first a random base item from the predefined list is chose, 
+     * then a rarity which determines the amount of stats it can have, 
+     * then the stats are chosen randomly. Finally if the rarity is epic a random effect is chosen and if legendary a random spell is chosen.
+     * @return a randomly generated equippable item
+     */
     public static Equippable getRandomItem(){
         Random rand = new Random();
         EquipSlots slot = EquipSlots.values()[rand.nextInt(EquipSlots.values().length)];
@@ -119,6 +125,11 @@ public class EquippableFactory {
         }    
     }
 
+    /**
+     * Loads a player loadout from the ones defined in the properties folder and returns it
+     * @param pclass character class of the loadout to be loaded
+     * @return the loaded loadout
+     */
     public static Loadout getPlayerLoadout(PlayerClasses pclass){
         // Reminder that JSON.parseObject will call constructors with default values if an entry is present but no value is assigned
         try(InputStream is = Thread.currentThread().getContextClassLoader().getResourceAsStream(LOADOUTS_BASE + pclass.toString().toLowerCase() + LOADOUTS_EXT)){
@@ -131,6 +142,12 @@ public class EquippableFactory {
         return null;
     }
 
+    /**
+     * Has a chance to generate a random equippable item based on the amount of enemies in the room. Each enemy has the same generation chance.
+     * This method should be called after a battle room is completed using the initial enemies inside it.
+     * @param enemies list of enemies in the room that was just completed
+     * @return a possibly empty list of generated items
+     */
     public static LinkedList<Equippable> generateDrops(LinkedList<Enemy> enemies){
         //TODO: improve implementation
         LinkedList<Equippable> drops = new LinkedList<>();

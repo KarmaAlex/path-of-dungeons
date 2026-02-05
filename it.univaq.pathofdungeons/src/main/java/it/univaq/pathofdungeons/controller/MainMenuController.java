@@ -3,6 +3,7 @@ package it.univaq.pathofdungeons.controller;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedList;
+import java.util.List;
 
 import it.univaq.pathofdungeons.domain.Game;
 import it.univaq.pathofdungeons.domain.dungeon.Dungeon;
@@ -21,46 +22,21 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
-public class MainMenuController implements DataInitializable<Object>{
+public class MainMenuController implements DataInitializable<List<String>>{
     private static final int MAX_PLAYERS = 4;
 
     @FXML
     private ChoiceBox<Integer> sizeInput;
-
     @FXML
     private ChoiceBox<Integer> playersInput;
-
     @FXML
-    private Label playerLabel1;
+    private Label playerLabel1, playerLabel2, playerLabel3, playerLabel4;
     @FXML
-    private Label playerLabel2;
+    private TextField playerName1, playerName2, playerName3, playerName4;
     @FXML
-    private Label playerLabel3;
+    private ChoiceBox<String> classInput1, classInput2, classInput3, classInput4;
     @FXML
-    private Label playerLabel4;
-
-    @FXML
-    private TextField playerName1;
-    @FXML
-    private TextField playerName2;
-    @FXML
-    private TextField playerName3;
-    @FXML
-    private TextField playerName4;
-
-    @FXML
-    private ChoiceBox<String> classInput1;
-    @FXML
-    private ChoiceBox<String> classInput2;
-    @FXML
-    private ChoiceBox<String> classInput3;
-    @FXML
-    private ChoiceBox<String> classInput4;
-
-    @FXML
-    private Button submitBtn;
-    @FXML
-    private Button playBtn;
+    private Button submitBtn, playBtn;
 
     private ArrayList<Label> labels;
     private ArrayList<TextField> names;
@@ -71,9 +47,9 @@ public class MainMenuController implements DataInitializable<Object>{
     /*
      * As noted in the javafx documentation implementing the Initializable interface is deprecated,
      * the preferred method is assigning the controller in the FXML file and defining the initialize method
-     * with the correct annotation
+     * with the correct annotation, or in this case calling this methond when switching scene
      */
-    @FXML
+    @Override
     public void initialize(){
         labels = new ArrayList<>(Arrays.asList(playerLabel1, playerLabel2, playerLabel3, playerLabel4));
         names = new ArrayList<>(Arrays.asList(playerName1, playerName2, playerName3, playerName4));
@@ -129,5 +105,23 @@ public class MainMenuController implements DataInitializable<Object>{
     }
 
     @Override
-    public void initialize(Object o){};
+    public void initialize(List<String> params){
+        LinkedList<Player> players = new LinkedList<>();
+        for(int i = 0; i < Integer.parseInt(params.get(0)); i++){
+            try{
+                players.add(EntityFactory.getPlayer(PlayerClasses.valueOf(params.get(1).toUpperCase())));
+                players.getLast().setName(params.get(2));
+            } catch(EntityStatsNotFoundException e){
+                System.out.println(e.getMessage());
+                return;
+            }    
+        }
+        Dungeon dungeon = DungeonGenerator.createDungeon(Integer.parseInt(params.get(3)));
+        Game game = new Game(players, dungeon);
+        try{
+            ViewDispatcher.getInstance().gameView(game);
+        } catch(ViewException e){
+            e.printStackTrace();
+        }
+    };
 }

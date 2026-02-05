@@ -15,7 +15,12 @@ public class Runner extends Application{
 	public void start(Stage stage){
 		try {
 			ViewDispatcher viewDispatcher = ViewDispatcher.getInstance();
-			viewDispatcher.mainMenu(stage);
+			if(this.getParameters().getRaw().size() > 0 && this.getParameters().getRaw().size() < 5){
+				viewDispatcher.mainMenu(stage, this.getParameters().getRaw());
+			}
+			else {
+				viewDispatcher.mainMenu(stage);
+			}
 		} catch (ViewException e){
 			e.printStackTrace();
 		}
