@@ -7,11 +7,11 @@ import it.univaq.pathofdungeons.domain.BasicAttack;
 import it.univaq.pathofdungeons.domain.BattleAction;
 import it.univaq.pathofdungeons.domain.BattleActions;
 import it.univaq.pathofdungeons.domain.Defend;
-import it.univaq.pathofdungeons.domain.SpecialAttack;
 import it.univaq.pathofdungeons.domain.TargetTypes;
 import it.univaq.pathofdungeons.domain.effects.Effect;
 import it.univaq.pathofdungeons.domain.effects.EffectInfo;
 import it.univaq.pathofdungeons.domain.effects.Effects;
+import it.univaq.pathofdungeons.domain.specials.SpecialAttack;
 import it.univaq.pathofdungeons.domain.spells.Spell;
 import it.univaq.pathofdungeons.game.EntityService;
 
@@ -76,6 +76,11 @@ public abstract class Entity implements Comparable<Entity>{
         }
     }
 
+    public void takeDamage(int amount, boolean physical){
+        int damage = Math.min(-(amount - (physical ? this.getStat(EntityStats.PHYSDEFENCE): this.getStat(EntityStats.MAGICDEFENCE))), -1);
+        this.updateHealth(damage);
+    }
+
     /**
      * Sets the entity's stat to a specific amount
      * @param stat stat to be updated
@@ -111,6 +116,11 @@ public abstract class Entity implements Comparable<Entity>{
         return false;
     }
 
+    /**
+     * Returns a HashMap representing each unique effect on the target with their associated info, like duration, number of stacks
+     * and the effect instance itself
+     * @return
+     */
     public HashMap<Effects, EffectInfo> getEffects() { return new HashMap<>(effects); }
 
     public void addEffect(Effect effect) { effects.put(effect.getType(), new EffectInfo(effect)); }
@@ -141,9 +151,13 @@ public abstract class Entity implements Comparable<Entity>{
      * @param ba BattleActions object of the action we want to know the targeting of
      * @return TargetTypes object representing the targeting type of the action
      */
-    public TargetTypes getActionTargets(BattleActions ba){ return this.battleActions.get(ba).equals(null) ? null : this.battleActions.get(ba).getTargets(); }
+    public TargetTypes getActionTargets(BattleActions ba){ return this.battleActions.get(ba) == null ? null : this.battleActions.get(ba).getTargets(); }
 
     public EntityInventory getInventory(){ return this.inventory; }
+
+    public SpecialAttack getSpecial(){ return (SpecialAttack)this.battleActions.get(BattleActions.SPECIAL); }
+
+    public boolean isAlive(){ return this.getStat(EntityStats.HEALTH) > 0; }
 
     @Override
     public int compareTo(Entity e){

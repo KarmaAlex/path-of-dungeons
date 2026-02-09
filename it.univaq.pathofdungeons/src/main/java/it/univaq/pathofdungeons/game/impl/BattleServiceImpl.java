@@ -1,11 +1,14 @@
 package it.univaq.pathofdungeons.game.impl;
 
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Random;
 
 import it.univaq.pathofdungeons.domain.Battle;
 import it.univaq.pathofdungeons.domain.effects.Effect;
+import it.univaq.pathofdungeons.domain.effects.EffectInfo;
 import it.univaq.pathofdungeons.domain.effects.Effects;
 import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
@@ -45,39 +48,58 @@ public class BattleServiceImpl implements BattleService {
     public Battle getBattle(){ return this.battle; }
 
     @Override
-    public void attack(Entity target) throws MissingTargetException{
+    public void attack(Entity source, Entity target) throws MissingTargetException{
         float mult = 1;
         if(new Random().nextInt(100) < turnHolder.getStat(EntityStats.CRITCHANCE)) mult = 1.5f;
-        target.updateStat(EntityStats.HEALTH, Math.min(-((int)(turnHolder.getStat(EntityStats.PHYSATTACK) * mult) - target.getStat(EntityStats.PHYSDEFENCE)), -1));
+        int damage = this.applyOnHitEffects(target, (int)(turnHolder.getStat(EntityStats.PHYSATTACK) * mult), true);
+        if(damage > 0) target.takeDamage(damage, true);
         for(Effect e: this.turnHolder.getOnHitEffects()){
-            EffectService.applyEffect(e, target);
+            EffectService.applyEffect(e, source, target);
         }
         this.checkDeath(target);
     }
 
     @Override
     public void defend(){
-        EffectFactory.getEffect(Effects.DEFEND).apply(turnHolder);
+        EffectService.applyEffect(EffectFactory.getEffect(Effects.DEFEND), turnHolder, turnHolder);
     }
 
     @Override
-    public void special(Entity target){
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'special'");
+    public void special(Entity source, Entity target) throws MissingTargetException{
+        int damage = this.applyOnHitEffects(target, source.getSpecial().getDamage(), false);
+        source.getSpecial().useSpecial(source, target);
+        if(damage > 0){
+            target.takeDamage(damage, false);
+        }
     }
 
     @Override
-    public void item(Item item){
+    public void special(Entity source, List<Entity> targets) throws MissingTargetException{
+        source.getSpecial().useSpecial(source, targets);
+        for(Entity target: targets){
+            if(target.isAlive()){
+                int damage = this.applyOnHitEffects(target, source.getSpecial().getDamage(), false);
+                if(damage > 0){
+                    target.takeDamage(damage, false);
+                }
+            }
+        }
+    }
+
+    @Override
+    public void item(Entity source, Item item){
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'item'");
     }
 
     @Override
-    public void spell(Entity target, Spell spell) throws MissingTargetException, MissingManaException{
+    public void spell(Spell spell, Entity source, Entity target) throws MissingTargetException, MissingManaException{
         //TODO: Handle missing mana
         if(turnHolder.getStat(EntityStats.MANA) < spell.getCost()) throw new MissingManaException();
-        spell.applySpell(turnHolder, target);
         this.turnHolder.updateStat(EntityStats.MANA, -spell.getCost());
+        spell.applySpell(turnHolder, target);
+        int damage = this.applyOnHitEffects(target, spell.getDamage(), false);
+        if(damage > 0) target.takeDamage(damage, false);
         this.checkDeath(target);
     }
 
@@ -90,9 +112,9 @@ public class BattleServiceImpl implements BattleService {
 
     @Override
     public void turnEnd(){
-        for(Entity e : turnOrder){
+        /* for(Entity e : turnOrder){
             System.out.println(e.getEffects());
-        }
+        } */
         EffectService.onTurnEnd(turnHolder);
         this.checkDeath(turnHolder);
         if(battle.isFinished()){
@@ -138,11 +160,6 @@ public class BattleServiceImpl implements BattleService {
     @Override
     public boolean isPlayerWin(){ return this.playersWon; }
 
-    @Override
-    public int diceRoll(int faces){
-        return new Random().nextInt(faces) + 1;
-    }
-
     /**
      * Check if the target entity has died, in that case we remove it from the turn order and from the battle
      * @param target Entity to check the state of 
@@ -155,5 +172,14 @@ public class BattleServiceImpl implements BattleService {
     }
 
     public Entity getTurnHolder(){ return this.turnHolder; }
+
+    private int applyOnHitEffects(Entity target, int amount, boolean physical){
+        int damage = amount;
+        Iterator<EffectInfo> itr = target.getEffects().values().iterator();
+        while(damage > 0 && itr.hasNext()){
+            damage = itr.next().getEffect().onDamageTaken(target, damage, physical);
+        }
+        return damage;
+    }
 
 }

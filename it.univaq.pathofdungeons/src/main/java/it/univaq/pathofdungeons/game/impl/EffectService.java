@@ -29,25 +29,25 @@ public class EffectService {
         }
     }
 
-    //TODO: may or may not be needed, remember to remove if unused
-    public static void applyEffect(Effect e, Entity source, Entity target) {
-        
-    }
-
     /**
-     * Applies an effect to a given entity
+     * Applies an effect to a given entity, if the effect is already present and is stackable it adds
+     * a stack instead
      * @param e effect to be applied
+     * @param source entity the effect originates from
      * @param target target of the effect
      */
-    public static void applyEffect(Effect e, Entity target) {
+    public static void applyEffect(Effect e, Entity source, Entity target) {
         if(target.getEffects().containsKey(e.getType()) && e.isStackable()){
             target.getEffects().get(e.getType()).incrStacks();
             target.getEffects().get(e.getType()).incrDuration(e.getDuration());
         }
         else{
             target.addEffect(e);
+            e.onApply(source, target);
         }
     }
+
+    
     
     /**
      * Removes an effect from the target's list of active effects

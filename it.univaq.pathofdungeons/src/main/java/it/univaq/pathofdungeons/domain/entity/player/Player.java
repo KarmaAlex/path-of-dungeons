@@ -1,6 +1,7 @@
 package it.univaq.pathofdungeons.domain.entity.player;
 
 import it.univaq.pathofdungeons.domain.entity.Entity;
+import it.univaq.pathofdungeons.domain.specials.SpecialAttack;
 import it.univaq.pathofdungeons.game.EntityService;
 
 public class Player extends Entity {
@@ -10,6 +11,11 @@ public class Player extends Entity {
     public Player(EntityService characterService, PlayerClasses pClass){
         super(characterService);
         this.savingThrow = true;
+        this.pClass = pClass;
+    }
+
+    public Player(EntityService characterService, PlayerClasses pClass, SpecialAttack spA){
+        super(characterService, spA);
         this.pClass = pClass;
     }
 

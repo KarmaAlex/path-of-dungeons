@@ -22,13 +22,15 @@ public abstract class Effect {
 
     public void onTurnEnd(Entity target){}
 
-    public void apply(Entity target){
+    public int onDamageTaken(Entity target, int amount, boolean physical){return amount;}
+
+    public void apply(Entity source, Entity target){
 
         target.addEffect(this);
-        this.onApply(target);
+        this.onApply(source, target);
     }
 
-    public void onApply(Entity target){}
+    public void onApply(Entity source, Entity target){}
 
     public Effects getType(){ return this.effectType; }
 

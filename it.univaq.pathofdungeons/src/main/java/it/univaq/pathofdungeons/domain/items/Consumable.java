@@ -15,4 +15,9 @@ public class Consumable extends Item{
         if(o1.type.equals(this.type)) return true;
         return false;
     }
+
+    @Override
+    public String toString(){
+        return String.format("%s\nAmount: %d\nMax stack: %d", this.getName(), this.getAmount(), this.getMaxStack());
+    }
 }

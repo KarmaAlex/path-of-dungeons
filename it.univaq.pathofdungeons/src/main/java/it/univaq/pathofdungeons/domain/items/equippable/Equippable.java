@@ -37,6 +37,17 @@ public abstract class Equippable extends Item{
 
     @Override
     public String toString(){
-        return String.format("Base: %s, Stats: %s, Effect: %s, Rarity: %s", item, itemStats, onHitEffect, rarity);
+        StringBuilder sb = new StringBuilder();
+        for(EntityStats s: this.itemStats.keySet()){
+            sb.append(String.format("  %s: %d\n", s, itemStats.get(s)));
+        }
+        return String.format(
+            "Rarity: %s\nName: %s\nSlot: %s\nStats:\n%s%s%s", 
+            rarity,
+            item.getName(),
+            item.getSlot(),
+            sb.toString(),
+            onHitEffect != null ? String.format("Effect: %s\n", onHitEffect) : "",
+            spell != null ? String.format("Spell: %s", this.spell) : "");
     }
 }

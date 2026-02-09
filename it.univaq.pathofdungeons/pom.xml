@@ -62,7 +62,7 @@
 				<version>0.0.8</version>
 				<configuration>
 					<mainClass>it.univaq.pathofdungeons.Runner</mainClass>
-					<commandlineArgs>1 warrior asd 100</commandlineArgs>
+					<commandlineArgs>1 mage asd 100</commandlineArgs>
 				</configuration>
 			</plugin>
 			<!-- Includere il plugin di test -->

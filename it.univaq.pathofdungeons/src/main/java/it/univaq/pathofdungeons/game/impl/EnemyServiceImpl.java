@@ -25,7 +25,7 @@ public class EnemyServiceImpl implements EntityService {
         switch (ba) {
             case ATTACK:
             try{
-                bs.attack(target);
+                bs.attack(entity, target);
                 break;
             } catch(MissingTargetException e){
                 e.printStackTrace();
@@ -36,8 +36,8 @@ public class EnemyServiceImpl implements EntityService {
                 break;
             case SPELL:
             try{
-                if(entity.getSpells().size() < 1) bs.attack(target);
-                else bs.spell(target, entity.getSpells().get(rand.nextInt(entity.getSpells().size())));
+                if(entity.getSpells().size() < 1) bs.attack(entity, target);
+                else bs.spell(entity.getSpells().get(rand.nextInt(entity.getSpells().size())), entity, target);
                 break;
             } catch (MissingTargetException e){
                 e.printStackTrace();

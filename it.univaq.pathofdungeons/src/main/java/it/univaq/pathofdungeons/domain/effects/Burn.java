@@ -1,7 +1,6 @@
 package it.univaq.pathofdungeons.domain.effects;
 
 import it.univaq.pathofdungeons.domain.entity.Entity;
-import it.univaq.pathofdungeons.domain.entity.EntityStats;
 import it.univaq.pathofdungeons.game.impl.EffectService;
 
 public class Burn extends Effect{
@@ -15,7 +14,8 @@ public class Burn extends Effect{
     @Override
     public void onTurnStart(Entity target) {
         target.getEffects().get(this.getType()).decrDuration();
-        target.updateStat(EntityStats.HEALTH, -(BURN_DAMAGE * target.getEffects().get(this.getType()).getStacks()));
+        int damage = BURN_DAMAGE * target.getEffects().get(this.getType()).getStacks();
+        target.takeDamage(damage, false);
     }
 
     @Override

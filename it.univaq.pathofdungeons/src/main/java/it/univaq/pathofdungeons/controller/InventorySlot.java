@@ -6,6 +6,7 @@ import it.univaq.pathofdungeons.domain.items.Slot;
 import it.univaq.pathofdungeons.game.impl.InventoryService;
 import javafx.scene.SnapshotParameters;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.scene.image.WritableImage;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DataFormat;
@@ -81,10 +82,12 @@ public class InventorySlot {
 
     private void updateLabel(){
         Label label = (Label)this.container.getChildren().getFirst();
+        label.setTooltip(null);
         label.setText("");
         label.getStyleClass().clear();
         label.getStyleClass().add(UNEQUIPPED_STYLE);
         if(this.getItem() != null){
+            label.setTooltip(new Tooltip(this.getItem().toString()));
             label.setText(this.getItem().getName());
             label.getStyleClass().clear();
             label.getStyleClass().add(EQUIPPED_STYLE);

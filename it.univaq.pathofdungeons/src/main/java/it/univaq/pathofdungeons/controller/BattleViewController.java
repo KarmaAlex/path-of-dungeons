@@ -2,6 +2,7 @@ package it.univaq.pathofdungeons.controller;
 
 import java.util.Arrays;
 import java.util.LinkedList;
+import java.util.List;
 
 import it.univaq.pathofdungeons.domain.Battle;
 import it.univaq.pathofdungeons.domain.BattleActions;
@@ -242,7 +243,7 @@ public class BattleViewController implements DataInitializable<Battle>{
         for(SelectableEntity se: enemySelectors){ se.getButton().setDisable(true); }
         if(tt.equals(TargetTypes.ALL) || tt.equals(TargetTypes.ALLY) || tt.equals(TargetTypes.ALL_BUT_SELF) || tt.equals(TargetTypes.ALLY_SELF)){
             for(SelectableEntity se: playerSelectors){
-                if(se.getEntity().equals(this.turnHolder)) continue;
+                if(se.getEntity().equals(this.turnHolder) || !se.getEntity().isAlive()) continue;
                 this.assingAction(se, ba, spellId);
             }
         }
@@ -270,6 +271,9 @@ public class BattleViewController implements DataInitializable<Battle>{
             useAction(ba, this.turnHolder);
             return;
         }
+        else if(this.turnHolder.getActionTargets(ba).equals(TargetTypes.ALL_ENEMIES)){
+            useAction(ba, new LinkedList<>(this.battle.getEnemies()));
+        }
         this.setupSelectors(ba);
     }
 
@@ -295,7 +299,8 @@ public class BattleViewController implements DataInitializable<Battle>{
         switch (ba){
             case ATTACK:
                 try{
-                    this.battle.getBattleService().attack(target);
+                    this.battle.getBattleService().attack(turnHolder, target);
+                    this.handleTurnEnd();
                 } catch(MissingTargetException e){
                     e.printStackTrace();
                 }
@@ -305,7 +310,8 @@ public class BattleViewController implements DataInitializable<Battle>{
                 break;
             case SPECIAL:
                 try{
-                    this.battle.getBattleService().special(target);
+                    this.battle.getBattleService().special(turnHolder, target);
+                    this.handleTurnEnd();
                 } catch(MissingTargetException e){
                     e.printStackTrace();
                 }
@@ -313,7 +319,20 @@ public class BattleViewController implements DataInitializable<Battle>{
             default:
                 break;
         }
-        this.handleTurnEnd();
+    }
+
+    private void useAction(BattleActions ba, List<Entity> targets){
+        switch(ba){
+            case SPECIAL:
+                try{
+                    this.battle.getBattleService().special(turnHolder, targets);
+                    this.handleTurnEnd();
+                } catch(MissingTargetException e){
+                    e.printStackTrace();
+                }
+            default:
+                break;
+        }
     }
 
     /**
@@ -323,7 +342,7 @@ public class BattleViewController implements DataInitializable<Battle>{
      */
     private void useSpell(int spellId, Entity target){
         try{
-            battle.getBattleService().spell(target, turnHolder.getSpells().get(spellId));
+            battle.getBattleService().spell(turnHolder.getSpells().get(spellId), turnHolder, target);
             this.handleTurnEnd();
         } catch(MissingTargetException e){
             e.printStackTrace();

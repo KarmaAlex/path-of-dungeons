@@ -45,4 +45,9 @@ public enum EquipSlots {
     private void setStats(HashMap<EntityStats, EquippableStatInfo> stats){ this.possibleStats = stats; }
 
     public HashMap<EntityStats, EquippableStatInfo> getStatWeights(){ return this.possibleStats; }
+
+    @Override
+    public String toString(){
+        return this.name().charAt(0) + this.name().substring(1).toLowerCase();
+    }
 }

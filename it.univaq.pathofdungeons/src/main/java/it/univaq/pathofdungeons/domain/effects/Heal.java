@@ -12,7 +12,7 @@ public class Heal extends Effect{
     }
 
     @Override
-    public void apply(Entity target){
+    public void apply(Entity source, Entity target){
         target.updateStat(EntityStats.HEALTH, HEAL_AMOUNT);
         EffectService.removeEffect(this, target);
     }

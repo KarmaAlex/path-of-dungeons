@@ -15,9 +15,4 @@ public class BaseItem implements Serializable{
 
     public String getName(){ return this.name; }
     public EquipSlots getSlot(){ return this.slot; }
-
-    @Override
-    public String toString(){
-        return String.format("Name: %s, Slot: %s", this.name, this.slot);
-    }
 }

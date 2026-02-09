@@ -1,0 +1,30 @@
+package it.univaq.pathofdungeons.domain.specials;
+
+import java.util.List;
+
+import it.univaq.pathofdungeons.domain.BattleAction;
+import it.univaq.pathofdungeons.domain.TargetTypes;
+import it.univaq.pathofdungeons.domain.entity.Entity;
+import it.univaq.pathofdungeons.game.MissingTargetException;
+
+public abstract class SpecialAttack extends BattleAction{
+    private String name;
+    private int damage;
+
+    public SpecialAttack(TargetTypes tt, String name, int damage){ 
+        super(tt);
+        this.name = name;
+        this.damage = damage;
+    }
+
+    public String getName(){return this.name;}
+    public int getDamage(){return this.damage;}
+
+    public void useSpecial(Entity source, Entity target) throws MissingTargetException{
+        throw new MissingTargetException("Cannot use ability on a single target");
+    };
+
+    public void useSpecial(Entity source, List<Entity> targets) throws MissingTargetException{
+        throw new MissingTargetException("Cannot use ability on multiple targets");
+    };
+}

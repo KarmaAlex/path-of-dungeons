@@ -11,6 +11,11 @@ import it.univaq.pathofdungeons.domain.entity.enemies.Enemy;
 import it.univaq.pathofdungeons.domain.entity.enemies.EnemyTypes;
 import it.univaq.pathofdungeons.domain.entity.player.Player;
 import it.univaq.pathofdungeons.domain.entity.player.PlayerClasses;
+import it.univaq.pathofdungeons.domain.specials.ArcherSpecial;
+import it.univaq.pathofdungeons.domain.specials.MageSpecial;
+import it.univaq.pathofdungeons.domain.specials.PaladinSpecial;
+import it.univaq.pathofdungeons.domain.specials.SpecialAttack;
+import it.univaq.pathofdungeons.domain.specials.WarriorSpecial;
 import it.univaq.pathofdungeons.domain.spells.Spells;
 import it.univaq.pathofdungeons.game.EntityStatsNotFoundException;
 
@@ -32,7 +37,26 @@ public class EntityFactory {
      * @throws EntityStatsNotFoundException in case the class has no associated stats/the file is not readable
      */
     public static Player getPlayer(PlayerClasses pClass) throws EntityStatsNotFoundException{
-        Player player = new Player(EntityServiceFactory.getService(Player.class), pClass);
+        SpecialAttack spa = null;
+        switch(pClass){
+            case ARCHER:
+                spa = new ArcherSpecial();
+                break;
+            case WARRIOR:
+                spa = new WarriorSpecial();
+                break;
+            case MAGE:
+                spa = new MageSpecial();
+                break;
+            case PALADIN:
+                spa = new PaladinSpecial();
+                break;
+            default:
+                break;
+        }
+        Player player = null;
+        if(spa != null) player = new Player(EntityServiceFactory.getService(Player.class), pClass, spa);
+        else new Player(EntityServiceFactory.getService(Player.class), pClass);
         getStats(player, pClass.toString(), PLAYER_BASE);
         InventoryService.loadLoadout(EquippableFactory.getPlayerLoadout(pClass), player);
         return player;

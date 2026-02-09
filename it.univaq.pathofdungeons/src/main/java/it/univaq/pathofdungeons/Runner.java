@@ -6,6 +6,16 @@ import javafx.application.Application;
 import javafx.stage.Stage;
 
 public class Runner extends Application{
+	/*TODO:
+		add loading and saving
+		add logging
+		add consumable items
+		add other room types
+		add bosses
+		maybe add other items
+		add special moves
+		visuals for current effects
+	 */
 
 	public static void main(String[] args) {
 		launch(args);

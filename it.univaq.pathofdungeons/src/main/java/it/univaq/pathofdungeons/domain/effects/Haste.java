@@ -13,7 +13,7 @@ public class Haste extends Effect{
     }
 
     @Override
-    public void onApply(Entity target){
+    public void onApply(Entity source, Entity target){
         target.getEffects().get(this.getType()).incrDuration(this.getDuration());
         target.updateStat(EntityStats.SPEED, (int) (target.getStat(EntityStats.SPEED) * HASTE_MULT));
     }
