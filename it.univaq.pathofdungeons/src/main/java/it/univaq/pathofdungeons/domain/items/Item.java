@@ -14,17 +14,25 @@ public abstract class Item implements Serializable{
         this.name = name;
     }
 
-    public boolean addStack(int amount){
-        if(this.amount + amount > maxStack) return false;
+    public int addStack(int amount){
+        if(this.amount + amount > maxStack){
+            int rem = amount - (maxStack - this.amount);
+            this.amount = maxStack;
+            return rem;
+        }
         this.amount += amount;
-        return true;
+        return 0;
+    }
+
+    public void reduceStack(int amount){
+        this.amount = Math.max(this.amount - amount, 0);
     }
 
     public int getAmount(){ return this.amount; }
     public int getMaxStack(){ return this.maxStack; }
 
     protected void setEquippable(boolean val){ this.equippable = val; }
-    public boolean getEquippable(){ return this.equippable; }
+    public boolean isEquippable(){ return this.equippable; }
 
     public String getName(){ return this.name; }
 }

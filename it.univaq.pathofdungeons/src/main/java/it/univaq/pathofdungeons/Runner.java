@@ -9,12 +9,11 @@ public class Runner extends Application{
 	/*TODO:
 		add loading and saving
 		add logging
-		add consumable items
 		add other room types
-		add bosses
-		maybe add other items
-		add special moves
+		add boss(es)
 		visuals for current effects
+		add the ability to use items from the inventory outside battles
+		add potions to possible loot from enemies
 	 */
 
 	public static void main(String[] args) {

@@ -14,7 +14,7 @@ import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
 import it.univaq.pathofdungeons.domain.entity.enemies.Enemy;
 import it.univaq.pathofdungeons.domain.entity.player.Player;
-import it.univaq.pathofdungeons.domain.items.Item;
+import it.univaq.pathofdungeons.domain.items.ItemSlot;
 import it.univaq.pathofdungeons.domain.spells.Spell;
 import it.univaq.pathofdungeons.game.BattleService;
 import it.univaq.pathofdungeons.game.MissingManaException;
@@ -87,9 +87,9 @@ public class BattleServiceImpl implements BattleService {
     }
 
     @Override
-    public void item(Entity source, Item item){
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'item'");
+    public void item(Entity source, ItemSlot slot){
+        System.out.println("BattleService use item");
+        InventoryService.useItem(source, slot);
     }
 
     @Override

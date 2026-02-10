@@ -4,7 +4,7 @@ import java.util.List;
 
 import it.univaq.pathofdungeons.domain.Battle;
 import it.univaq.pathofdungeons.domain.entity.Entity;
-import it.univaq.pathofdungeons.domain.items.Item;
+import it.univaq.pathofdungeons.domain.items.ItemSlot;
 import it.univaq.pathofdungeons.domain.spells.Spell;
 
 public interface BattleService {
@@ -30,7 +30,7 @@ public interface BattleService {
      * Handles the use of an item by the current turn holder
      * @param item item to be used
      */
-    void item(Entity source, Item item);
+    void item(Entity source, ItemSlot item);
     /**
      * Handles the usage of spells against a target
      * @param target target of the spell

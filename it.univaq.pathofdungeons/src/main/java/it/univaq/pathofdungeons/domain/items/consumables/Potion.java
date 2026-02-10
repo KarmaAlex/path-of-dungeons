@@ -1,0 +1,12 @@
+package it.univaq.pathofdungeons.domain.items.consumables;
+
+import it.univaq.pathofdungeons.domain.items.Consumable;
+import it.univaq.pathofdungeons.domain.items.ConsumableType;
+
+public abstract class Potion extends Consumable{
+
+    public Potion(int amount, int maxStack, String name, ConsumableType type) {
+        super(amount, maxStack, name, type);
+    }
+
+}

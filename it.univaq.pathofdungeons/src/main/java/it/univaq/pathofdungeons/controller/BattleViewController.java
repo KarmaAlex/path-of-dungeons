@@ -1,5 +1,6 @@
 package it.univaq.pathofdungeons.controller;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
@@ -9,9 +10,13 @@ import it.univaq.pathofdungeons.domain.BattleActions;
 import it.univaq.pathofdungeons.domain.TargetTypes;
 import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
+import it.univaq.pathofdungeons.domain.items.ItemSlot;
+import it.univaq.pathofdungeons.domain.items.Slot;
+import it.univaq.pathofdungeons.domain.items.consumables.HealthPotion;
 import it.univaq.pathofdungeons.domain.spells.Spell;
 import it.univaq.pathofdungeons.game.MissingManaException;
 import it.univaq.pathofdungeons.game.MissingTargetException;
+import it.univaq.pathofdungeons.game.impl.InventoryService;
 import it.univaq.pathofdungeons.view.ViewDispatcher;
 import it.univaq.pathofdungeons.view.ViewException;
 import javafx.fxml.FXML;
@@ -36,9 +41,10 @@ public class BattleViewController implements DataInitializable<Battle>{
     @FXML
     private HBox playerStatus, enemyStatus;
     @FXML
-    private Button attackButton, spellButton, spellBtn1, spellBtn2, spellBtn3, spellBtn4, spellBtn5, defendButton, specialButton, itemButton, spellBack;
+    private Button attackButton, spellButton, spellBtn1, spellBtn2, spellBtn3, spellBtn4, spellBtn5, defendButton,
+    specialButton, itemButton, spellBack, itemBack, itemBtn1, itemBtn2, itemBtn3, itemBtn4, itemBtn5;
     @FXML
-    private GridPane actionsPane, spellsPane;
+    private GridPane actionsPane, spellsPane, itemPane;
     @FXML
     private TextFlow battleLog;
     @FXML
@@ -46,7 +52,7 @@ public class BattleViewController implements DataInitializable<Battle>{
 
     private Battle battle;
     private LinkedList<EntityStatus> playerStatuses, enemyStatuses;
-    private LinkedList<Button> actionButtons, spellButtons;
+    private LinkedList<Button> actionButtons, spellButtons, itemButtons;
     private LinkedList<SelectableEntity> playerSelectors, enemySelectors;
     private Entity turnHolder, lastTurnHolder;
 
@@ -54,6 +60,7 @@ public class BattleViewController implements DataInitializable<Battle>{
     public void initialize(Battle data) {
         this.actionButtons = new LinkedList<>(Arrays.asList(attackButton, spellButton, defendButton, specialButton, itemButton));
         this.spellButtons = new LinkedList<>(Arrays.asList(spellBtn1, spellBtn2, spellBtn3, spellBtn4, spellBtn5));
+        this.itemButtons = new LinkedList<>(Arrays.asList(itemBtn1, itemBtn2, itemBtn3, itemBtn4, itemBtn5));
         this.battle = data;
         this.playerStatuses = new LinkedList<>();
         this.enemyStatuses = new LinkedList<>();
@@ -75,6 +82,10 @@ public class BattleViewController implements DataInitializable<Battle>{
                 case KeyCode.DIGIT5:
                     itemButton.fire();
                     break;
+                //debug
+                case KeyCode.H:
+                    InventoryService.addItemToInventory(turnHolder, new HealthPotion(5));
+                    break;
                 default:
                     break;
             }
@@ -86,6 +97,9 @@ public class BattleViewController implements DataInitializable<Battle>{
 
         spellButton.setOnAction((event)->toggleSpellsPane());
         spellBack.setOnAction((event)->toggleSpellsPane());
+
+        itemButton.setOnAction((event)->toggleItemPane());
+        itemBack.setOnAction((event)->toggleItemPane());
 
         this.updateStatuses();
         this.handleTurnStart();
@@ -118,6 +132,22 @@ public class BattleViewController implements DataInitializable<Battle>{
             this.spellButtons.get(i).setOnAction((event)->{ this.useAction(spellId); });
         }
         this.lastTurnHolder = this.turnHolder;
+    }
+
+    private void toggleItemPane(){
+        this.itemPane.setVisible(!this.itemPane.visibleProperty().get());
+        this.actionsPane.setVisible(!this.actionsPane.visibleProperty().get());
+        if(!this.itemPane.isVisible()) return;
+        for(Button b: this.itemButtons) b.setVisible(false);
+        ArrayList<Slot> slots = this.turnHolder.getInventory().getItemSlots();
+        int i = 0;
+        for(Slot s: slots){
+            if(s.getItem() != null && !s.getItem().isEquippable()){
+                this.itemButtons.get(i).setVisible(true);
+                this.itemButtons.get(i).setText(s.getItem().toString());
+                this.itemButtons.get(i).setOnAction((event)->{ this.useItem((ItemSlot)s); this.toggleItemPane();});
+            }
+        }
     }
 
     /**
@@ -349,6 +379,11 @@ public class BattleViewController implements DataInitializable<Battle>{
         } catch(MissingManaException e){
             e.printStackTrace();
         }
+    }
+
+    private void useItem(ItemSlot slot){
+        battle.getBattleService().item(turnHolder, slot);
+        this.handleTurnEnd();
     }
 
     /**

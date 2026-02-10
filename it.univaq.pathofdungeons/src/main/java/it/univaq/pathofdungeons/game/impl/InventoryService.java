@@ -7,6 +7,7 @@ import it.univaq.pathofdungeons.domain.Loadout;
 import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.domain.entity.EntityInventory;
 import it.univaq.pathofdungeons.domain.items.Item;
+import it.univaq.pathofdungeons.domain.items.ItemSlot;
 import it.univaq.pathofdungeons.domain.items.Slot;
 import it.univaq.pathofdungeons.domain.items.equippable.Equippable;
 import it.univaq.pathofdungeons.domain.items.equippable.EquippableSlot;
@@ -135,6 +136,16 @@ public class InventoryService{
             return true;
         }
         return false;
+    }
+
+    public static void useItem(Entity target, ItemSlot slot){
+        System.out.println("Inventory service use item");
+        slot.getItem().useItem(target);
+        slot.getItem().reduceStack(1);
+        if(slot.getItem().getAmount() < 1){
+            slot.setItem(null);
+        }
+        System.out.println("End of inventoryservice use item, item amount is " + slot.getItem().getAmount());
     }
 
     /**
