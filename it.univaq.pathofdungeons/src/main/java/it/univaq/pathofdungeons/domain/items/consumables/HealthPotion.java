@@ -3,6 +3,7 @@ package it.univaq.pathofdungeons.domain.items.consumables;
 import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
 import it.univaq.pathofdungeons.domain.items.ConsumableType;
+import it.univaq.pathofdungeons.utils.BattleLogger;
 
 public class HealthPotion extends Potion{
     private static final String HEALTH_POTION_NAME = "Health potion";
@@ -15,7 +16,7 @@ public class HealthPotion extends Potion{
 
     @Override
     public void useItem(Entity target){
-        System.out.println("updating health");
+        BattleLogger.getInstance().info(String.format("%s healed by %d", target.getName(), HEAL_AMOUNT));
         target.updateStat(EntityStats.HEALTH, HEAL_AMOUNT);
     }
 

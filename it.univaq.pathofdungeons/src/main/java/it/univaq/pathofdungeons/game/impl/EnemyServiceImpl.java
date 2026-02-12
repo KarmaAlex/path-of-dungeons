@@ -10,6 +10,7 @@ import it.univaq.pathofdungeons.game.BattleService;
 import it.univaq.pathofdungeons.game.EntityService;
 import it.univaq.pathofdungeons.game.MissingManaException;
 import it.univaq.pathofdungeons.game.MissingTargetException;
+import it.univaq.pathofdungeons.utils.FileLogger;
 
 public class EnemyServiceImpl implements EntityService {
 
@@ -28,7 +29,7 @@ public class EnemyServiceImpl implements EntityService {
                 bs.attack(entity, target);
                 break;
             } catch(MissingTargetException e){
-                e.printStackTrace();
+                FileLogger.getInstance().error(e.getMessage());
                 break;
             }
             case DEFEND:
@@ -40,16 +41,15 @@ public class EnemyServiceImpl implements EntityService {
                 else bs.spell(entity.getSpells().get(rand.nextInt(entity.getSpells().size())), entity, target);
                 break;
             } catch (MissingTargetException e){
-                e.printStackTrace();
+                FileLogger.getInstance().error(e.getMessage());
                 break;
             } catch(MissingManaException e){
-                e.printStackTrace();
+                FileLogger.getInstance().error(e.getMessage());
                 break;
             }
             default:
                 break;
         }
-        System.out.println(entity + " chose action " + ba + " targeting player: " + target);
         return true;
     }
 

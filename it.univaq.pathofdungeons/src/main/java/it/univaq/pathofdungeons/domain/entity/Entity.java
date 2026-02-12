@@ -14,6 +14,7 @@ import it.univaq.pathofdungeons.domain.effects.Effects;
 import it.univaq.pathofdungeons.domain.specials.SpecialAttack;
 import it.univaq.pathofdungeons.domain.spells.Spell;
 import it.univaq.pathofdungeons.game.EntityService;
+import it.univaq.pathofdungeons.utils.BattleLogger;
 
 /**
  * Class that represents a generic entity with stats, a series of actions they can perform in battle,
@@ -78,6 +79,7 @@ public abstract class Entity implements Comparable<Entity>{
 
     public void takeDamage(int amount, boolean physical){
         int damage = Math.min(-(amount - (physical ? this.getStat(EntityStats.PHYSDEFENCE): this.getStat(EntityStats.MAGICDEFENCE))), -1);
+        BattleLogger.getInstance().info(String.format("%s takes %d %s damage", this.name, damage, physical ? "physical" : "magic"));
         this.updateHealth(damage);
     }
 

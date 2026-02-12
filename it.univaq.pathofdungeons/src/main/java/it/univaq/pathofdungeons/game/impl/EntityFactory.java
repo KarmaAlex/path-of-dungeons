@@ -18,6 +18,7 @@ import it.univaq.pathofdungeons.domain.specials.SpecialAttack;
 import it.univaq.pathofdungeons.domain.specials.WarriorSpecial;
 import it.univaq.pathofdungeons.domain.spells.Spells;
 import it.univaq.pathofdungeons.game.EntityStatsNotFoundException;
+import it.univaq.pathofdungeons.utils.FileLogger;
 
 /**
  * Factory that returns new instances of entitites of various types.
@@ -36,7 +37,7 @@ public class EntityFactory {
      * @return a new Player object with the specified class and associated stats
      * @throws EntityStatsNotFoundException in case the class has no associated stats/the file is not readable
      */
-    public static Player getPlayer(PlayerClasses pClass) throws EntityStatsNotFoundException{
+    public static Player getPlayer(PlayerClasses pClass, String name) throws EntityStatsNotFoundException{
         SpecialAttack spa = null;
         switch(pClass){
             case ARCHER:
@@ -55,10 +56,11 @@ public class EntityFactory {
                 break;
         }
         Player player = null;
-        if(spa != null) player = new Player(EntityServiceFactory.getService(Player.class), pClass, spa);
+        if(spa != null) player = new Player(EntityServiceFactory.getService(Player.class), pClass, spa, name);
         else new Player(EntityServiceFactory.getService(Player.class), pClass);
         getStats(player, pClass.toString(), PLAYER_BASE);
         InventoryService.loadLoadout(EquippableFactory.getPlayerLoadout(pClass), player);
+        FileLogger.getInstance().info(String.format("Created player %s with class %s", name, pClass));
         return player;
     }
 
@@ -97,6 +99,7 @@ public class EntityFactory {
             throw new EntityStatsNotFoundException("Errore nella generazione di un nemico casuale");
         }
         Enemy enemy = new Enemy(EntityServiceFactory.getService(Enemy.class), type);
+        InventoryService.addGold(enemy ,new Random().nextInt(MIN_ENEMY_GOLD, MAX_ENEMY_GOLD + 1));
         getStats(enemy, type.toString(), ENEMY_BASE);
         return enemy;
     }
@@ -122,7 +125,6 @@ public class EntityFactory {
         } catch(IOException e){
             throw new EntityStatsNotFoundException("Errore nella lettura del file per l'entità " + type);
         } catch(NullPointerException e){
-            e.printStackTrace();
             throw new EntityStatsNotFoundException("Statistiche per l'entità " + type + " non trovate");
         }
     }

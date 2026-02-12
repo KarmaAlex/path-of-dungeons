@@ -17,6 +17,8 @@ import it.univaq.pathofdungeons.domain.spells.Spell;
 import it.univaq.pathofdungeons.game.MissingManaException;
 import it.univaq.pathofdungeons.game.MissingTargetException;
 import it.univaq.pathofdungeons.game.impl.InventoryService;
+import it.univaq.pathofdungeons.utils.BattleLogger;
+import it.univaq.pathofdungeons.utils.FileLogger;
 import it.univaq.pathofdungeons.view.ViewDispatcher;
 import it.univaq.pathofdungeons.view.ViewException;
 import javafx.fxml.FXML;
@@ -64,6 +66,7 @@ public class BattleViewController implements DataInitializable<Battle>{
         this.battle = data;
         this.playerStatuses = new LinkedList<>();
         this.enemyStatuses = new LinkedList<>();
+        BattleLogger.initPane(this.battleLog);
         
         root.setOnKeyReleased((event)->{
             switch(event.getCode()){
@@ -223,6 +226,7 @@ public class BattleViewController implements DataInitializable<Battle>{
     private void handleTurnEnd(){
         if(this.battle.isFinished()){
             try{
+                this.battle.getBattleService().battleEnd();
                 if(this.battle.getBattleService().isPlayerWin()){
                     ViewDispatcher.getInstance().previousView();
                 }
@@ -230,13 +234,14 @@ public class BattleViewController implements DataInitializable<Battle>{
                     //TODO: go to game over screen
                 }
             } catch(ViewException e){
-                e.printStackTrace();
+                FileLogger.getInstance().error(e.getMessage());
             }
         }
         else{
             if(spellsPane.isVisible()) toggleSpellsPane();
             battle.getBattleService().turnEnd();
             this.updateStatuses();
+            this.scrollPane.setVvalue(1.0);
             this.handleTurnStart();
         }
     }
@@ -332,7 +337,7 @@ public class BattleViewController implements DataInitializable<Battle>{
                     this.battle.getBattleService().attack(turnHolder, target);
                     this.handleTurnEnd();
                 } catch(MissingTargetException e){
-                    e.printStackTrace();
+                    FileLogger.getInstance().error(e.getMessage());
                 }
                 break;
             case DEFEND:
@@ -343,7 +348,7 @@ public class BattleViewController implements DataInitializable<Battle>{
                     this.battle.getBattleService().special(turnHolder, target);
                     this.handleTurnEnd();
                 } catch(MissingTargetException e){
-                    e.printStackTrace();
+                    FileLogger.getInstance().error(e.getMessage());
                 }
                 break;
             default:
@@ -358,7 +363,7 @@ public class BattleViewController implements DataInitializable<Battle>{
                     this.battle.getBattleService().special(turnHolder, targets);
                     this.handleTurnEnd();
                 } catch(MissingTargetException e){
-                    e.printStackTrace();
+                    FileLogger.getInstance().error(e.getMessage());
                 }
             default:
                 break;
@@ -375,9 +380,9 @@ public class BattleViewController implements DataInitializable<Battle>{
             battle.getBattleService().spell(turnHolder.getSpells().get(spellId), turnHolder, target);
             this.handleTurnEnd();
         } catch(MissingTargetException e){
-            e.printStackTrace();
+            FileLogger.getInstance().error(e.getMessage());
         } catch(MissingManaException e){
-            e.printStackTrace();
+            FileLogger.getInstance().error(e.getMessage());
         }
     }
 

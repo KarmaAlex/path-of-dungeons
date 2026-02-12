@@ -8,6 +8,7 @@ import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.domain.entity.EntityInventory;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
 import it.univaq.pathofdungeons.domain.items.EquipSlots;
+import it.univaq.pathofdungeons.utils.FileLogger;
 import it.univaq.pathofdungeons.view.ViewDispatcher;
 import it.univaq.pathofdungeons.view.ViewException;
 import javafx.fxml.FXML;
@@ -62,7 +63,7 @@ public class InventoryViewController implements DataInitializable<Entity>{
             try{
                 ViewDispatcher.getInstance().previousView();
             } catch(ViewException e){
-                e.printStackTrace();
+                FileLogger.getInstance().error(e.getMessage());
             }
             
         });

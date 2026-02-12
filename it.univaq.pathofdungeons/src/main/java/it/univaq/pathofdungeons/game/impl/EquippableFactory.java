@@ -30,6 +30,7 @@ import it.univaq.pathofdungeons.domain.items.equippable.Rarities;
 import it.univaq.pathofdungeons.domain.items.equippable.Ring;
 import it.univaq.pathofdungeons.domain.items.equippable.Weapon;
 import it.univaq.pathofdungeons.domain.spells.Spells;
+import it.univaq.pathofdungeons.utils.FileLogger;
 
 public class EquippableFactory {
     private static final String LOADOUTS_BASE = "config/loadouts/";
@@ -52,7 +53,7 @@ public class EquippableFactory {
             }
             
         } catch(IOException e){
-            e.printStackTrace();
+            FileLogger.getInstance().error(e.getMessage());
         }
     }
 
@@ -137,7 +138,7 @@ public class EquippableFactory {
             return loadout;
             //return new EntityInventory(loadout);
         } catch(IOException e){
-            e.printStackTrace();
+            FileLogger.getInstance().error(e.getMessage());
         }
         return null;
     }

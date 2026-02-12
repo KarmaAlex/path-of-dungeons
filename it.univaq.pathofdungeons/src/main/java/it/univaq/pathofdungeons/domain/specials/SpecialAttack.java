@@ -27,4 +27,9 @@ public abstract class SpecialAttack extends BattleAction{
     public void useSpecial(Entity source, List<Entity> targets) throws MissingTargetException{
         throw new MissingTargetException("Cannot use ability on multiple targets");
     };
+
+    @Override
+    public String toString(){
+        return this.name;
+    }
 }

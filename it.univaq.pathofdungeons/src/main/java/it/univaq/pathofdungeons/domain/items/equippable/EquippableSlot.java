@@ -22,7 +22,10 @@ public class EquippableSlot implements Slot, Serializable{
     public boolean isItemValid(Item item){
         try{
             Equippable i = (Equippable)item;
-            return i == null || i.getSlot().equals(this.slot);
+            //Make sure item is equippable, with added condition for rings being equippable in either slot
+            return i == null || i.getSlot().equals(this.slot) || 
+            ((this.slot.equals(EquipSlots.LRING) || this.slot.equals(EquipSlots.RRING)) && 
+            (i.getSlot().equals(EquipSlots.RRING) || i.getSlot().equals(EquipSlots.LRING)));
         } catch(ClassCastException e){
             return false;
         }

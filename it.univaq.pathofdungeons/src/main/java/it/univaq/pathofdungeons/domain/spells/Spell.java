@@ -29,7 +29,7 @@ public abstract class Spell extends BattleAction{
     }
 
     /**
-     * Returns the damage that was calculated the last time <code>applySpell()</code> was called, should be used immediately after
+     * Returns the damage that was calculated the last time {@code applySpell()} was called, should be used immediately after
      * to apply the damage that was calculated externally
      * @return damage amount
      */

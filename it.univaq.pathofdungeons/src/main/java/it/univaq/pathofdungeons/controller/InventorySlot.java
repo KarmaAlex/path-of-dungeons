@@ -27,14 +27,16 @@ public class InventorySlot {
         dummy.putString(DUMMY);
     }
 
-    StackPane container;
-    Slot slot;
-    Entity ent;
+    private StackPane container;
+    private Slot slot;
+    private Entity ent;
+    private final String initalValue;
     
     public InventorySlot(StackPane pane, Slot slot, Entity ent){
         this.ent  = ent;
         this.container = pane;
         this.slot = slot;
+        this.initalValue = ((Label)this.container.getChildren().getFirst()).getText();
         this.updateLabel();
         
         this.container.setOnDragDetected((event) -> {
@@ -83,7 +85,7 @@ public class InventorySlot {
     private void updateLabel(){
         Label label = (Label)this.container.getChildren().getFirst();
         label.setTooltip(null);
-        label.setText("");
+        label.setText(initalValue);
         label.getStyleClass().clear();
         label.getStyleClass().add(UNEQUIPPED_STYLE);
         if(this.getItem() != null){

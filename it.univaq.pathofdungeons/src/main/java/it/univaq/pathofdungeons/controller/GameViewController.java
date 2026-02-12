@@ -9,6 +9,7 @@ import it.univaq.pathofdungeons.domain.dungeon.rooms.Room;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.RoomTypes;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
 import it.univaq.pathofdungeons.domain.entity.player.Player;
+import it.univaq.pathofdungeons.utils.FileLogger;
 import it.univaq.pathofdungeons.view.ViewDispatcher;
 import it.univaq.pathofdungeons.view.ViewException;
 import javafx.fxml.FXML;
@@ -63,7 +64,7 @@ public class GameViewController implements DataInitializable<Game>{
                     System.out.println(game.getPlayers().get(j).getInventory()); */
                     ViewDispatcher.getInstance().inventoryMenu(game.getPlayers().get(j));
                 } catch(ViewException e){
-                    e.printStackTrace();
+                    FileLogger.getInstance().error(e.getMessage());
                 }
             });
         }
@@ -152,7 +153,7 @@ public class GameViewController implements DataInitializable<Game>{
             try{
                 ViewDispatcher.getInstance().battleMenu(new Battle(game.getPlayers(), game.getDungeon().getCurrentRoom()));
             } catch(ViewException e){
-                e.printStackTrace();
+                FileLogger.getInstance().error(e.getMessage());
             }
         }
         renderDungeon();

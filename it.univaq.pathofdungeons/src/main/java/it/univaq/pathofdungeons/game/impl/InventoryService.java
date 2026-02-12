@@ -6,11 +6,13 @@ import java.util.Iterator;
 import it.univaq.pathofdungeons.domain.Loadout;
 import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.domain.entity.EntityInventory;
+import it.univaq.pathofdungeons.domain.items.Consumable;
 import it.univaq.pathofdungeons.domain.items.Item;
 import it.univaq.pathofdungeons.domain.items.ItemSlot;
 import it.univaq.pathofdungeons.domain.items.Slot;
 import it.univaq.pathofdungeons.domain.items.equippable.Equippable;
 import it.univaq.pathofdungeons.domain.items.equippable.EquippableSlot;
+import it.univaq.pathofdungeons.utils.FileLogger;
 
 public class InventoryService{
 
@@ -18,7 +20,7 @@ public class InventoryService{
      * Give a loadout to target entity
      * @param l loadout to be given
      * @param t target entity
-     * @return <code>true</code> when loading is successful
+     * @return {@code true} when loading is successful
      */
     public static boolean loadLoadout(Loadout l, Entity t){
         for(Equippable e: l.getAllSlots()){
@@ -41,24 +43,26 @@ public class InventoryService{
     }
 
     /**
-     * Checks whether or not a slot is valid for a give item, see <a href="#{@link}">{@link Slot}</a> for details
+     * Checks whether or not a slot is valid for a give item, see {@link Slot} for details
      * @param i item to be checked
      * @param slot slot to check for validity
-     * @return <code>true</code> if the slot is valid, <code>false</code> otherwise
+     * @return {@code true} if the slot is valid, {@code false} otherwise
      */
     public static boolean isSlotValid(Item i, Slot slot){
         return slot.isItemValid(i);
     }
 
-    public static void addGold(Entity ent, int amount){ ent.getInventory().setGold(ent.getInventory().getGold() + amount); }
+    public static void addGold(Entity ent, int amount){
+        FileLogger.getInstance().info(ent.getName() + " recieved " + amount + " gold");
+        ent.getInventory().setGold(ent.getInventory().getGold() + amount); }
     public static void removeGold(Entity ent, int amount){ ent.getInventory().setGold(ent.getInventory().getGold() - amount); }
 
     /**
      * Checks whether or not two slot's items can be swapped between eachother. In particular it uses the isItemValid method to
-     * check both ways. See <a href="#{@link}">{@link Slot}</a> for details
+     * check both ways. See {@link Slot} for details
      * @param s1 source slot
      * @param s2 destination slot
-     * @return <code>true</code> if the swap can happen, <code>false</code> otherwise
+     * @return {@code true} if the swap can happen, {@code false} otherwise
      */
     public static boolean canSwap(Slot s1, Slot s2){
         return (s2.isItemValid(s1.getItem()) && s1.isItemValid(s2.getItem()));
@@ -70,7 +74,7 @@ public class InventoryService{
      * @param ent entity that owns the slots and whose stats should be modified if one or both items are equippable
      * @param slot1 source slot
      * @param slot2 destination slot
-     * @return <code>true</code> if the swap happened successfully, <code>false</code> otherwise
+     * @return {@code true} if the swap happened successfully, {@code false} otherwise
      */
     public static <T extends Slot> boolean swapSlots(Entity ent, T slot1, T slot2){
         //If either slot is invalid for one of the items cancel the swap
@@ -117,9 +121,10 @@ public class InventoryService{
      * Adds an item to the entity's main inventory if possible
      * @param ent entity whose inventory should be modified
      * @param i item to add to the inventory
-     * @return <code>true</code> if the item was added, <code>false</code> if the swap failed, for example if the inventory is full
+     * @return {@code true} if the item was added, {@code false} if the swap failed, for example if the inventory is full
      */
     public static boolean addItemToInventory(Entity ent, Item i){
+        FileLogger.getInstance().info(ent.getName() + " recieved:\n " + i.toString());
         EntityInventory inv = ent.getInventory();
         if(inv.isItemSlotsFull()) return false;
         ArrayList<Slot> slots = inv.getItemSlots();
@@ -139,19 +144,17 @@ public class InventoryService{
     }
 
     public static void useItem(Entity target, ItemSlot slot){
-        System.out.println("Inventory service use item");
-        slot.getItem().useItem(target);
+        ((Consumable)slot.getItem()).useItem(target);
         slot.getItem().reduceStack(1);
         if(slot.getItem().getAmount() < 1){
             slot.setItem(null);
         }
-        System.out.println("End of inventoryservice use item, item amount is " + slot.getItem().getAmount());
     }
 
     /**
      * Checks whether an item is equippable
      * @param i item to be checked
-     * @return <code>true</code> if the item belongs to the <a href="#{@link}">{@link Equippable}</a> class (or subclasses), <code>false</code> otherwise
+     * @return {@code true} if the item belongs to the {@link Equippable} class (or subclasses), {@code false} otherwise
      */
     private static boolean isEquippable(Item i){
         try{

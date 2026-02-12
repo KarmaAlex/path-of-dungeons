@@ -14,9 +14,10 @@ public class Player extends Entity {
         this.pClass = pClass;
     }
 
-    public Player(EntityService characterService, PlayerClasses pClass, SpecialAttack spA){
+    public Player(EntityService characterService, PlayerClasses pClass, SpecialAttack spA, String name){
         super(characterService, spA);
         this.pClass = pClass;
+        this.setName(name);
     }
 
     public boolean hasSavingThrow(){ return savingThrow; }

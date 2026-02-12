@@ -15,6 +15,7 @@ import it.univaq.pathofdungeons.domain.dungeon.rooms.NPCRoom;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.Room;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.SecretRoom;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.Shop;
+import it.univaq.pathofdungeons.utils.FileLogger;
 
 /**
  * Utility class that contains the logic for generating the dungeon map.
@@ -106,6 +107,7 @@ public class DungeonGenerator{
         //TODO: Make the last added room the boss room
         Dungeon dungeon = new Dungeon(startingRoom, grid);
         dungeon.setService(new DungeonServiceImpl());
+        FileLogger.getInstance().info("Created dungeon");
         return dungeon;
     }
 

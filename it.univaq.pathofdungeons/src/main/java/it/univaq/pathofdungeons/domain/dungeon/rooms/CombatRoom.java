@@ -7,6 +7,7 @@ import it.univaq.pathofdungeons.domain.entity.enemies.Enemy;
 import it.univaq.pathofdungeons.domain.entity.player.Player;
 import it.univaq.pathofdungeons.game.EntityStatsNotFoundException;
 import it.univaq.pathofdungeons.game.impl.EntityFactory;
+import it.univaq.pathofdungeons.utils.FileLogger;
 
 public class CombatRoom extends Room{
 
@@ -25,7 +26,7 @@ public class CombatRoom extends Room{
                 try{
                     enemies.add(EntityFactory.getEnemy());
                 } catch(EntityStatsNotFoundException e){
-                    System.out.println(e.getMessage());
+                    FileLogger.getInstance().error(e.getMessage());
                     return;
                 }
             }

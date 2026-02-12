@@ -8,6 +8,7 @@ import com.alibaba.fastjson2.JSONObject;
 import com.alibaba.fastjson2.JSON;
 
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
+import it.univaq.pathofdungeons.utils.FileLogger;
 
 public enum EquipSlots {
     HELMET,
@@ -36,7 +37,7 @@ public enum EquipSlots {
                 es.setStats(stats);
             }
         } catch(IOException e){
-            e.printStackTrace();
+            FileLogger.getInstance().error(e.getMessage());
         }
     }
 

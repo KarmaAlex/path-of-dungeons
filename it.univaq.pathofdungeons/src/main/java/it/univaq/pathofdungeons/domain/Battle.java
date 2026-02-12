@@ -8,6 +8,7 @@ import it.univaq.pathofdungeons.domain.entity.enemies.Enemy;
 import it.univaq.pathofdungeons.domain.entity.player.Player;
 import it.univaq.pathofdungeons.game.BattleService;
 import it.univaq.pathofdungeons.game.impl.BattleServiceImpl;
+import it.univaq.pathofdungeons.utils.FileLogger;
 
 public class Battle {
     private LinkedList<Player> players;
@@ -22,6 +23,7 @@ public class Battle {
         this.enemies = new LinkedList<>(room.getEnemies());
         this.battleService = new BattleServiceImpl(this);
         this.currentRoom = room;
+        FileLogger.getInstance().info("Starting battle");
     }
 
     public int getTurns(){ return this.turns; }

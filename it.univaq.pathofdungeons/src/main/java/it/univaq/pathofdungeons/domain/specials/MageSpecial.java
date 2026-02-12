@@ -22,7 +22,6 @@ public class MageSpecial extends SpecialAttack{
     public void useSpecial(Entity source, List<Entity> targets){
         Random rand = new Random();
         for(Entity e: targets){
-            System.out.println("Used mage special");
             if(rand.nextInt(100) < BURN_CHANCE){
                 EffectService.applyEffect(EffectFactory.getEffect(Effects.BURN), source, e);
             }

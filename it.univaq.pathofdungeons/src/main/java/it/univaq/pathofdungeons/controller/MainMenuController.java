@@ -13,6 +13,7 @@ import it.univaq.pathofdungeons.domain.entity.player.PlayerClasses;
 import it.univaq.pathofdungeons.game.EntityStatsNotFoundException;
 import it.univaq.pathofdungeons.game.impl.DungeonGenerator;
 import it.univaq.pathofdungeons.game.impl.EntityFactory;
+import it.univaq.pathofdungeons.utils.FileLogger;
 import it.univaq.pathofdungeons.view.ViewDispatcher;
 import it.univaq.pathofdungeons.view.ViewException;
 import javafx.event.ActionEvent;
@@ -84,11 +85,10 @@ public class MainMenuController implements DataInitializable<List<String>>{
             for(int i = 0; i < numPlayers; i++){if((names.get(i).isVisible() && names.get(i).getText() == null) || classes.get(i).valueProperty() == null) return;}
             for(int i = 0; i < numPlayers; i++){
                 try{
-                        players.add(EntityFactory.getPlayer(PlayerClasses.valueOf(classes.get(i).valueProperty().get().toUpperCase())));
-                        players.getLast().setName(names.get(i).getText());
+                        players.add(EntityFactory.getPlayer(PlayerClasses.valueOf(classes.get(i).getValue().toUpperCase()), names.get(i).getText()));
                     } catch(EntityStatsNotFoundException e){
                         //TODO add error label for missing stats
-                        System.out.println(e.getMessage());
+                        FileLogger.getInstance().error(e.getMessage());
                         return;
                     }
             }
@@ -97,7 +97,7 @@ public class MainMenuController implements DataInitializable<List<String>>{
             try{
                 ViewDispatcher.getInstance().gameView(game);
             } catch(ViewException e){
-                e.printStackTrace();
+                FileLogger.getInstance().error(e.getMessage());
             }
             
         });
@@ -109,10 +109,9 @@ public class MainMenuController implements DataInitializable<List<String>>{
         LinkedList<Player> players = new LinkedList<>();
         for(int i = 0; i < Integer.parseInt(params.get(0)); i++){
             try{
-                players.add(EntityFactory.getPlayer(PlayerClasses.valueOf(params.get(1).toUpperCase())));
-                players.getLast().setName(params.get(2));
+                players.add(EntityFactory.getPlayer(PlayerClasses.valueOf(params.get(1).toUpperCase()), params.get(2)));
             } catch(EntityStatsNotFoundException e){
-                System.out.println(e.getMessage());
+                FileLogger.getInstance().error(e.getMessage());
                 return;
             }    
         }
@@ -121,7 +120,7 @@ public class MainMenuController implements DataInitializable<List<String>>{
         try{
             ViewDispatcher.getInstance().gameView(game);
         } catch(ViewException e){
-            e.printStackTrace();
+            FileLogger.getInstance().error(e.getMessage());
         }
     };
 }
