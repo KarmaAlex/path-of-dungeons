@@ -3,9 +3,11 @@ package it.univaq.pathofdungeons.game.impl;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
@@ -17,8 +19,12 @@ import it.univaq.pathofdungeons.domain.effects.Effects;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
 import it.univaq.pathofdungeons.domain.entity.enemies.Enemy;
 import it.univaq.pathofdungeons.domain.entity.player.PlayerClasses;
+import it.univaq.pathofdungeons.domain.items.Consumable;
 import it.univaq.pathofdungeons.domain.items.EquipSlots;
 import it.univaq.pathofdungeons.domain.items.EquippableStatInfo;
+import it.univaq.pathofdungeons.domain.items.Item;
+import it.univaq.pathofdungeons.domain.items.consumables.HealthPotion;
+import it.univaq.pathofdungeons.domain.items.consumables.ManaPotion;
 import it.univaq.pathofdungeons.domain.items.equippable.BaseItem;
 import it.univaq.pathofdungeons.domain.items.equippable.Belt;
 import it.univaq.pathofdungeons.domain.items.equippable.Boots;
@@ -32,13 +38,14 @@ import it.univaq.pathofdungeons.domain.items.equippable.Weapon;
 import it.univaq.pathofdungeons.domain.spells.Spells;
 import it.univaq.pathofdungeons.utils.FileLogger;
 
-public class EquippableFactory {
+public class ItemFactory {
     private static final String LOADOUTS_BASE = "config/loadouts/";
     private static final String LOADOUTS_EXT = ".json";
     private static final String BASES_BASE = "config/item_bases/";
     private static final String[] BASES_PATHS = new String[] {"belts", "boots", "chestpieces", "gloves", "helmets", "rings", "weapons"};
     private static final HashMap<EquipSlots, ArrayList<BaseItem>> basesMap;
-    private static final int DROP_GENERATION_CHANCE = 30;
+    private static final int EQUIPPABLE_GENERATION_CHANCE = 30;
+    private static final int POTION_GENERATION_CHANCE = 100;
 
     static {
         basesMap = new HashMap<>();
@@ -63,7 +70,7 @@ public class EquippableFactory {
      * then the stats are chosen randomly. Finally if the rarity is epic a random effect is chosen and if legendary a random spell is chosen.
      * @return a randomly generated equippable item
      */
-    public static Equippable getRandomItem(){
+    public static Equippable getRandomEquippable(){
         Random rand = new Random();
         EquipSlots slot = EquipSlots.values()[rand.nextInt(EquipSlots.values().length)];
         BaseItem base = basesMap.get(slot).get(rand.nextInt(basesMap.get(slot).size()));
@@ -143,18 +150,27 @@ public class EquippableFactory {
         return null;
     }
 
+    public static Consumable getRandomPotionStack(){
+        Random rand = new Random();
+        if(rand.nextInt(100) < 50){
+            return new HealthPotion(rand.nextInt(5)+1);
+        }
+        return new ManaPotion(rand.nextInt(5)+1);
+    }
+
     /**
      * Has a chance to generate a random equippable item based on the amount of enemies in the room. Each enemy has the same generation chance.
      * This method should be called after a battle room is completed using the initial enemies inside it.
      * @param enemies list of enemies in the room that was just completed
      * @return a possibly empty list of generated items
      */
-    public static LinkedList<Equippable> generateDrops(LinkedList<Enemy> enemies){
-        //TODO: improve implementation
-        LinkedList<Equippable> drops = new LinkedList<>();
+    public static Collection<Item> getLootDrops(List<Enemy> enemies){
+        LinkedList<Item> drops = new LinkedList<>();
         Random rand = new Random();
         for(int i = 0; i < enemies.size(); i++){
-            if(rand.nextInt(100) < DROP_GENERATION_CHANCE) drops.add(EquippableFactory.getRandomItem());
+            int r = rand.nextInt(100); 
+            if(r < EQUIPPABLE_GENERATION_CHANCE) drops.add(ItemFactory.getRandomEquippable());
+            if(r < POTION_GENERATION_CHANCE) drops.add(ItemFactory.getRandomPotionStack());
         }
         return drops;
     }

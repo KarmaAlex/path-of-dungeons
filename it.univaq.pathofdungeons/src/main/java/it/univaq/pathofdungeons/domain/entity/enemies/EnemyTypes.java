@@ -8,7 +8,8 @@ public enum EnemyTypes {
     SPIDER(20),
     SLIME(20),
     MAGMASLIME(10),
-    GOLEM(5);
+    GOLEM(5),
+    BOSS(0);
 
     private int weight;
 

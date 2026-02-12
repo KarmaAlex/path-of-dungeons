@@ -145,10 +145,11 @@ public class BattleViewController implements DataInitializable<Battle>{
         ArrayList<Slot> slots = this.turnHolder.getInventory().getItemSlots();
         int i = 0;
         for(Slot s: slots){
-            if(s.getItem() != null && !s.getItem().isEquippable()){
+            if(s.getItem() != null && !(s.getItem().isEquippable()) && i < 5){
                 this.itemButtons.get(i).setVisible(true);
                 this.itemButtons.get(i).setText(s.getItem().toString());
                 this.itemButtons.get(i).setOnAction((event)->{ this.useItem((ItemSlot)s); this.toggleItemPane();});
+                i++;
             }
         }
     }

@@ -69,5 +69,5 @@ public abstract class Room {
 
     public abstract void onEnter();
 
-    public abstract void onInteract(LinkedList<Player> players);
+    public void onInteract(LinkedList<Player> players){};
 }

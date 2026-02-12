@@ -1,5 +1,6 @@
 package it.univaq.pathofdungeons.game.impl;
 
+import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
@@ -14,7 +15,6 @@ import it.univaq.pathofdungeons.domain.entity.enemies.Enemy;
 import it.univaq.pathofdungeons.domain.entity.player.Player;
 import it.univaq.pathofdungeons.domain.items.Item;
 import it.univaq.pathofdungeons.domain.items.ItemSlot;
-import it.univaq.pathofdungeons.domain.items.equippable.Equippable;
 import it.univaq.pathofdungeons.domain.spells.Spell;
 import it.univaq.pathofdungeons.game.BattleService;
 import it.univaq.pathofdungeons.game.MissingManaException;
@@ -102,8 +102,7 @@ public class BattleServiceImpl implements BattleService {
 
     @Override
     public void spell(Spell spell, Entity source, Entity target) throws MissingTargetException, MissingManaException{
-        //TODO: Handle missing mana
-        if(turnHolder.getStat(EntityStats.MANA) < spell.getCost()) throw new MissingManaException();
+        if(turnHolder.getStat(EntityStats.MANA) < spell.getCost()) throw new MissingManaException("Not enough mana to use spell");
         BattleLogger.getInstance().info(String.format("%s uses %s against %s", source.getName(), spell.toString(), target.getName()));
         this.turnHolder.updateStat(EntityStats.MANA, -spell.getCost());
         spell.applySpell(turnHolder, target);
@@ -146,7 +145,7 @@ public class BattleServiceImpl implements BattleService {
         if(this.isPlayerWin()){
             //Battle was won, generate drops
             for(Player p: this.battle.getPlayers()){
-                LinkedList<Equippable> drops = EquippableFactory.generateDrops(initialEnemies);
+                Collection<Item> drops = ItemFactory.getLootDrops(initialEnemies);
                 for(Item i: drops){
                     InventoryService.addItemToInventory(p, i);
                 }
@@ -179,7 +178,6 @@ public class BattleServiceImpl implements BattleService {
         if(target.getStat(EntityStats.HEALTH) < 1){
             BattleLogger.getInstance().info(String.format("%s has died", target.getName()));
             this.battle.removeEntity(target);
-            BattleLogger.getInstance().debug(this.battle.getEnemies().toString());
             this.turnOrder.remove(target);
         }
     }

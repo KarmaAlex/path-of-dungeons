@@ -69,9 +69,4 @@ public class EffectService {
     public static void removeEffect(Effect e, Entity target){
         target.getEffects().remove(e.getType());
     }
-
-    //TODO: may or may not be needed, remember to remove if unused
-    public static void removeEffect(Effect e, Entity target, Entity source) {
-        
-    }
 }

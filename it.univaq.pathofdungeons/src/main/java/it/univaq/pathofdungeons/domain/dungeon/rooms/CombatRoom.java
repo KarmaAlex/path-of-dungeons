@@ -35,9 +35,5 @@ public class CombatRoom extends Room{
     }
 
     @Override
-    public void onInteract(LinkedList<Player> players) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'onInteract'");
-    }
-    
+    public void onInteract(LinkedList<Player> players) {}
 }

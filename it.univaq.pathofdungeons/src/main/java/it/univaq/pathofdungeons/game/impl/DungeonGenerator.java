@@ -9,6 +9,7 @@ import it.univaq.pathofdungeons.domain.dungeon.DungeonCoords;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonDirections;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonGrid;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.BasicRoom;
+import it.univaq.pathofdungeons.domain.dungeon.rooms.BossRoom;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.CombatRoom;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.GenRooms;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.NPCRoom;
@@ -105,6 +106,7 @@ public class DungeonGenerator{
             else if(backup.size() > 0) currentCoords = backup.removeFirst();
         }
         //TODO: Make the last added room the boss room
+        currentRoom = new BossRoom();
         Dungeon dungeon = new Dungeon(startingRoom, grid);
         dungeon.setService(new DungeonServiceImpl());
         FileLogger.getInstance().info("Created dungeon");

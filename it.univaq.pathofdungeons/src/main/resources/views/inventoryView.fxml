@@ -252,7 +252,14 @@
                         </StackPane>
                      </children>
                   </GridPane>
-                  <VBox prefHeight="200.0" prefWidth="390.0" />
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="390.0">
+                     <children>
+                        <StackPane fx:id="trashSlot" maxHeight="140.0" maxWidth="100.0" minHeight="140.0" minWidth="100.0" prefHeight="140.0" prefWidth="100.0">
+                           <children>
+                              <Label text="Trash slot" />
+                           </children>
+                        </StackPane>
+                     </children></VBox>
                </children>
             </HBox>
          </children>

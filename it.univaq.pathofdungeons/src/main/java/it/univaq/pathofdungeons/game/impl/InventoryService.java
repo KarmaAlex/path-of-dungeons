@@ -124,7 +124,6 @@ public class InventoryService{
      * @return {@code true} if the item was added, {@code false} if the swap failed, for example if the inventory is full
      */
     public static boolean addItemToInventory(Entity ent, Item i){
-        FileLogger.getInstance().info(ent.getName() + " recieved:\n " + i.toString());
         EntityInventory inv = ent.getInventory();
         if(inv.isItemSlotsFull()) return false;
         ArrayList<Slot> slots = inv.getItemSlots();
@@ -132,12 +131,17 @@ public class InventoryService{
         while(it.hasNext()){
             Slot s = it.next();
             if(s.getItem() != null){
-                if(!isEquippable(i) && s.getItem().equals(i)){
-                    s.getItem().addStack(i.getAmount());
+                if(!(InventoryService.isEquippable(i)) && s.getItem().equals(i) && s.getItem().getAmount() < s.getItem().getMaxStack()){
+                    FileLogger.getInstance().info(ent.getName() + " recieved:\n " + i.toString());
+                    int rem = s.getItem().addStack(i.getAmount());
+                    i.reduceStack(i.getAmount() - rem);
+                    if(rem > 0) InventoryService.addItemToInventory(ent, i);
+                    return true;
                 }
                 continue;
             }
             s.setItem(i);
+            FileLogger.getInstance().info(ent.getName() + " recieved:\n " + i.toString());
             return true;
         }
         return false;

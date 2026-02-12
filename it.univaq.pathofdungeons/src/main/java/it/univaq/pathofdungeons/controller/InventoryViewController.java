@@ -8,6 +8,7 @@ import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.domain.entity.EntityInventory;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
 import it.univaq.pathofdungeons.domain.items.EquipSlots;
+import it.univaq.pathofdungeons.domain.items.Slot;
 import it.univaq.pathofdungeons.utils.FileLogger;
 import it.univaq.pathofdungeons.view.ViewDispatcher;
 import it.univaq.pathofdungeons.view.ViewException;
@@ -26,6 +27,8 @@ public class InventoryViewController implements DataInitializable<Entity>{
     private static final String GOLD_PREFIX = "Gold: ";
     private static final String GOLD_SUFFIX = "G";
     private static final Font STATS_FONT = new Font(15.0);
+    private static Slot currentSlot;
+    private static Entity currentEntity;
 
     @FXML
     private Pane root;
@@ -34,7 +37,7 @@ public class InventoryViewController implements DataInitializable<Entity>{
     @FXML
     private GridPane equipGrid;
     @FXML
-    private StackPane helmetSlot, weaponSlot, chestpieceSlot, leftringSlot, rightringSlot, beltSlot, bootsSlot, glovesSlot;
+    private StackPane helmetSlot, weaponSlot, chestpieceSlot, leftringSlot, rightringSlot, beltSlot, bootsSlot, glovesSlot, trashSlot;
     @FXML
     private Button backBtn;
     @FXML
@@ -47,9 +50,11 @@ public class InventoryViewController implements DataInitializable<Entity>{
 
     private HashMap<EquipSlots, InventorySlot> equips;
     private ArrayList<InventorySlot> inventory;
+    private TrashSlot trash;
 
     @Override
     public void initialize(Entity data) {
+        currentEntity = data;
         InventoryViewController.stats = this.statsPane;
         InventoryViewController.data = data;
         EntityInventory inv = data.getInventory();
@@ -78,7 +83,7 @@ public class InventoryViewController implements DataInitializable<Entity>{
         ArrayList<StackPane> equipSlots = new ArrayList<>(Arrays.asList(helmetSlot, chestpieceSlot, bootsSlot, beltSlot, weaponSlot, glovesSlot, leftringSlot, rightringSlot));
         this.equips = new HashMap<>();
         for(int i = 0; i < EquipSlots.values().length; i++){
-            this.equips.put(EquipSlots.values()[i], new InventorySlot(equipSlots.get(i), inv.getEquipSlot(EquipSlots.values()[i]), ent));
+            this.equips.put(EquipSlots.values()[i], new InventorySlot(equipSlots.get(i), inv.getEquipSlot(EquipSlots.values()[i])));
         }
     }
 
@@ -91,8 +96,9 @@ public class InventoryViewController implements DataInitializable<Entity>{
         ArrayList<Node> invSlots = new ArrayList<>(inventoryGrid.getChildren());
         this.inventory = new ArrayList<>();
         for(int i = 0; i < inv.getItemSlots().size(); i++){
-            this.inventory.add(new InventorySlot((StackPane)invSlots.get(i), inv.getItemSlots().get(i), ent));
+            this.inventory.add(new InventorySlot((StackPane)invSlots.get(i), inv.getItemSlots().get(i)));
         }
+        trash = new TrashSlot(trashSlot);
     }
 
     /**
@@ -107,5 +113,9 @@ public class InventoryViewController implements DataInitializable<Entity>{
             stats.getChildren().add(l);
         }
     }
+
+    public static Slot getCurrentSlot(){ return currentSlot; }
+    public static void setCurrentSlot(Slot s){ currentSlot = s; }
+    public static Entity getCurrentEntity(){ return currentEntity; }
     
 }

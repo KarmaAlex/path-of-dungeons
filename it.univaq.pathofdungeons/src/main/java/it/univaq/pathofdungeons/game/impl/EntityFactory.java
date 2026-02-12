@@ -59,7 +59,7 @@ public class EntityFactory {
         if(spa != null) player = new Player(EntityServiceFactory.getService(Player.class), pClass, spa, name);
         else new Player(EntityServiceFactory.getService(Player.class), pClass);
         getStats(player, pClass.toString(), PLAYER_BASE);
-        InventoryService.loadLoadout(EquippableFactory.getPlayerLoadout(pClass), player);
+        InventoryService.loadLoadout(ItemFactory.getPlayerLoadout(pClass), player);
         FileLogger.getInstance().info(String.format("Created player %s with class %s", name, pClass));
         return player;
     }
@@ -101,6 +101,12 @@ public class EntityFactory {
         Enemy enemy = new Enemy(EntityServiceFactory.getService(Enemy.class), type);
         InventoryService.addGold(enemy ,new Random().nextInt(MIN_ENEMY_GOLD, MAX_ENEMY_GOLD + 1));
         getStats(enemy, type.toString(), ENEMY_BASE);
+        return enemy;
+    }
+
+    public static Enemy getBoss() throws EntityStatsNotFoundException{
+        Enemy enemy = new Enemy(EntityServiceFactory.getService(Enemy.class), EnemyTypes.BOSS);
+        getStats(enemy, EnemyTypes.BOSS.toString(), ENEMY_BASE);
         return enemy;
     }
 
