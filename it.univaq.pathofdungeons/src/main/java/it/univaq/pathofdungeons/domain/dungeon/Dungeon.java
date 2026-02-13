@@ -1,9 +1,11 @@
 package it.univaq.pathofdungeons.domain.dungeon;
 
+import java.io.Serializable;
+
 import it.univaq.pathofdungeons.domain.dungeon.rooms.Room;
 import it.univaq.pathofdungeons.game.DungeonService;
 
-public class Dungeon {
+public class Dungeon implements Serializable{
     private Room startingRoom;
     private DungeonGrid grid;
     private Room currentRoom;

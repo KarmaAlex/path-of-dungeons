@@ -1,5 +1,9 @@
 package it.univaq.pathofdungeons.controller;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedList;
@@ -22,6 +26,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.stage.FileChooser;
+import javafx.stage.FileChooser.ExtensionFilter;
 
 public class MainMenuController implements DataInitializable<List<String>>{
     private static final int MAX_PLAYERS = 4;
@@ -31,19 +37,21 @@ public class MainMenuController implements DataInitializable<List<String>>{
     @FXML
     private ChoiceBox<Integer> playersInput;
     @FXML
-    private Label playerLabel1, playerLabel2, playerLabel3, playerLabel4;
+    private Label playerLabel1, playerLabel2, playerLabel3, playerLabel4, selectedFileLabel, loadErrorLabel;
     @FXML
     private TextField playerName1, playerName2, playerName3, playerName4;
     @FXML
     private ChoiceBox<String> classInput1, classInput2, classInput3, classInput4;
     @FXML
-    private Button submitBtn, playBtn;
+    private Button submitBtn, playBtn, selectFileBtn, loadBtn;
 
     private ArrayList<Label> labels;
     private ArrayList<TextField> names;
     private ArrayList<ChoiceBox<String>> classes;
     private int dungeonSize;
     private int numPlayers;
+    private FileChooser fileChooser;
+    private File loadedFile;
     
     /*
      * As noted in the javafx documentation implementing the Initializable interface is deprecated,
@@ -55,6 +63,43 @@ public class MainMenuController implements DataInitializable<List<String>>{
         labels = new ArrayList<>(Arrays.asList(playerLabel1, playerLabel2, playerLabel3, playerLabel4));
         names = new ArrayList<>(Arrays.asList(playerName1, playerName2, playerName3, playerName4));
         classes = new ArrayList<>(Arrays.asList(classInput1, classInput2, classInput3, classInput4));
+        fileChooser = new FileChooser();
+        fileChooser.getExtensionFilters().add(new ExtensionFilter("Save files", "*.bin"));
+        loadBtn.disableProperty().bind(selectedFileLabel.textProperty().isEqualTo(""));
+
+        selectFileBtn.setOnAction((event)->{
+            File f = fileChooser.showOpenDialog(loadBtn.getScene().getWindow());
+            if(f!=null){
+                loadedFile = f;
+                selectedFileLabel.setText(loadedFile.getName());
+            }
+            else{
+                selectedFileLabel.setText("");
+            }
+        });
+
+        loadBtn.setOnAction((event)->{
+            if(loadedFile != null){
+                try(FileInputStream fis = new FileInputStream(loadedFile)){
+                    ObjectInputStream ois = new ObjectInputStream(fis);
+                    Game game = (Game)ois.readObject();
+                    try{
+                        ViewDispatcher.getInstance().gameView(game);
+                    } catch(ViewException e){
+                        FileLogger.getInstance().error(e.getMessage());
+                    }
+                } catch(IOException e){
+                    System.err.println(e);
+                    FileLogger.getInstance().error("Could not load save from file");
+                    loadErrorLabel.setText("Failed to load file");
+                } catch(ClassNotFoundException e){
+                    System.err.println(e);
+                    FileLogger.getInstance().error("Save file is not valid");
+                    loadErrorLabel.setText("File is not valid");
+                }
+            }
+        });
+
         for(DungeonSizes ds: DungeonSizes.values()){
             sizeInput.getItems().add(ds.size());
         }

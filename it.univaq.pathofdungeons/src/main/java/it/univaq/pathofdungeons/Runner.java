@@ -8,14 +8,13 @@ import javafx.stage.Stage;
 
 public class Runner extends Application{
 	/*TODO:
-		add loading and saving
 		add filelogger file management
 		add other room types
 		add boss(es)
 		visuals for current effects
 		add the ability to use items from the inventory outside battles
-		add potions to possible loot from enemies
-		add trash slot to inventory
+		edit stats for enemies and players
+		add game over and win screen
 	 */
 
 	public static void main(String[] args) {

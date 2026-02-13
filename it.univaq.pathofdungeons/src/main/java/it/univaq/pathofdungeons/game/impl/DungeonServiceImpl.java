@@ -1,5 +1,7 @@
 package it.univaq.pathofdungeons.game.impl;
 
+import java.io.Serializable;
+
 import it.univaq.pathofdungeons.domain.dungeon.Dungeon;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonCoords;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonDirections;
@@ -8,7 +10,7 @@ import it.univaq.pathofdungeons.domain.dungeon.rooms.Room;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.RoomTypes;
 import it.univaq.pathofdungeons.game.DungeonService;
 
-public class DungeonServiceImpl implements DungeonService{
+public class DungeonServiceImpl implements DungeonService, Serializable{
     Dungeon dungeon;
 
     public void setDungeon(Dungeon dungeon){

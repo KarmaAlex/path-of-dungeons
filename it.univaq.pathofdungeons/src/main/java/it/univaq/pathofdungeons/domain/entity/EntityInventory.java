@@ -1,5 +1,6 @@
 package it.univaq.pathofdungeons.domain.entity;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -10,7 +11,7 @@ import it.univaq.pathofdungeons.domain.items.Slot;
 import it.univaq.pathofdungeons.domain.items.equippable.Equippable;
 import it.univaq.pathofdungeons.domain.items.equippable.EquippableSlot;
 
-public class EntityInventory {
+public class EntityInventory implements Serializable{
     private static final int EQUIP_SLOTS_NUM = 8;
     private static final int ITEM_SLOTS_NUM = 15;
     private HashMap<EquipSlots, EquippableSlot> equips;

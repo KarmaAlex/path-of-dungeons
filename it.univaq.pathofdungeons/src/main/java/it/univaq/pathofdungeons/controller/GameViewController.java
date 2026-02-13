@@ -1,5 +1,11 @@
 package it.univaq.pathofdungeons.controller;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+import java.text.DateFormat;
+import java.util.Date;
 import java.util.LinkedList;
 
 import it.univaq.pathofdungeons.domain.Battle;
@@ -20,6 +26,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
 //TODO: update stats when switching back from battle
 //TODO: update borders using new css from inventory view
 public class GameViewController implements DataInitializable<Game>{
@@ -30,11 +37,14 @@ public class GameViewController implements DataInitializable<Game>{
     @FXML
     private GridPane dungeonMap;
     @FXML
-    private Button moveLeft, moveRight, moveUp, moveDown, interactBtn;
+    private Button moveLeft, moveRight, moveUp, moveDown, interactBtn, saveBtn;
+    @FXML
+    private Label saveLabel;
 
     private Game game;
     private Label[][] dungeonGrid;
     private LinkedList<EntityStatus> playerStatuses;
+    private FileChooser fileChooser;
 
     @Override
     public void initialize(Game data){
@@ -77,6 +87,23 @@ public class GameViewController implements DataInitializable<Game>{
                     else if(event.getCode() == KeyCode.S || event.getCode() == KeyCode.DOWN){ moveDown.fire(); }
                     else if(event.getCode() == KeyCode.SPACE || event.getCode() == KeyCode.E){ interactBtn.fire(); }
                 });
+
+        fileChooser = new FileChooser();
+        saveBtn.setOnAction((event)->{
+            fileChooser.setInitialFileName(String.format("%s.bin", DateFormat.getDateTimeInstance().format(new Date())));
+            File file = fileChooser.showSaveDialog(saveBtn.getScene().getWindow());
+            try(FileOutputStream out = new FileOutputStream(file)){
+                ObjectOutputStream objos = new ObjectOutputStream(out);
+                objos.writeObject(this.game);
+                objos.close();
+                FileLogger.getInstance().info("Saved game to file");
+                saveLabel.setText("Saved");
+            } catch(IOException e){
+                System.err.println(e);
+                FileLogger.getInstance().error("Failed to save game to file");
+                saveLabel.setText("Failed to save file");
+            }
+        });
     }
 
     public void postInitialize(){

@@ -258,6 +258,10 @@
                            <children>
                               <Label text="Trash slot" />
                            </children>
+                           <styleClass>
+                              <String fx:value="border-all" />
+                              <String fx:value="border" />
+                           </styleClass>
                         </StackPane>
                      </children></VBox>
                </children>

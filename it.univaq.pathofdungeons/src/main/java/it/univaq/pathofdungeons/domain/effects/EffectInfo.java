@@ -1,6 +1,8 @@
 package it.univaq.pathofdungeons.domain.effects;
 
-public class EffectInfo {
+import java.io.Serializable;
+
+public class EffectInfo implements Serializable{
     private int duration;
     private int stacks;
     private Effect effect;

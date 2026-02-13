@@ -1,8 +1,10 @@
 package it.univaq.pathofdungeons.domain.effects;
 
+import java.io.Serializable;
+
 import it.univaq.pathofdungeons.domain.entity.Entity;
 
-public abstract class Effect {
+public abstract class Effect implements Serializable{
     private Effects effectType;
     private boolean stackable;
     private int duration;

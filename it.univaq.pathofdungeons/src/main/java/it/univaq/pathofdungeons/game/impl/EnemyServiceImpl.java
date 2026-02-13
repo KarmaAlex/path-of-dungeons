@@ -1,5 +1,6 @@
 package it.univaq.pathofdungeons.game.impl;
 
+import java.io.Serializable;
 import java.util.Random;
 
 import it.univaq.pathofdungeons.domain.BattleActions;
@@ -12,7 +13,7 @@ import it.univaq.pathofdungeons.game.MissingManaException;
 import it.univaq.pathofdungeons.game.MissingTargetException;
 import it.univaq.pathofdungeons.utils.FileLogger;
 
-public class EnemyServiceImpl implements EntityService {
+public class EnemyServiceImpl implements EntityService, Serializable {
 
     private Random rand = new Random();
     private static final BattleActions[] enemyActions = new BattleActions[] {BattleActions.ATTACK, BattleActions.DEFEND, BattleActions.SPELL};

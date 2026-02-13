@@ -1,5 +1,6 @@
 package it.univaq.pathofdungeons.domain.entity;
 
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.LinkedList;
 
@@ -20,7 +21,7 @@ import it.univaq.pathofdungeons.utils.BattleLogger;
  * Class that represents a generic entity with stats, a series of actions they can perform in battle,
  * spells they can use, effects and an associated EntityService.
  */
-public abstract class Entity implements Comparable<Entity>{
+public abstract class Entity implements Comparable<Entity>, Serializable{
     private final static int MAX_SPELLS = 5;
     private String name;
 

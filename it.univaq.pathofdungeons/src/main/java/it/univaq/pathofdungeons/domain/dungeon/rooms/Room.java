@@ -1,5 +1,6 @@
 package it.univaq.pathofdungeons.domain.dungeon.rooms;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
@@ -8,7 +9,7 @@ import it.univaq.pathofdungeons.domain.entity.enemies.Enemy;
 import it.univaq.pathofdungeons.domain.entity.player.Player;
 import it.univaq.pathofdungeons.domain.items.Item;
 
-public abstract class Room {
+public abstract class Room implements Serializable{
     private ArrayList<Room> adjacent;
     private LinkedList<Item> items;
     private RoomTypes roomType;
