@@ -9,6 +9,9 @@ import it.univaq.pathofdungeons.domain.items.EquipSlots;
 import it.univaq.pathofdungeons.domain.items.Item;
 import it.univaq.pathofdungeons.domain.spells.Spells;
 
+/**
+ * Class that represents any item that can be equipped in the user's inventory
+ */
 public abstract class Equippable extends Item{
     HashMap<EntityStats, Integer> itemStats;
     Effects onHitEffect;
@@ -31,11 +34,12 @@ public abstract class Equippable extends Item{
     public Effects getEffect(){ return this.onHitEffect; }
     public Map<EntityStats, Integer> getStats(){ return this.itemStats; }
     public Rarities getRarity(){ return this.rarity; }
-    @Override
-    public String getName(){ return this.item.getName(); }
     public BaseItem getBase(){ return this.item; }
     public void setBase(BaseItem b){ this.item = b; }
     public Spells getSpell(){ return this.spell; }
+
+    @Override
+    public String getName(){ return this.item.getName(); }
 
     @Override
     public String toString(){

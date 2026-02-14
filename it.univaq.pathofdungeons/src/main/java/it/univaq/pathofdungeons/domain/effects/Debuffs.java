@@ -4,8 +4,7 @@ import it.univaq.pathofdungeons.utils.StringUtils;
 
 public enum Debuffs {
     BURN,
-    POISON,
-    STUN;
+    POISON;
 
     @Override
     public String toString(){

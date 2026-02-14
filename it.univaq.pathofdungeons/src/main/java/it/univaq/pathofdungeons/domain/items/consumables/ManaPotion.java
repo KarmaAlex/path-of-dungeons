@@ -4,6 +4,9 @@ import it.univaq.pathofdungeons.domain.entity.Entity;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
 import it.univaq.pathofdungeons.domain.items.ConsumableType;
 
+/**
+ * Class that represents a mana potion, restores mana on use
+ */
 public class ManaPotion extends Potion{
     private static final String MANA_POTION_NAME = "Mana potion";
     private static final int MANA_POTION_STACK = 20;

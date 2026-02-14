@@ -218,11 +218,11 @@
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <Button fx:id="moveUp" focusTraversable="false" mnemonicParsing="false" text="Up" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
-                        <Button fx:id="moveLeft" focusTraversable="false" layoutX="250.0" layoutY="31.0" mnemonicParsing="false" text="Left" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
-                        <Button fx:id="moveRight" focusTraversable="false" layoutX="10.0" layoutY="98.0" mnemonicParsing="false" text="Right" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
-                        <Button fx:id="moveDown" focusTraversable="false" layoutX="490.0" layoutY="98.0" mnemonicParsing="false" text="Down" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
-                        <Button fx:id="interactBtn" focusTraversable="false" layoutX="492.0" layoutY="32.0" mnemonicParsing="false" text="Interact" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                        <Button fx:id="moveUp" focusTraversable="false" mnemonicParsing="false" text="Up (W)" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
+                        <Button fx:id="moveLeft" focusTraversable="false" layoutX="250.0" layoutY="31.0" mnemonicParsing="false" text="Left (A)" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                        <Button fx:id="moveRight" focusTraversable="false" layoutX="10.0" layoutY="98.0" mnemonicParsing="false" text="Right (D)" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                        <Button fx:id="moveDown" focusTraversable="false" layoutX="490.0" layoutY="98.0" mnemonicParsing="false" text="Down (S)" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+                        <Button fx:id="interactBtn" focusTraversable="false" layoutX="492.0" layoutY="32.0" mnemonicParsing="false" text="Interact (E)" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
                      </children>
                   </GridPane>
                </children>

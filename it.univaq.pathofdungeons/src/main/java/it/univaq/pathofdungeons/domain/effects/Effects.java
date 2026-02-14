@@ -6,7 +6,6 @@ public enum Effects {
     BURN,
     POISON,
     HASTE,
-    STUN,
     DEFEND,
     HEAL,
     PROTECT,

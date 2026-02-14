@@ -7,6 +7,10 @@ import it.univaq.pathofdungeons.domain.entity.player.Player;
 import it.univaq.pathofdungeons.domain.items.Item;
 import it.univaq.pathofdungeons.game.impl.ItemFactory;
 
+/**
+ * Shop that allows players to purchase from a selection of randomly
+ * generated items, always including one potion type
+ */
 public class Shop extends Room{
 
     Map<Item, Integer> items;

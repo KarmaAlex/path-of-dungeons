@@ -23,7 +23,6 @@ import it.univaq.pathofdungeons.game.impl.InventoryService;
 import it.univaq.pathofdungeons.utils.FileLogger;
 import it.univaq.pathofdungeons.view.ViewDispatcher;
 import it.univaq.pathofdungeons.view.ViewException;
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -36,7 +35,10 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 //TODO: update borders using new css from inventory view
-//TODO: disable controls when in shop menu to prevent moving with the kb
+/**
+ * Class that represents the controller used in the main game view, the one with the dungeon map.
+ * Handles moving in the dungeon, interacting within rooms and initiating battles.
+ */
 public class GameViewController implements DataInitializable<Game>{
     @FXML
     private HBox root, popupMain;
@@ -81,6 +83,7 @@ public class GameViewController implements DataInitializable<Game>{
         moveRight.setOnAction(event-> this.move(DungeonDirections.RIGHT));
         interactBtn.setOnAction(event-> this.onInteract());
 
+        //Enable the inventory button in the status grid for each player
         for(int i = 0; i < this.game.getPlayers().size(); i++){
             Button b = (Button)playerInventory.getChildren().get(i);
             int j = i;
@@ -121,6 +124,7 @@ public class GameViewController implements DataInitializable<Game>{
             }
         });
 
+        //Setup popup button functionality
         this.popupClose.setOnAction(event-> {this.popup.setVisible(false); this.kbMoveAllowed = true;});
         this.popupConfirm.setOnAction(event->{
             if(currentShopSlot != null && this.shopChoiceBox.getValue() != null && this.shopItems != null){
@@ -139,6 +143,7 @@ public class GameViewController implements DataInitializable<Game>{
 
     @Override
     public void postInitialize(){
+        //Focus the root element so key bindings work, this seems to break sometimes though, unsure why
         root.requestFocus();
         this.updateStatus();
         this.roomInfoLabel.setText(this.game.getDungeon().getCurrentRoom().getInfo());
@@ -158,7 +163,7 @@ public class GameViewController implements DataInitializable<Game>{
             this.popupTitle.setText("Shop");
             this.kbMoveAllowed = false;
             this.popup.setVisible(true);
-            this.shopChoiceBox.setItems(FXCollections.observableList(this.game.getPlayers()));
+            this.shopChoiceBox.getItems().addAll(this.game.getPlayers());
             this.shopChoiceBox.getSelectionModel().clearAndSelect(0);
             Shop shop = (Shop)this.game.getDungeon().getCurrentRoom();
             shopItems = shop.getShopItems();

@@ -4,6 +4,9 @@ import java.io.Serializable;
 
 import it.univaq.pathofdungeons.domain.items.EquipSlots;
 
+/**
+ * Class that represents a base item, meaning one with no stats, just a name and slot
+ */
 public class BaseItem implements Serializable{
     private String name;
     private EquipSlots slot;

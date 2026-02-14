@@ -5,6 +5,9 @@ import java.io.Serializable;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.Room;
 import it.univaq.pathofdungeons.game.DungeonService;
 
+/**
+ * Class that represents the dungeon
+ */
 public class Dungeon implements Serializable{
     private Room startingRoom;
     private DungeonGrid grid;

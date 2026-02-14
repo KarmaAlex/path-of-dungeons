@@ -9,11 +9,9 @@ import javafx.stage.Stage;
 public class Runner extends Application{
 	/*TODO:
 		add filelogger file management
-		add other room types
 		visuals for current effects
 		add the ability to use items from the inventory outside battles
 		edit stats for enemies and players
-		add game over and win screen
 	 */
 
 	public static void main(String[] args) {

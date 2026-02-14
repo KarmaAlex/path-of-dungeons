@@ -7,6 +7,9 @@ import it.univaq.pathofdungeons.domain.entity.player.Player;
 import it.univaq.pathofdungeons.game.impl.InventoryService;
 import it.univaq.pathofdungeons.game.impl.ItemFactory;
 
+/**
+ * Room that contains an NPC, runs a random event on interact
+ */
 public class NPCRoom extends Room{
     private static String[] npcNames = {"Cynthia", "Bill", "Oak", "Birch", "Lusamine", "Wattson", "Brawly", "Flannery"};
 

@@ -185,11 +185,11 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                </rowConstraints>
                <children>
-                  <Button fx:id="attackButton" focusTraversable="false" mnemonicParsing="false" text="Attack" GridPane.halignment="CENTER" />
-                  <Button fx:id="itemButton" focusTraversable="false" layoutX="10.0" layoutY="28.0" mnemonicParsing="false" text="Item" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
-                  <Button fx:id="specialButton" focusTraversable="false" layoutX="10.0" layoutY="28.0" mnemonicParsing="false" text="Special" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
-                  <Button fx:id="spellButton" focusTraversable="false" layoutX="10.0" layoutY="28.0" mnemonicParsing="false" text="Spell" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
-                  <Button fx:id="defendButton" focusTraversable="false" layoutX="10.0" layoutY="28.0" mnemonicParsing="false" text="Defend" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
+                  <Button fx:id="attackButton" focusTraversable="false" mnemonicParsing="false" text="Attack (1)" GridPane.halignment="CENTER" />
+                  <Button fx:id="itemButton" focusTraversable="false" layoutX="10.0" layoutY="28.0" mnemonicParsing="false" text="Item (5)" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+                  <Button fx:id="specialButton" focusTraversable="false" layoutX="10.0" layoutY="28.0" mnemonicParsing="false" text="Special (4)" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                  <Button fx:id="spellButton" focusTraversable="false" layoutX="10.0" layoutY="28.0" mnemonicParsing="false" text="Spell (3)" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                  <Button fx:id="defendButton" focusTraversable="false" layoutX="10.0" layoutY="28.0" mnemonicParsing="false" text="Defend (2)" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
                </children>
             </GridPane>
             <GridPane fx:id="spellsPane" prefHeight="183.0" prefWidth="720.0" visible="false" AnchorPane.bottomAnchor="0.0">

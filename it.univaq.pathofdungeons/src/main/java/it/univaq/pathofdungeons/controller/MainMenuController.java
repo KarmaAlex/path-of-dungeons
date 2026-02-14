@@ -29,11 +29,15 @@ import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
 
+/**
+ * Class that handles control for the main menu, it handles loading save files and creating
+ * new games with the given player count and dungeon size 
+ */
 public class MainMenuController implements DataInitializable<List<String>>{
     private static final int MAX_PLAYERS = 4;
 
     @FXML
-    private ChoiceBox<Integer> sizeInput;
+    private ChoiceBox<DungeonSizes> sizeInput;
     @FXML
     private ChoiceBox<Integer> playersInput;
     @FXML
@@ -41,14 +45,14 @@ public class MainMenuController implements DataInitializable<List<String>>{
     @FXML
     private TextField playerName1, playerName2, playerName3, playerName4;
     @FXML
-    private ChoiceBox<String> classInput1, classInput2, classInput3, classInput4;
+    private ChoiceBox<PlayerClasses> classInput1, classInput2, classInput3, classInput4;
     @FXML
     private Button submitBtn, playBtn, selectFileBtn, loadBtn;
 
     private ArrayList<Label> labels;
     private ArrayList<TextField> names;
-    private ArrayList<ChoiceBox<String>> classes;
-    private int dungeonSize;
+    private ArrayList<ChoiceBox<PlayerClasses>> classes;
+    private DungeonSizes dungeonSize;
     private int numPlayers;
     private FileChooser fileChooser;
     private File loadedFile;
@@ -99,23 +103,18 @@ public class MainMenuController implements DataInitializable<List<String>>{
                 }
             }
         });
-
-        for(DungeonSizes ds: DungeonSizes.values()){
-            sizeInput.getItems().add(ds.size());
-        }
+        sizeInput.getItems().addAll(DungeonSizes.values());
         for(int i = 0; i < MAX_PLAYERS; i++){
             playersInput.getItems().add(i+1);
         }
-        for(ChoiceBox<String> c: classes){
-            for(PlayerClasses p: PlayerClasses.values()){
-                c.getItems().add(p.toString());
-            }
+        for(ChoiceBox<PlayerClasses> c: classes){
+            c.getItems().addAll(PlayerClasses.values());
         }
         submitBtn.disableProperty().bind(sizeInput.valueProperty().isNull().or(playersInput.valueProperty().isNull()));
 
         submitBtn.setOnAction((ActionEvent event) -> {
-            dungeonSize = sizeInput.getValue();
-            numPlayers = playersInput.getValue();
+            this.dungeonSize = sizeInput.getValue();
+            this.numPlayers = playersInput.getValue();
             for(int i = 0; i < numPlayers; i++){
                 labels.get(i).setVisible(true);
                 names.get(i).setVisible(true);
@@ -130,14 +129,14 @@ public class MainMenuController implements DataInitializable<List<String>>{
             for(int i = 0; i < numPlayers; i++){if((names.get(i).isVisible() && names.get(i).getText() == null) || classes.get(i).valueProperty() == null) return;}
             for(int i = 0; i < numPlayers; i++){
                 try{
-                        players.add(EntityFactory.getPlayer(PlayerClasses.valueOf(classes.get(i).getValue().toUpperCase()), names.get(i).getText()));
+                        players.add(EntityFactory.getPlayer(classes.get(i).getValue(), names.get(i).getText()));
                     } catch(EntityStatsNotFoundException e){
                         //TODO add error label for missing stats
                         FileLogger.getInstance().error(e.getMessage());
                         return;
                     }
             }
-            Dungeon dungeon = DungeonGenerator.createDungeon(dungeonSize);
+            Dungeon dungeon = DungeonGenerator.createDungeon(dungeonSize.size());
             Game game = new Game(players, dungeon);
             try{
                 ViewDispatcher.getInstance().gameView(game);

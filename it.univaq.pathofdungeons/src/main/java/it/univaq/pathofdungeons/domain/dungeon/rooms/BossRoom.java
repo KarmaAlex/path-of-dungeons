@@ -4,6 +4,9 @@ import it.univaq.pathofdungeons.game.EntityStatsNotFoundException;
 import it.univaq.pathofdungeons.game.impl.EntityFactory;
 import it.univaq.pathofdungeons.utils.FileLogger;
 
+/**
+ * Room that contains the boss
+ */
 public class BossRoom extends Room{
 
     public BossRoom(){

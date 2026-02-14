@@ -122,7 +122,7 @@ public abstract class Entity implements Comparable<Entity>, Serializable{
     }
 
     /**
-     * Returns a HashMap representing each unique effect on the target with their associated info, like duration, number of stacks
+     * Returns a Map representing each unique effect on the target with their associated info, like duration, number of stacks
      * and the effect instance itself
      * @return
      */

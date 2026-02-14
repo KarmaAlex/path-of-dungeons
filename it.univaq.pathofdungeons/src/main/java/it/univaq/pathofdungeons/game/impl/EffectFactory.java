@@ -9,7 +9,6 @@ import it.univaq.pathofdungeons.domain.effects.Haste;
 import it.univaq.pathofdungeons.domain.effects.Heal;
 import it.univaq.pathofdungeons.domain.effects.Poison;
 import it.univaq.pathofdungeons.domain.effects.Protect;
-import it.univaq.pathofdungeons.domain.effects.Stun;
 
 public class EffectFactory{
 
@@ -34,8 +33,6 @@ public class EffectFactory{
                 return new Haste();
             case PROTECT:
                 return new Protect();
-            case STUN:
-                return new Stun();
             case DRAGON_DANCE:
                 return new DragonDance();
         }

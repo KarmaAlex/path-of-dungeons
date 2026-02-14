@@ -136,6 +136,10 @@ public class BattleViewController implements DataInitializable<Battle>{
         this.lastTurnHolder = this.turnHolder;
     }
 
+    /**
+     * Toggles the visibility of the items pane and if it's made visible
+     * populates it taking the first 5 consumable items from the player's inventory
+     */
     private void toggleItemPane(){
         this.itemPane.setVisible(!this.itemPane.visibleProperty().get());
         this.actionsPane.setVisible(!this.actionsPane.visibleProperty().get());
@@ -351,6 +355,12 @@ public class BattleViewController implements DataInitializable<Battle>{
         }
     }
 
+    /**
+     * Method specific to battleActions that target multiple enemies,
+     * in this implementation the only supported method is special attacks
+     * @param ba battle action to be used
+     * @param targets list of targets
+     */
     private void useAction(BattleActions ba, List<Entity> targets){
         if(ba.equals(BattleActions.SPECIAL)){
             try{
@@ -376,6 +386,10 @@ public class BattleViewController implements DataInitializable<Battle>{
         }
     }
 
+    /**
+     * Internal method that calls the battleservice's item use method and ends the turn
+     * @param slot
+     */
     private void useItem(ItemSlot slot){
         battle.getBattleService().item(turnHolder, slot);
         this.handleTurnEnd();

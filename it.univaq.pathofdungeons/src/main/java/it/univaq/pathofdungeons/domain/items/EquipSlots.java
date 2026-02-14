@@ -21,6 +21,7 @@ public enum EquipSlots {
     LRING,
     RRING;
 
+    //Load possible stats for each slot in a map so we don't have to do any IO calls while generating items
     static{
         final String BASE_PATH = "config/item_stats/"; 
         final String EXT = ".json";

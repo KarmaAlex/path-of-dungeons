@@ -8,6 +8,9 @@ import javafx.scene.input.MouseButton;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 
+/**
+ * Class that represents a slot in the shop interface
+ */
 public class ShopSlot {
     private GridPane parent;
     private VBox box;

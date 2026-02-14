@@ -2,6 +2,9 @@ package it.univaq.pathofdungeons.domain.items;
 
 import java.io.Serializable;
 
+/**
+ * Class representing any generic item that can be put in an inventory
+ */
 public abstract class Item implements Serializable{
     private boolean equippable = false;
     private int amount;
@@ -14,6 +17,11 @@ public abstract class Item implements Serializable{
         this.name = name;
     }
 
+    /**
+     * Adds amount to the stack size of the item, up to {@code maxStack}
+     * @param amount
+     * @return remainder after adding items to the stack, 0 if all were added
+     */
     public int addStack(int amount){
         if(this.amount + amount > maxStack){
             int rem = amount - (maxStack - this.amount);

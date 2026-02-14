@@ -2,9 +2,11 @@ package it.univaq.pathofdungeons.domain.items;
 
 import it.univaq.pathofdungeons.domain.entity.Entity;
 
+/**
+ * Class for items that can be consumed, like potions
+ */
 public abstract class Consumable extends Item{
     private ConsumableType type;
-    
 
     protected Consumable(int amount, int maxStack, String name, ConsumableType type){
         super(amount, maxStack, name);

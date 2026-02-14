@@ -4,6 +4,9 @@ import it.univaq.pathofdungeons.domain.items.EquipSlots;
 import it.univaq.pathofdungeons.domain.items.Item;
 import it.univaq.pathofdungeons.domain.items.Slot;
 
+/**
+ * Class that represents an inventory slot where an item can be equipped
+ */
 public class EquippableSlot implements Slot{
     private Equippable item;
     private EquipSlots slot;

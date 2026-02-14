@@ -8,11 +8,12 @@ import java.util.List;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonDirections;
 import it.univaq.pathofdungeons.domain.entity.enemies.Enemy;
 import it.univaq.pathofdungeons.domain.entity.player.Player;
-import it.univaq.pathofdungeons.domain.items.Item;
 
+/**
+ * Abstract class that represents a generic room
+ */
 public abstract class Room implements Serializable{
     private ArrayList<Room> adjacent;
-    private LinkedList<Item> items;
     private RoomTypes roomType;
     private boolean explored = false;
     private LinkedList<Enemy> enemies;
@@ -20,7 +21,6 @@ public abstract class Room implements Serializable{
 
     protected Room(RoomTypes roomType, String info){
         this.info = info;
-        items = new LinkedList<>();
         adjacent = new ArrayList<>(DungeonDirections.values().length);
         for(int i = 0; i < DungeonDirections.values().length; i++){
             adjacent.add(null);
@@ -54,18 +54,6 @@ public abstract class Room implements Serializable{
     public RoomTypes getRoomType(){ return this.roomType; }
 
     public boolean getExplored(){ return this.explored; }
-
-    public List<Item> getItems(){ return this.items; }
-
-    public Item swapItems(Item pickup, Item equipped){
-        if(items.remove(pickup)){
-            this.items.add(equipped);
-            return pickup;
-        }
-        return null; 
-    }
-
-    public Item getItem(int i){ return this.items.get(i); }
 
     public List<Enemy> getEnemies(){ return this.enemies; }
 

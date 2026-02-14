@@ -7,6 +7,9 @@ import it.univaq.pathofdungeons.domain.entity.player.Player;
 import it.univaq.pathofdungeons.game.impl.InventoryService;
 import it.univaq.pathofdungeons.game.impl.ItemFactory;
 
+/**
+ * Room that contains a secret, runs a random event when interacted with
+ */
 public class SecretRoom extends Room{
     private boolean eventCompleted;
 

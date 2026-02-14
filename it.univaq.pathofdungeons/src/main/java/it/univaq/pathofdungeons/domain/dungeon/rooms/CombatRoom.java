@@ -8,6 +8,9 @@ import it.univaq.pathofdungeons.game.EntityStatsNotFoundException;
 import it.univaq.pathofdungeons.game.impl.EntityFactory;
 import it.univaq.pathofdungeons.utils.FileLogger;
 
+/**
+ * Room that contains a random amount of enemies, generated on enter
+ */
 public class CombatRoom extends Room{
 
     private static final int MAX_ENEMIES = 4;

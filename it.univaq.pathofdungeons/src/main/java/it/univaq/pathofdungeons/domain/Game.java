@@ -8,6 +8,9 @@ import it.univaq.pathofdungeons.domain.dungeon.Dungeon;
 import it.univaq.pathofdungeons.domain.entity.player.Player;
 import it.univaq.pathofdungeons.utils.FileLogger;
 
+/**
+ * Class that represents the main game with the dungeon and players
+ */
 public class Game implements Serializable{
     private Dungeon dungeon;
     private LinkedList<Player> players;

@@ -20,6 +20,10 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 
+/**
+ * Class that handles the controller in the inventory screen.
+ * Mainly does initialization, item moving logic is handled by the slots
+ */
 public class InventoryViewController implements DataInitializable<Entity>{
 
     private static final String GOLD_PREFIX = "Gold: ";

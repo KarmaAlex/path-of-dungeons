@@ -2,6 +2,9 @@ package it.univaq.pathofdungeons.domain.items.equippable;
 
 import it.univaq.pathofdungeons.utils.StringUtils;
 
+/**
+ * Possible rarities of an equippable item
+ */
 public enum Rarities {
     COMMON(40, 1.0f, 1),
     UNCOMMON(30, 1.25f, 1),

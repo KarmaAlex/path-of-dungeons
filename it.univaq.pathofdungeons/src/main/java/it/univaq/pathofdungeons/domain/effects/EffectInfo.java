@@ -2,6 +2,9 @@ package it.univaq.pathofdungeons.domain.effects;
 
 import java.io.Serializable;
 
+/**
+ * Class that represents information regarding effects, in particular stack amount and duration
+ */
 public class EffectInfo implements Serializable{
     private int duration;
     private int stacks;

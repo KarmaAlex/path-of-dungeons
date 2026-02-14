@@ -6,6 +6,9 @@ import javafx.scene.input.DataFormat;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.StackPane;
 
+/**
+ * Class that represents the trash slot in the inventory screen
+ */
 public class TrashSlot {
     private StackPane container;
     private ItemSlot slot;
@@ -20,7 +23,7 @@ public class TrashSlot {
             if(event.getGestureSource().equals(this.container)) return;
             event.acceptTransferModes(TransferMode.ANY);
         });
-        //When an item is dropped on a different slot swap them with the source slot if it is a valid option
+        //Swap the item and immediately delete the recieved item
         this.container.setOnDragDropped(event->{
             if(event.getDragboard().hasContent(DataFormat.PLAIN_TEXT)){
                 event.setDropCompleted(InventoryService.swapSlots(InventoryViewController.getCurrentEntity(), InventoryViewController.getCurrentSlot(), this.slot));

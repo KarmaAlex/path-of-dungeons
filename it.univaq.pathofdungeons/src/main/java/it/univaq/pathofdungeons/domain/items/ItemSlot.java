@@ -1,5 +1,8 @@
 package it.univaq.pathofdungeons.domain.items;
 
+/**
+ * Class for slots that can contain any item
+ */
 public class ItemSlot implements Slot{
     private Item item;
 
