@@ -9,7 +9,7 @@ import java.io.Serializable;
 public abstract class BattleAction implements Serializable{
     TargetTypes targetType;
 
-    public BattleAction(TargetTypes t){ this.targetType = t;}
+    protected BattleAction(TargetTypes t){ this.targetType = t;}
 
     public TargetTypes getTargets(){ return this.targetType; }
 }

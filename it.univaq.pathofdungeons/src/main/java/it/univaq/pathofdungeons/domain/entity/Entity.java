@@ -3,6 +3,8 @@ package it.univaq.pathofdungeons.domain.entity;
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
 
 import it.univaq.pathofdungeons.domain.BasicAttack;
 import it.univaq.pathofdungeons.domain.BattleAction;
@@ -22,7 +24,7 @@ import it.univaq.pathofdungeons.utils.BattleLogger;
  * spells they can use, effects and an associated EntityService.
  */
 public abstract class Entity implements Comparable<Entity>, Serializable{
-    private final static int MAX_SPELLS = 5;
+    private static final int MAX_SPELLS = 5;
     private String name;
 
     private HashMap<EntityStats, Integer> stats;
@@ -35,7 +37,7 @@ public abstract class Entity implements Comparable<Entity>, Serializable{
     private EntityService entityService;
     private EntityInventory inventory;
 
-    public Entity(EntityService characterService){
+    protected Entity(EntityService characterService){
         this.entityService = characterService;
         this.onHitEffects = new LinkedList<>();
         this.effects = new HashMap<>();
@@ -47,7 +49,7 @@ public abstract class Entity implements Comparable<Entity>, Serializable{
         inventory = new EntityInventory();
     }
 
-    public Entity(EntityService characterService, SpecialAttack spA){
+    protected Entity(EntityService characterService, SpecialAttack spA){
         this(characterService);
         this.battleActions.put(BattleActions.SPECIAL, spA);
     }
@@ -95,9 +97,9 @@ public abstract class Entity implements Comparable<Entity>, Serializable{
 
     public int getStat(EntityStats stat){ return stats.get(stat); }
 
-    private void updateHealth(int amount){ this.stats.put(EntityStats.HEALTH, Math.min(Math.max(this.stats.get(EntityStats.HEALTH) + amount, 0), this.stats.get(EntityStats.MAXHEALTH))); }
+    private void updateHealth(int amount){ this.stats.put(EntityStats.HEALTH, Math.clamp(this.stats.get(EntityStats.HEALTH) + amount, 0, this.stats.get(EntityStats.MAXHEALTH))); }
 
-    private void updateMana(int amount){ this.stats.put(EntityStats.MANA, Math.min(Math.max(this.stats.get(EntityStats.MANA) + amount, 0), this.stats.get(EntityStats.MAXMANA))); }
+    private void updateMana(int amount){ this.stats.put(EntityStats.MANA, Math.clamp(this.stats.get(EntityStats.MANA) + amount, 0, this.stats.get(EntityStats.MAXMANA))); }
 
     private void updateMaxHealth(int amount){ this.stats.put(EntityStats.MAXHEALTH, this.stats.get(EntityStats.MAXHEALTH) + amount); this.updateHealth(amount); }
 
@@ -124,7 +126,7 @@ public abstract class Entity implements Comparable<Entity>, Serializable{
      * and the effect instance itself
      * @return
      */
-    public HashMap<Effects, EffectInfo> getEffects() { return new HashMap<>(effects); }
+    public Map<Effects, EffectInfo> getEffects() { return new HashMap<>(effects); }
 
     public void addEffect(Effect effect) { effects.put(effect.getType(), new EffectInfo(effect)); }
 
@@ -134,7 +136,7 @@ public abstract class Entity implements Comparable<Entity>, Serializable{
 
     public void setName(String name){ this.name = name; }
 
-    public LinkedList<Spell> getSpells(){ return new LinkedList<>(this.spells); }
+    public List<Spell> getSpells(){ return new LinkedList<>(this.spells); }
 
     /**
      * Adds a spell to the entity's spell list as long as its size does not exceed MAX_SPELLS value
@@ -171,4 +173,11 @@ public abstract class Entity implements Comparable<Entity>, Serializable{
     public String toString(){
         return this.name;
     }
+
+    /* @Override
+    public boolean equals(Object o){
+        if(!(o instanceof Entity)) return false;
+        Entity o1 = (Entity)o;
+        return this.getStat(EntityStats.SPEED) == o1.getStat(EntityStats.SPEED);
+    } */
 }

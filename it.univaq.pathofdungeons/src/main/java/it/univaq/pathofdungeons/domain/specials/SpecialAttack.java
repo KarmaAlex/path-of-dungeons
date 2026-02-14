@@ -11,7 +11,7 @@ public abstract class SpecialAttack extends BattleAction{
     private String name;
     private int damage;
 
-    public SpecialAttack(TargetTypes tt, String name, int damage){ 
+    protected SpecialAttack(TargetTypes tt, String name, int damage){ 
         super(tt);
         this.name = name;
         this.damage = damage;
@@ -22,11 +22,11 @@ public abstract class SpecialAttack extends BattleAction{
 
     public void useSpecial(Entity source, Entity target) throws MissingTargetException{
         throw new MissingTargetException("Cannot use ability on a single target");
-    };
+    }
 
     public void useSpecial(Entity source, List<Entity> targets) throws MissingTargetException{
         throw new MissingTargetException("Cannot use ability on multiple targets");
-    };
+    }
 
     @Override
     public String toString(){

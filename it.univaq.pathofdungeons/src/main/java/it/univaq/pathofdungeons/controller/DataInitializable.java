@@ -6,9 +6,9 @@ public interface DataInitializable<T> {
      * @param data data used to initialize the controller
      */
     void initialize(T data);
-    default void initialize(){};
+    default void initialize(){}
     /**
      * Method that runs after the controller is initialized. Default implementation does nothing
      */
-    default void postInitialize(){};
+    default void postInitialize(){}
 }

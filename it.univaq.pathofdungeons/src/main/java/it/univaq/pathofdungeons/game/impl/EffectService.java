@@ -11,7 +11,7 @@ import it.univaq.pathofdungeons.utils.BattleLogger;
 
 public class EffectService {
 
-    private EffectService(){};
+    private EffectService(){}
 
     /**
      * Resolves all effects that should be applied at the start of the turn

@@ -20,9 +20,9 @@ public class InventorySlot {
     private static final String EQUIPPED_STYLE = "equipped"; 
     private static final String UNEQUIPPED_STYLE = "unequipped";
     private static final String DUMMY = "dummy";
-    private static final ClipboardContent dummy = new ClipboardContent();
+    private static final ClipboardContent dummyCc = new ClipboardContent();
     static{
-        dummy.putString(DUMMY);
+        dummyCc.putString(DUMMY);
     }
 
     private StackPane container;
@@ -35,17 +35,17 @@ public class InventorySlot {
         this.initalValue = ((Label)this.container.getChildren().getFirst()).getText();
         this.updateLabel();
         
-        this.container.setOnDragDetected((event) -> {
+        this.container.setOnDragDetected(event -> {
             if(this.getItem() != null){
                 //Simple way of doing a drag and drop inventory, use dummy data to initiate drag and drop and swap using a static field
                 Dragboard db = this.container.startDragAndDrop(TransferMode.ANY);
                 db.setDragView(this.container.snapshot(new SnapshotParameters(), new WritableImage((int)(this.container.widthProperty().get()), (int)this.container.heightProperty().get())));
                 InventoryViewController.setCurrentSlot(this.slot);
-                db.setContent(dummy);
+                db.setContent(dummyCc);
             }
         });
         //Set up the ability to drag items from the slot as long as one is present
-        this.container.setOnDragEntered((event)->{
+        this.container.setOnDragEntered(event->{
             if(event.getGestureSource().equals(this.container)) return;
             Slot s = event.getDragboard().hasContent(DataFormat.PLAIN_TEXT) ? InventoryViewController.getCurrentSlot() : null;
             Item i = s != null ? s.getItem() : null;
@@ -53,15 +53,13 @@ public class InventorySlot {
             if(this.getItem() != null && i != null && InventoryService.canSwap(s, this.slot)) this.container.setStyle("-fx-background-color:green");
             else if(i != null && this.slot.isItemValid(i)) this.container.setStyle("-fx-background-color:blue");
         });
-        this.container.setOnDragExited((event)->{
-            this.container.setStyle("");
-        });
-        this.container.setOnDragOver((event)->{
+        this.container.setOnDragExited(event-> this.container.setStyle(""));
+        this.container.setOnDragOver(event->{
             if(event.getGestureSource().equals(this.container)) return;
             event.acceptTransferModes(TransferMode.ANY);
         });
         //When an item is dropped on a different slot swap them with the source slot if it is a valid option
-        this.container.setOnDragDropped((event)->{
+        this.container.setOnDragDropped(event->{
             Slot s = event.getDragboard().hasContent(DataFormat.PLAIN_TEXT) ? InventoryViewController.getCurrentSlot() : null;
             if(s == null) return;
             event.setDropCompleted(InventoryService.swapSlots(InventoryViewController.getCurrentEntity(), InventoryViewController.getCurrentSlot(), this.slot));
@@ -69,9 +67,7 @@ public class InventorySlot {
             InventoryViewController.updateStats();
         });
         //Update this object's label when an item is dropped on it
-        this.container.setOnDragDone((event)->{
-            this.updateLabel();
-        });
+        this.container.setOnDragDone(event-> this.updateLabel());
     }
 
     public Item getItem(){ return this.slot.getItem(); }

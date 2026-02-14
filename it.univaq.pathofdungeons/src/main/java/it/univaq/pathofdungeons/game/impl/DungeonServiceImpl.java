@@ -1,6 +1,6 @@
 package it.univaq.pathofdungeons.game.impl;
 
-import java.io.Serializable;
+import java.util.List;
 
 import it.univaq.pathofdungeons.domain.dungeon.Dungeon;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonCoords;
@@ -8,9 +8,10 @@ import it.univaq.pathofdungeons.domain.dungeon.DungeonDirections;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonGrid;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.Room;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.RoomTypes;
+import it.univaq.pathofdungeons.domain.entity.player.Player;
 import it.univaq.pathofdungeons.game.DungeonService;
 
-public class DungeonServiceImpl implements DungeonService, Serializable{
+public class DungeonServiceImpl implements DungeonService{
     Dungeon dungeon;
 
     public void setDungeon(Dungeon dungeon){
@@ -74,8 +75,7 @@ public class DungeonServiceImpl implements DungeonService, Serializable{
     }
 
     @Override
-    public void interact(Room currentRoom){
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'interact'");
+    public void interact(List<Player> players){
+        this.dungeon.getCurrentRoom().onInteract(players);
     }
 }

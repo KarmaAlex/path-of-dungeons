@@ -7,47 +7,64 @@ import java.io.ObjectOutputStream;
 import java.text.DateFormat;
 import java.util.Date;
 import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
 
 import it.univaq.pathofdungeons.domain.Battle;
 import it.univaq.pathofdungeons.domain.Game;
 import it.univaq.pathofdungeons.domain.dungeon.DungeonDirections;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.Room;
 import it.univaq.pathofdungeons.domain.dungeon.rooms.RoomTypes;
+import it.univaq.pathofdungeons.domain.dungeon.rooms.Shop;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
 import it.univaq.pathofdungeons.domain.entity.player.Player;
+import it.univaq.pathofdungeons.domain.items.Item;
+import it.univaq.pathofdungeons.game.impl.InventoryService;
 import it.univaq.pathofdungeons.utils.FileLogger;
 import it.univaq.pathofdungeons.view.ViewDispatcher;
 import it.univaq.pathofdungeons.view.ViewException;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
-//TODO: update stats when switching back from battle
 //TODO: update borders using new css from inventory view
+//TODO: disable controls when in shop menu to prevent moving with the kb
 public class GameViewController implements DataInitializable<Game>{
     @FXML
-    private HBox root;
+    private HBox root, popupMain;
     @FXML
     private VBox playerName, playerHealth, playerMana, playerInventory;
     @FXML
-    private GridPane dungeonMap;
+    private GridPane dungeonMap, shopSlotGrid;
     @FXML
-    private Button moveLeft, moveRight, moveUp, moveDown, interactBtn, saveBtn;
+    private Button moveLeft, moveRight, moveUp, moveDown, interactBtn, saveBtn, popupConfirm, popupClose;
     @FXML
-    private Label saveLabel;
+    private Label saveLabel, roomInfoLabel, popupTitle, shopErrorLabel;
+    @FXML
+    private ChoiceBox<Player> shopChoiceBox;
+    @FXML
+    private AnchorPane popup;
 
     private Game game;
     private Label[][] dungeonGrid;
     private LinkedList<EntityStatus> playerStatuses;
     private FileChooser fileChooser;
+    private boolean kbMoveAllowed;
+    private Map<Item, Integer> shopItems;
+
+    private static ShopSlot currentShopSlot = null;
 
     @Override
     public void initialize(Game data){
+        this.kbMoveAllowed = true;
         this.game = data;
         playerStatuses = new LinkedList<>();
         dungeonGrid = new Label[dungeonMap.getColumnCount()][dungeonMap.getRowCount()];
@@ -58,20 +75,18 @@ public class GameViewController implements DataInitializable<Game>{
             }
         }
         renderDungeon();
-        moveLeft.setOnAction((event)->{ this.move(DungeonDirections.LEFT); });
-        moveUp.setOnAction((event)->{ this.move(DungeonDirections.UP); });
-        moveDown.setOnAction((event)->{ this.move(DungeonDirections.DOWN); });
-        moveRight.setOnAction((event)->{ this.move(DungeonDirections.RIGHT); });
-        interactBtn.setOnAction((event)->{ game.getDungeon().getCurrentRoom().onInteract(game.getPlayers()); });
+        moveLeft.setOnAction(event-> this.move(DungeonDirections.LEFT));
+        moveUp.setOnAction(event-> this.move(DungeonDirections.UP));
+        moveDown.setOnAction(event-> this.move(DungeonDirections.DOWN));
+        moveRight.setOnAction(event-> this.move(DungeonDirections.RIGHT));
+        interactBtn.setOnAction(event-> this.onInteract());
 
         for(int i = 0; i < this.game.getPlayers().size(); i++){
             Button b = (Button)playerInventory.getChildren().get(i);
             int j = i;
             b.setVisible(true);
-            b.setOnAction((event)->{
+            b.setOnAction(event->{
                 try{
-                    /* System.out.println(game.getPlayers().get(j));
-                    System.out.println(game.getPlayers().get(j).getInventory()); */
                     ViewDispatcher.getInstance().inventoryMenu(game.getPlayers().get(j));
                 } catch(ViewException e){
                     FileLogger.getInstance().error(e.getMessage());
@@ -80,16 +95,17 @@ public class GameViewController implements DataInitializable<Game>{
         }
         
         //Add the ability to move using arrow keys or WASD
-        root.setOnKeyReleased((event)->{
-                    if(event.getCode() == KeyCode.A || event.getCode() == KeyCode.LEFT){ moveLeft.fire(); }
-                    else if(event.getCode() == KeyCode.D || event.getCode() == KeyCode.RIGHT){ moveRight.fire(); }
-                    else if(event.getCode() == KeyCode.W || event.getCode() == KeyCode.UP){ moveUp.fire(); }
-                    else if(event.getCode() == KeyCode.S || event.getCode() == KeyCode.DOWN){ moveDown.fire(); }
-                    else if(event.getCode() == KeyCode.SPACE || event.getCode() == KeyCode.E){ interactBtn.fire(); }
+        root.setOnKeyReleased(event->{
+                    if(event.getCode() == KeyCode.A || event.getCode() == KeyCode.LEFT){ if(kbMoveAllowed) moveLeft.fire(); }
+                    else if(event.getCode() == KeyCode.D || event.getCode() == KeyCode.RIGHT){ if(kbMoveAllowed) moveRight.fire(); }
+                    else if(event.getCode() == KeyCode.W || event.getCode() == KeyCode.UP){ if(kbMoveAllowed) moveUp.fire(); }
+                    else if(event.getCode() == KeyCode.S || event.getCode() == KeyCode.DOWN){ if(kbMoveAllowed) moveDown.fire(); }
+                    else if(event.getCode() == KeyCode.SPACE || event.getCode() == KeyCode.E){ if(kbMoveAllowed) interactBtn.fire(); }
                 });
 
         fileChooser = new FileChooser();
-        saveBtn.setOnAction((event)->{
+        //Create file chooser popup for saving when clicking the save button
+        saveBtn.setOnAction(event->{
             fileChooser.setInitialFileName(String.format("%s.bin", DateFormat.getDateTimeInstance().format(new Date())));
             File file = fileChooser.showSaveDialog(saveBtn.getScene().getWindow());
             try(FileOutputStream out = new FileOutputStream(file)){
@@ -104,11 +120,58 @@ public class GameViewController implements DataInitializable<Game>{
                 saveLabel.setText("Failed to save file");
             }
         });
+
+        this.popupClose.setOnAction(event-> {this.popup.setVisible(false); this.kbMoveAllowed = true;});
+        this.popupConfirm.setOnAction(event->{
+            if(currentShopSlot != null && this.shopChoiceBox.getValue() != null && this.shopItems != null){
+                Player p = shopChoiceBox.getValue();
+                if(p.getInventory().getGold() >= this.shopItems.get(currentShopSlot.getItem())){
+                    InventoryService.removeGold(p, this.shopItems.get(currentShopSlot.getItem()));
+                    this.shopItems.remove(currentShopSlot.getItem());
+                    InventoryService.addItemToInventory(p, currentShopSlot.getItem());
+                    currentShopSlot.removeItem();
+                    this.shopErrorLabel.setText("Item bought");
+                }
+                else this.shopErrorLabel.setText("Not enough gold to purchase");
+            }
+        });
     }
 
+    @Override
     public void postInitialize(){
         root.requestFocus();
         this.updateStatus();
+        this.roomInfoLabel.setText(this.game.getDungeon().getCurrentRoom().getInfo());
+        if(this.game.getDungeon().getCurrentRoom().getRoomType().equals(RoomTypes.BOSS)){
+            //We've just returned to the game view while currently in a boss room, meaning players have won the battle
+            try{
+                ViewDispatcher.getInstance().winScreen();
+            } catch(ViewException e){
+                FileLogger.getInstance().error(e.getMessage());
+            }
+        }
+    }
+
+    public void onInteract(){
+        if(this.game.getDungeon().getCurrentRoom().getRoomType().equals(RoomTypes.SHOP)){
+            //Show shop popup and populate with items
+            this.popupTitle.setText("Shop");
+            this.kbMoveAllowed = false;
+            this.popup.setVisible(true);
+            this.shopChoiceBox.setItems(FXCollections.observableList(this.game.getPlayers()));
+            this.shopChoiceBox.getSelectionModel().clearAndSelect(0);
+            Shop shop = (Shop)this.game.getDungeon().getCurrentRoom();
+            shopItems = shop.getShopItems();
+            LinkedList<ShopSlot> shopSlots = new LinkedList<>();
+            this.shopSlotGrid.getChildren().clear();
+            int i = 0;
+            for(Map.Entry<Item, Integer> e: shopItems.entrySet()){
+                shopSlots.add(new ShopSlot(this.shopSlotGrid, e.getKey(), e.getValue(), i));
+                i++;
+            }
+        }
+        else this.game.getDungeon().getCurrentRoom().onInteract(this.game.getPlayers());
+        this.roomInfoLabel.setText(this.game.getDungeon().getCurrentRoom().getInfo());
     }
 
     /**
@@ -128,7 +191,7 @@ public class GameViewController implements DataInitializable<Game>{
                 switch(typesMap[i][j]){
                     case BASIC:
                         dungeonGrid[i][j].setVisible(true);
-                        dungeonGrid[i][j].setText("[B]");
+                        dungeonGrid[i][j].setText("[ ]");
                         break;
                     case SECRET:
                         dungeonGrid[i][j].setVisible(true);
@@ -176,13 +239,17 @@ public class GameViewController implements DataInitializable<Game>{
      */
     private void move(DungeonDirections dir){
         Room lastRoom = game.getDungeon().getCurrentRoom();
-        if(!game.getDungeon().getDungeonService().movePlayers(dir) && game.getDungeon().getCurrentRoom() != lastRoom && game.getDungeon().getCurrentRoom().getRoomType() == RoomTypes.COMBAT){
+        if(!game.getDungeon().getDungeonService().movePlayers(dir) && 
+           game.getDungeon().getCurrentRoom() != lastRoom && 
+           (game.getDungeon().getCurrentRoom().getRoomType().equals(RoomTypes.COMBAT) || 
+           game.getDungeon().getCurrentRoom().getRoomType().equals(RoomTypes.BOSS))){
             try{
                 ViewDispatcher.getInstance().battleMenu(new Battle(game.getPlayers(), game.getDungeon().getCurrentRoom()));
             } catch(ViewException e){
                 FileLogger.getInstance().error(e.getMessage());
             }
         }
+        this.roomInfoLabel.setText(game.getDungeon().getCurrentRoom().getInfo());
         renderDungeon();
     }
 
@@ -190,8 +257,8 @@ public class GameViewController implements DataInitializable<Game>{
      * Updates the status of players on the left side of the screen in the game view
      */
     private void updateStatus(){
-        LinkedList<Player> players = game.getPlayers();
-        if(players.size() < playerStatuses.size() || playerStatuses.size() == 0){
+        List<Player> players = game.getPlayers();
+        if(players.size() < playerStatuses.size() || playerStatuses.isEmpty()){
             LinkedList<LinkedList<Node>> playerInfo = new LinkedList<>();
             playerInfo.add(new LinkedList<>(playerName.getChildren()));
             playerInfo.add(new LinkedList<>(playerHealth.getChildren()));
@@ -203,7 +270,6 @@ public class GameViewController implements DataInitializable<Game>{
                 player.getName(), player.getStat(EntityStats.HEALTH), player.getStat(EntityStats.MAXHEALTH), 
                 player.getStat(EntityStats.MANA), player.getStat(EntityStats.MAXMANA)));
             }
-            playerInfo = null;
         }
         else{
             for(int i = 0; i < players.size(); i++){
@@ -214,5 +280,8 @@ public class GameViewController implements DataInitializable<Game>{
             }
         }
     }
+
+    public static void setCurrentShopSlot(ShopSlot s){currentShopSlot = s;}
     
+    public static ShopSlot getCurrentShopSlot(){ return currentShopSlot; }
 }

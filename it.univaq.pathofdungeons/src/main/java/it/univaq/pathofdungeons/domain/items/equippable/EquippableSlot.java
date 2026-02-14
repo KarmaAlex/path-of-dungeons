@@ -1,12 +1,10 @@
 package it.univaq.pathofdungeons.domain.items.equippable;
 
-import java.io.Serializable;
-
 import it.univaq.pathofdungeons.domain.items.EquipSlots;
 import it.univaq.pathofdungeons.domain.items.Item;
 import it.univaq.pathofdungeons.domain.items.Slot;
 
-public class EquippableSlot implements Slot, Serializable{
+public class EquippableSlot implements Slot{
     private Equippable item;
     private EquipSlots slot;
 

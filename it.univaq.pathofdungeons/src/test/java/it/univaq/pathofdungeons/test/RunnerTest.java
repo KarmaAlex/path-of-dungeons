@@ -18,7 +18,7 @@ class RunnerTest {
 	public Runner it;
 
 	@BeforeEach
-	public void setUp() {
+	void setUp() {
 		it = new Runner();
 	}
 

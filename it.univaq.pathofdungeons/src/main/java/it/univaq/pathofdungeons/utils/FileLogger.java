@@ -30,7 +30,7 @@ public class FileLogger implements Logger{
 
     private static BufferedWriter bw;
 
-    private FileLogger(){};
+    private FileLogger(){}
 
     public static Logger getInstance(){return fl; }
 

@@ -6,7 +6,7 @@ public abstract class Consumable extends Item{
     private ConsumableType type;
     
 
-    public Consumable(int amount, int maxStack, String name, ConsumableType type){
+    protected Consumable(int amount, int maxStack, String name, ConsumableType type){
         super(amount, maxStack, name);
         this.type = type;
     }
@@ -17,8 +17,7 @@ public abstract class Consumable extends Item{
     public boolean equals(Object o){
         if(!(o instanceof Consumable)) return false;
         Consumable o1 = (Consumable) o;
-        if(o1.type.equals(this.type)) return true;
-        return false;
+        return o1.type.equals(this.type);
     }
 
     @Override

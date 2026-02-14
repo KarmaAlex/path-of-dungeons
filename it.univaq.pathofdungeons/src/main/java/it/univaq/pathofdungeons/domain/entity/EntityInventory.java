@@ -3,6 +3,7 @@ package it.univaq.pathofdungeons.domain.entity;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 import it.univaq.pathofdungeons.domain.Loadout;
 import it.univaq.pathofdungeons.domain.items.EquipSlots;
@@ -44,7 +45,7 @@ public class EntityInventory implements Serializable{
     }
 
     public EquippableSlot getEquipSlot(EquipSlots s){ return equips.get(s); }
-    public ArrayList<Slot> getItemSlots(){ return this.itemSlots; }
+    public List<Slot> getItemSlots(){ return this.itemSlots; }
 
     public boolean isEquipSlotsFull(){ return numEquips >= EQUIP_SLOTS_NUM; }
     public boolean isItemSlotsFull(){ return numItems >= ITEM_SLOTS_NUM; }

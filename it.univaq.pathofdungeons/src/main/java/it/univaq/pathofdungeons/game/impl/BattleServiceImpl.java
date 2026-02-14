@@ -119,9 +119,6 @@ public class BattleServiceImpl implements BattleService {
 
     @Override
     public void turnEnd(){
-        /* for(Entity e : turnOrder){
-            System.out.println(e.getEffects());
-        } */
         EffectService.onTurnEnd(turnHolder);
         this.checkDeath(turnHolder);
         if(battle.isFinished()){
@@ -168,7 +165,7 @@ public class BattleServiceImpl implements BattleService {
     }
 
     @Override
-    public boolean isPlayerWin(){return this.battle.getEnemies().size() < 1 && !(this.battle.getPlayers().size() < 1);}
+    public boolean isPlayerWin(){return this.battle.getEnemies().isEmpty() && this.battle.getPlayers().size() >= 1;}
 
     /**
      * Check if the target entity has died, in that case we remove it from the turn order and from the battle

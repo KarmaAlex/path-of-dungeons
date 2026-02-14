@@ -1,7 +1,7 @@
 package it.univaq.pathofdungeons.game.impl;
 
-import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 
 import it.univaq.pathofdungeons.domain.Loadout;
 import it.univaq.pathofdungeons.domain.entity.Entity;
@@ -15,6 +15,8 @@ import it.univaq.pathofdungeons.domain.items.equippable.EquippableSlot;
 import it.univaq.pathofdungeons.utils.FileLogger;
 
 public class InventoryService{
+
+    private InventoryService(){}
 
     /**
      * Give a loadout to target entity
@@ -126,7 +128,7 @@ public class InventoryService{
     public static boolean addItemToInventory(Entity ent, Item i){
         EntityInventory inv = ent.getInventory();
         if(inv.isItemSlotsFull()) return false;
-        ArrayList<Slot> slots = inv.getItemSlots();
+        List<Slot> slots = inv.getItemSlots();
         Iterator<Slot> it = slots.iterator();
         while(it.hasNext()){
             Slot s = it.next();
@@ -175,9 +177,7 @@ public class InventoryService{
      * @param t entity to update the stats of
      */
     private static void updateStatsEquip(Equippable e, Entity t){
-        e.getStats().forEach((stat, amount)->{
-            t.updateStat(stat, amount);
-        });
+        e.getStats().forEach(t::updateStat);
         if(e.getEffect() != null) t.addOnHitEffect(EffectFactory.getEffect(e.getEffect()));
     }
     
@@ -187,9 +187,7 @@ public class InventoryService{
      * @param t target entity
      */
     private static void updateStatsUnequip(Equippable e, Entity t){
-        e.getStats().forEach((stat, amount)->{
-            t.updateStat(stat, -amount);
-        });
+        e.getStats().forEach((stat, amount)-> t.updateStat(stat, -amount));
         if(e.getEffect() != null) t.removeOnHitEffect(e.getEffect());
     }
 

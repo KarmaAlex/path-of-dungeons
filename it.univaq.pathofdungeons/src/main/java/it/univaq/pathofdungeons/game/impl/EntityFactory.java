@@ -31,6 +31,8 @@ public class EntityFactory {
     private static final int MAX_ENEMY_GOLD = 100;
     private static final int MIN_ENEMY_GOLD = 10;
 
+    private EntityFactory(){}
+
     /**
      * Generates a new player with the given class and loads its corresponding loadout
      * @param pClass PlayerClasses object of the desired class
@@ -122,9 +124,16 @@ public class EntityFactory {
         try(InputStream stream = Thread.currentThread().getContextClassLoader().getResourceAsStream(base + type.toLowerCase() + EXT)){
             prop.load(stream);
             for(EntityStats stat: EntityStats.values()){
-                if(stat == EntityStats.HEALTH) ent.setStat(EntityStats.HEALTH, ent.getStat(EntityStats.MAXHEALTH));
-                else if(stat == EntityStats.MANA) ent.setStat(EntityStats.MANA, ent.getStat(EntityStats.MAXMANA));
-                else ent.setStat(stat, Integer.parseInt(prop.getProperty(stat.name().toLowerCase())));
+                switch(stat){
+                    case HEALTH:
+                        ent.setStat(EntityStats.HEALTH, ent.getStat(EntityStats.MAXHEALTH));
+                        break;
+                    case MANA:
+                        ent.setStat(EntityStats.MANA, ent.getStat(EntityStats.MAXMANA));
+                        break;
+                    default:
+                        ent.setStat(stat, Integer.parseInt(prop.getProperty(stat.name().toLowerCase())));
+                }
             }
             String spell = prop.getProperty(STARTING_SPELL);
             if (spell != null) ent.addSpell(SpellFactory.getSpell(Spells.valueOf(spell.toUpperCase())));

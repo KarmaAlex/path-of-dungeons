@@ -7,7 +7,7 @@ import it.univaq.pathofdungeons.utils.FileLogger;
 public class BossRoom extends Room{
 
     public BossRoom(){
-        super(RoomTypes.BOSS);
+        super(RoomTypes.BOSS, "");
     }
 
     @Override

@@ -20,11 +20,14 @@ public class ViewDispatcher {
     private static final String GAME_VIEW = "gameView";
     private static final String BATTLE_VIEW = "battleView";
     private static final String INVENTORY_VIEW = "inventoryView";
+    private static final String WIN_SCREEN = "winScreen";
+    private static final String LOSE_SCREEN = "loseScreen";
 
     private Stage stage;
     private static ViewDispatcher viewDispatcher = new ViewDispatcher();
     private Parent lastView;
     private DataInitializable<?> lastController;
+    private DataInitializable<?> currentController;
 
     private ViewDispatcher(){}
 
@@ -37,7 +40,7 @@ public class ViewDispatcher {
      */
     public void mainMenu(Stage stage) throws ViewException{
         this.stage = stage;
-        Parent mainMenu = loadView(MAIN_MENU).getView();
+        Parent mainMenu = loadView(MAIN_MENU).getParent();
         Scene scene = new Scene(mainMenu);
         this.stage.setScene(scene);
         this.stage.show();
@@ -52,7 +55,7 @@ public class ViewDispatcher {
     public void mainMenu(Stage stage, List<String> args) throws ViewException{
         this.stage = stage;
         View<Object> view = loadView(MAIN_MENU);
-        Parent mainmenu = view.getView();
+        Parent mainmenu = view.getParent();
         Scene scene = new Scene(mainmenu);
         this.stage.setScene(scene);
         this.stage.show();
@@ -67,11 +70,12 @@ public class ViewDispatcher {
     public void gameView(Game game) throws ViewException{
         View<Game> view = loadView(GAME_VIEW);
         view.getController().initialize(game);
-        Parent gameMenu = view.getView();
+        Parent gameMenu = view.getParent();
         Scene scene = new Scene(gameMenu);
         this.stage.setScene(scene);
         this.stage.show();
         view.getController().postInitialize();
+        this.currentController = view.getController();
     }
 
     /**
@@ -91,9 +95,19 @@ public class ViewDispatcher {
     /**
      * Returns to the previously saved view and runs the postInitialize method
      */
-    public void previousView() throws ViewException{
+    public void previousView(){
         this.stage.getScene().setRoot(this.lastView);
         this.lastController.postInitialize();
+    }
+
+    public void gameOver() throws ViewException{
+        this.stage.setScene(new Scene(loadView(LOSE_SCREEN).getParent()));
+        this.stage.show();
+    }
+
+    public void winScreen() throws ViewException{
+        this.stage.setScene(new Scene(loadView(WIN_SCREEN).getParent()));
+        this.stage.show();
     }
     
     /**
@@ -106,9 +120,10 @@ public class ViewDispatcher {
     private <T> void changeViewReturnable(T data, String viewName) throws ViewException{
         View<T> view = loadView(viewName);
         view.getController().initialize(data);
-        Parent curView = view.getView();
+        Parent curView = view.getParent();
         this.lastView = this.stage.getScene().getRoot();
-        this.lastController = view.getController();
+        this.lastController = this.currentController;
+        this.currentController = view.getController();
         this.stage.getScene().setRoot(curView);
         view.getController().postInitialize();
     }
@@ -124,7 +139,7 @@ public class ViewDispatcher {
 		try {
 			FXMLLoader loader = new FXMLLoader(getClass().getResource(BASE + viewName + SUFFIX));
 			Parent parent = (Parent) loader.load();
-			return new View<T>(parent, loader.getController());
+			return new View<>(parent, loader.getController());
 
 		} catch (IOException ex) {
 			throw new ViewException(ex);

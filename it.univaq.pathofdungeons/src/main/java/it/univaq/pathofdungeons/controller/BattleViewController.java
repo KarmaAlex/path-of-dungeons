@@ -1,6 +1,5 @@
 package it.univaq.pathofdungeons.controller;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
@@ -68,7 +67,7 @@ public class BattleViewController implements DataInitializable<Battle>{
         this.enemyStatuses = new LinkedList<>();
         BattleLogger.initPane(this.battleLog);
         
-        root.setOnKeyReleased((event)->{
+        root.setOnKeyReleased(event->{
             switch(event.getCode()){
                 case KeyCode.DIGIT1:
                     attackButton.fire();
@@ -94,15 +93,15 @@ public class BattleViewController implements DataInitializable<Battle>{
             }
         });
 
-        attackButton.setOnAction((event)->{ this.useAction(BattleActions.ATTACK); });
-        defendButton.setOnAction((event)->{ this.useAction(BattleActions.DEFEND); });
-        specialButton.setOnAction((event)->{ this.useAction(BattleActions.SPECIAL); });
+        attackButton.setOnAction(event-> this.useAction(BattleActions.ATTACK));
+        defendButton.setOnAction(event-> this.useAction(BattleActions.DEFEND));
+        specialButton.setOnAction(event-> this.useAction(BattleActions.SPECIAL));
 
-        spellButton.setOnAction((event)->toggleSpellsPane());
-        spellBack.setOnAction((event)->toggleSpellsPane());
+        spellButton.setOnAction(event->toggleSpellsPane());
+        spellBack.setOnAction(event->toggleSpellsPane());
 
-        itemButton.setOnAction((event)->toggleItemPane());
-        itemBack.setOnAction((event)->toggleItemPane());
+        itemButton.setOnAction(event->toggleItemPane());
+        itemBack.setOnAction(event->toggleItemPane());
 
         this.updateStatuses();
         this.handleTurnStart();
@@ -126,13 +125,13 @@ public class BattleViewController implements DataInitializable<Battle>{
         //Slight optimization, check if current turn holder is the same as the last time this was run, in that case don't update spells
         if(this.lastTurnHolder != null && this.lastTurnHolder.equals(this.turnHolder)) return;
         for(Button b: this.spellButtons){ b.setVisible(false); }
-        LinkedList<Spell> spells = this.turnHolder.getSpells();
+        List<Spell> spells = this.turnHolder.getSpells();
         for(int i = 0; i < spells.size(); i++){
             this.spellButtons.get(i).setVisible(true);
             this.spellButtons.get(i).setText(spells.get(i).toString());
             // Workaround for setting the spells without using i as it cannot be final
             int spellId = i;
-            this.spellButtons.get(i).setOnAction((event)->{ this.useAction(spellId); });
+            this.spellButtons.get(i).setOnAction(event->{ this.useAction(spellId); });
         }
         this.lastTurnHolder = this.turnHolder;
     }
@@ -142,13 +141,13 @@ public class BattleViewController implements DataInitializable<Battle>{
         this.actionsPane.setVisible(!this.actionsPane.visibleProperty().get());
         if(!this.itemPane.isVisible()) return;
         for(Button b: this.itemButtons) b.setVisible(false);
-        ArrayList<Slot> slots = this.turnHolder.getInventory().getItemSlots();
+        List<Slot> slots = this.turnHolder.getInventory().getItemSlots();
         int i = 0;
         for(Slot s: slots){
             if(s.getItem() != null && !(s.getItem().isEquippable()) && i < 5){
                 this.itemButtons.get(i).setVisible(true);
                 this.itemButtons.get(i).setText(s.getItem().toString());
-                this.itemButtons.get(i).setOnAction((event)->{ this.useItem((ItemSlot)s); this.toggleItemPane();});
+                this.itemButtons.get(i).setOnAction(event->{this.useItem((ItemSlot)s); this.toggleItemPane();});
                 i++;
             }
         }
@@ -158,8 +157,8 @@ public class BattleViewController implements DataInitializable<Battle>{
      * Updates the visible statuses for both players and enemies
      */
     private void updateStatuses(){
-        updateStatus(new LinkedList<Entity>(battle.getPlayers()), playerStatuses, playerStatus, true);
-        updateStatus(new LinkedList<Entity>(battle.getEnemies()), enemyStatuses, enemyStatus, false);
+        updateStatus(new LinkedList<>(battle.getPlayers()), playerStatuses, playerStatus, true);
+        updateStatus(new LinkedList<>(battle.getEnemies()), enemyStatuses, enemyStatus, false);
     }
 
     /**
@@ -170,16 +169,14 @@ public class BattleViewController implements DataInitializable<Battle>{
      * @param isPlayers whether or not we are updating player stats or not. Used to correctly set up selectors
      */
     private void updateStatus(LinkedList<Entity> entities, LinkedList<EntityStatus> statuses, HBox statusElement, boolean isPlayers){
-        if(entities.size() < statuses.size() || statuses.size() == 0){
+        if(entities.size() < statuses.size() || statuses.isEmpty()){
             if(isPlayers) playerSelectors = new LinkedList<>();
             else enemySelectors = new LinkedList<>();
             LinkedList<LinkedList<Node>> entityInfo = new LinkedList<>();
             // Add nodes to the entityInfo linked list, in order they are Button (name), Health and Mana
             for(Node n: statusElement.getChildren()){
                 VBox vb = (VBox)n;
-                vb.getChildren().forEach((node) -> {
-                    node.setVisible(false);
-                });
+                vb.getChildren().forEach(node -> node.setVisible(false));
                 entityInfo.add(new LinkedList<>(vb.getChildren()));
             }
             statuses = new LinkedList<>();
@@ -188,14 +185,11 @@ public class BattleViewController implements DataInitializable<Battle>{
                 SelectableEntity se = new SelectableEntity((Button)entityInfo.get(i).get(0), entity);
                 if(isPlayers) playerSelectors.add(se);
                 else enemySelectors.add(se);
-                entityInfo.get(i).forEach((node) -> {
-                    node.setVisible(true);
-                });
+                entityInfo.get(i).forEach(node -> node.setVisible(true));
                 statuses.add(new EntityStatus(se, (Labeled)entityInfo.get(i).get(1), (Labeled)entityInfo.get(i).get(2),
                 entity.getName(), entity.getStat(EntityStats.HEALTH), entity.getStat(EntityStats.MAXHEALTH),
                 entity.getStat(EntityStats.MANA), entity.getStat(EntityStats.MAXMANA)));
             }
-            entityInfo = null;
         }
         else{
             for(int i = 0; i < entities.size(); i++){
@@ -226,16 +220,16 @@ public class BattleViewController implements DataInitializable<Battle>{
      */
     private void handleTurnEnd(){
         if(this.battle.isFinished()){
-            try{
-                this.battle.getBattleService().battleEnd();
-                if(this.battle.getBattleService().isPlayerWin()){
-                    ViewDispatcher.getInstance().previousView();
+            this.battle.getBattleService().battleEnd();
+            if(this.battle.getBattleService().isPlayerWin()){
+                ViewDispatcher.getInstance().previousView();
+            }
+            else{
+                try{
+                    ViewDispatcher.getInstance().gameOver();
+                } catch(ViewException e){
+                    FileLogger.getInstance().error(e.getMessage());
                 }
-                else{
-                    //TODO: go to game over screen
-                }
-            } catch(ViewException e){
-                FileLogger.getInstance().error(e.getMessage());
             }
         }
         else{
@@ -358,16 +352,13 @@ public class BattleViewController implements DataInitializable<Battle>{
     }
 
     private void useAction(BattleActions ba, List<Entity> targets){
-        switch(ba){
-            case SPECIAL:
-                try{
-                    this.battle.getBattleService().special(turnHolder, targets);
-                    this.handleTurnEnd();
-                } catch(MissingTargetException e){
-                    FileLogger.getInstance().error(e.getMessage());
-                }
-            default:
-                break;
+        if(ba.equals(BattleActions.SPECIAL)){
+            try{
+                this.battle.getBattleService().special(turnHolder, targets);
+                this.handleTurnEnd();
+            } catch(MissingTargetException e){
+                FileLogger.getInstance().error(e.getMessage());
+            }
         }
     }
 
@@ -380,9 +371,7 @@ public class BattleViewController implements DataInitializable<Battle>{
         try{
             battle.getBattleService().spell(turnHolder.getSpells().get(spellId), turnHolder, target);
             this.handleTurnEnd();
-        } catch(MissingTargetException e){
-            FileLogger.getInstance().error(e.getMessage());
-        } catch(MissingManaException e){
+        } catch(MissingTargetException | MissingManaException e){
             FileLogger.getInstance().error(e.getMessage());
         }
     }
@@ -401,14 +390,10 @@ public class BattleViewController implements DataInitializable<Battle>{
      */
     private void assingAction(SelectableEntity se, BattleActions ba, int spellId){
         if(spellId < 0){
-            se.getButton().setOnAction((event)->{
-                useAction(ba, se.getEntity());
-            });
+            se.getButton().setOnAction(event-> useAction(ba, se.getEntity()));
         }
         else{
-            se.getButton().setOnAction((event)->{
-                useSpell(spellId, se.getEntity());
-            });
+            se.getButton().setOnAction(event-> useSpell(spellId, se.getEntity()));
         }
         se.getButton().setDisable(false);
     }

@@ -10,7 +10,6 @@ public class Runner extends Application{
 	/*TODO:
 		add filelogger file management
 		add other room types
-		add boss(es)
 		visuals for current effects
 		add the ability to use items from the inventory outside battles
 		edit stats for enemies and players
@@ -25,7 +24,7 @@ public class Runner extends Application{
 	public void start(Stage stage){
 		try {
 			ViewDispatcher viewDispatcher = ViewDispatcher.getInstance();
-			if(this.getParameters().getRaw().size() > 0 && this.getParameters().getRaw().size() < 5){
+			if(!(this.getParameters().getRaw().isEmpty()) && this.getParameters().getRaw().size() < 5){
 				viewDispatcher.mainMenu(stage, this.getParameters().getRaw());
 			}
 			else {

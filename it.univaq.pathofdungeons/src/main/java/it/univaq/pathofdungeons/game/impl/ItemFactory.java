@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
@@ -46,6 +47,9 @@ public class ItemFactory {
     private static final HashMap<EquipSlots, ArrayList<BaseItem>> basesMap;
     private static final int EQUIPPABLE_GENERATION_CHANCE = 30;
     private static final int POTION_GENERATION_CHANCE = 100;
+    private static final int POTION_STACK_COST = 20;
+    private static final int MAX_SHOP_ITEMS = 3;
+    private static final int EQUIP_BASE_PRICE = 400;
 
     static {
         basesMap = new HashMap<>();
@@ -63,6 +67,8 @@ public class ItemFactory {
             FileLogger.getInstance().error(e.getMessage());
         }
     }
+
+    private ItemFactory(){}
 
     /**
      * Returns a random equippable item. Item generation happens in phases, first a random base item from the predefined list is chose, 
@@ -84,7 +90,7 @@ public class ItemFactory {
             }
         }
         HashMap<EntityStats, Integer> stats = new HashMap<>();
-        HashMap<EntityStats, EquippableStatInfo> slotStats = slot.getStatWeights();
+        Map<EntityStats, EquippableStatInfo> slotStats = slot.getStatWeights();
         Set<EntityStats> keys = new HashSet<>(slotStats.keySet());
         int range = 100;
         for(int i = 0; i < rarity.getNumStats(); i++){
@@ -141,9 +147,7 @@ public class ItemFactory {
     public static Loadout getPlayerLoadout(PlayerClasses pclass){
         // Reminder that JSON.parseObject will call constructors with default values if an entry is present but no value is assigned
         try(InputStream is = Thread.currentThread().getContextClassLoader().getResourceAsStream(LOADOUTS_BASE + pclass.toString().toLowerCase() + LOADOUTS_EXT)){
-            Loadout loadout = JSON.parseObject(is.readAllBytes(), Loadout.class);
-            return loadout;
-            //return new EntityInventory(loadout);
+            return JSON.parseObject(is.readAllBytes(), Loadout.class);
         } catch(IOException e){
             FileLogger.getInstance().error(e.getMessage());
         }
@@ -173,5 +177,18 @@ public class ItemFactory {
             if(r < POTION_GENERATION_CHANCE) drops.add(ItemFactory.getRandomPotionStack());
         }
         return drops;
+    }
+
+    public static Map<Item, Integer> getShopItems(){
+        HashMap<Item, Integer> items = new HashMap<>();
+        Consumable potion = ItemFactory.getRandomPotionStack();
+        items.put(potion, potion.getAmount() * POTION_STACK_COST);
+        int numItems = new Random().nextInt(MAX_SHOP_ITEMS) + 1;
+        for(int i = 0; i < numItems; i++){
+            Equippable equip = ItemFactory.getRandomEquippable();
+            int price = (int)(EQUIP_BASE_PRICE * equip.getRarity().getStatMult());
+            items.put(equip, price);
+        }
+        return items;
     }
 }

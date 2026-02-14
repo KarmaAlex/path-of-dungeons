@@ -14,18 +14,14 @@ public class TrashSlot {
         this.container = sp;
         slot = new ItemSlot();
 
-        this.container.setOnDragEntered((event)->{
-            this.container.setStyle("-fx-background-color:blue");
-        });
-        this.container.setOnDragExited((event)->{
-            this.container.setStyle("");
-        });
-        this.container.setOnDragOver((event)->{
+        this.container.setOnDragEntered(event-> this.container.setStyle("-fx-background-color:blue"));
+        this.container.setOnDragExited(event-> this.container.setStyle(""));
+        this.container.setOnDragOver(event->{
             if(event.getGestureSource().equals(this.container)) return;
             event.acceptTransferModes(TransferMode.ANY);
         });
         //When an item is dropped on a different slot swap them with the source slot if it is a valid option
-        this.container.setOnDragDropped((event)->{
+        this.container.setOnDragDropped(event->{
             if(event.getDragboard().hasContent(DataFormat.PLAIN_TEXT)){
                 event.setDropCompleted(InventoryService.swapSlots(InventoryViewController.getCurrentEntity(), InventoryViewController.getCurrentSlot(), this.slot));
             }

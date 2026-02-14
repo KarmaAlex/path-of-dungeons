@@ -3,6 +3,7 @@ package it.univaq.pathofdungeons.domain.dungeon.rooms;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.List;
 
 import it.univaq.pathofdungeons.domain.dungeon.DungeonDirections;
 import it.univaq.pathofdungeons.domain.entity.enemies.Enemy;
@@ -15,8 +16,10 @@ public abstract class Room implements Serializable{
     private RoomTypes roomType;
     private boolean explored = false;
     private LinkedList<Enemy> enemies;
+    private String info;
 
-    public Room(RoomTypes roomType){
+    protected Room(RoomTypes roomType, String info){
+        this.info = info;
         items = new LinkedList<>();
         adjacent = new ArrayList<>(DungeonDirections.values().length);
         for(int i = 0; i < DungeonDirections.values().length; i++){
@@ -39,7 +42,7 @@ public abstract class Room implements Serializable{
      * to this method to be visible
      * @return A copy of the ArrayList that contains adjacent rooms
      */
-    public ArrayList<Room> getAdjacent(){ return new ArrayList<>(adjacent); }
+    public List<Room> getAdjacent(){ return new ArrayList<>(adjacent); }
 
     /**
      * Sets the room next to this one in the dir direction to the given one
@@ -52,7 +55,7 @@ public abstract class Room implements Serializable{
 
     public boolean getExplored(){ return this.explored; }
 
-    public LinkedList<Item> getItems(){ return this.items; }
+    public List<Item> getItems(){ return this.items; }
 
     public Item swapItems(Item pickup, Item equipped){
         if(items.remove(pickup)){
@@ -64,11 +67,15 @@ public abstract class Room implements Serializable{
 
     public Item getItem(int i){ return this.items.get(i); }
 
-    public LinkedList<Enemy> getEnemies(){ return this.enemies; }
+    public List<Enemy> getEnemies(){ return this.enemies; }
 
     protected void setExplored(boolean explored){ this.explored = explored; }
 
     public abstract void onEnter();
 
-    public void onInteract(LinkedList<Player> players){};
+    public void onInteract(List<Player> players){}
+
+    public String getInfo(){ return this.info; }
+
+    protected void setInfo(String info){ this.info = info; }
 }

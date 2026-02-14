@@ -9,9 +9,7 @@ import it.univaq.pathofdungeons.domain.entity.EntityInventory;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
 import it.univaq.pathofdungeons.domain.items.EquipSlots;
 import it.univaq.pathofdungeons.domain.items.Slot;
-import it.univaq.pathofdungeons.utils.FileLogger;
 import it.univaq.pathofdungeons.view.ViewDispatcher;
-import it.univaq.pathofdungeons.view.ViewException;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -50,6 +48,7 @@ public class InventoryViewController implements DataInitializable<Entity>{
 
     private HashMap<EquipSlots, InventorySlot> equips;
     private ArrayList<InventorySlot> inventory;
+    @SuppressWarnings("unused")
     private TrashSlot trash;
 
     @Override
@@ -61,17 +60,10 @@ public class InventoryViewController implements DataInitializable<Entity>{
         this.initializeEquips(data);
         this.initializeInventory(data);
         //Load gold
-        this.gold.setText(GOLD_PREFIX + String.valueOf(inv.getGold()) + GOLD_SUFFIX);
+        this.gold.setText(GOLD_PREFIX + inv.getGold() + GOLD_SUFFIX);
         //Set up stats
         InventoryViewController.updateStats();
-        backBtn.setOnAction((event)->{
-            try{
-                ViewDispatcher.getInstance().previousView();
-            } catch(ViewException e){
-                FileLogger.getInstance().error(e.getMessage());
-            }
-            
-        });
+        backBtn.setOnAction(event-> ViewDispatcher.getInstance().previousView());
     }
 
     /**
@@ -109,7 +101,7 @@ public class InventoryViewController implements DataInitializable<Entity>{
         for(EntityStats es: EntityStats.values()){
             Label l = new Label();
             l.fontProperty().set(STATS_FONT);
-            l.setText(es.toString() + ": " + String.valueOf(data.getStat(es)));
+            l.setText(es.toString() + ": " + data.getStat(es));
             stats.getChildren().add(l);
         }
     }

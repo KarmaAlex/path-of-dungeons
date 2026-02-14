@@ -12,13 +12,15 @@ import it.univaq.pathofdungeons.domain.effects.Protect;
 import it.univaq.pathofdungeons.domain.effects.Stun;
 
 public class EffectFactory{
+
+    private EffectFactory(){}
+
     /**
      * Returns an instance of an effect based on the give Effects object
      * @param effect object representing the type of effect wanted
      * @return a new instance of that effect
      */
     public static Effect getEffect(Effects effect){
-        //TODO: implement other effects
         switch(effect){
             case BURN:
                 return new Burn();

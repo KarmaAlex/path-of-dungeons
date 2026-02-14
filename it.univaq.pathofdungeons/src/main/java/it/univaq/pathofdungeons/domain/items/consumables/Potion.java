@@ -5,7 +5,7 @@ import it.univaq.pathofdungeons.domain.items.ConsumableType;
 
 public abstract class Potion extends Consumable{
 
-    public Potion(int amount, int maxStack, String name, ConsumableType type) {
+    protected Potion(int amount, int maxStack, String name, ConsumableType type) {
         super(amount, maxStack, name, type);
     }
 

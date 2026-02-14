@@ -1,11 +1,9 @@
 package it.univaq.pathofdungeons.domain.items;
 
-import java.io.Serializable;
-
-public class ItemSlot implements Slot, Serializable{
+public class ItemSlot implements Slot{
     private Item item;
 
-    public ItemSlot(){}
+    public ItemSlot(){this.item = null;}
     @Override
     public Item getItem(){ return this.item; }
     @Override

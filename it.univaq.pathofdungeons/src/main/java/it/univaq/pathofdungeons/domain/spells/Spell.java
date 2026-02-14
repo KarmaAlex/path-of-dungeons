@@ -20,7 +20,7 @@ public abstract class Spell extends BattleAction{
     private String name;
     private int currDamage = 0;
 
-    public Spell(String name, Effects spellEffect, int spellDamage, int spellCost, TargetTypes tt){
+    protected Spell(String name, Effects spellEffect, int spellDamage, int spellCost, TargetTypes tt){
         super(tt);
         this.spellEffect = spellEffect;
         this.spellDamage = spellDamage;

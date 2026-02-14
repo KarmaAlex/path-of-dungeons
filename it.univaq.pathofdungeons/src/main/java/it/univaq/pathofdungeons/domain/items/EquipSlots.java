@@ -3,6 +3,7 @@ package it.univaq.pathofdungeons.domain.items;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
+import java.util.Map;
 
 import com.alibaba.fastjson2.JSONObject;
 import com.alibaba.fastjson2.JSON;
@@ -45,7 +46,7 @@ public enum EquipSlots {
 
     private void setStats(HashMap<EntityStats, EquippableStatInfo> stats){ this.possibleStats = stats; }
 
-    public HashMap<EntityStats, EquippableStatInfo> getStatWeights(){ return this.possibleStats; }
+    public Map<EntityStats, EquippableStatInfo> getStatWeights(){ return this.possibleStats; }
 
     @Override
     public String toString(){

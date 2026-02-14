@@ -67,7 +67,7 @@ public class MainMenuController implements DataInitializable<List<String>>{
         fileChooser.getExtensionFilters().add(new ExtensionFilter("Save files", "*.bin"));
         loadBtn.disableProperty().bind(selectedFileLabel.textProperty().isEqualTo(""));
 
-        selectFileBtn.setOnAction((event)->{
+        selectFileBtn.setOnAction(event->{
             File f = fileChooser.showOpenDialog(loadBtn.getScene().getWindow());
             if(f!=null){
                 loadedFile = f;
@@ -78,7 +78,7 @@ public class MainMenuController implements DataInitializable<List<String>>{
             }
         });
 
-        loadBtn.setOnAction((event)->{
+        loadBtn.setOnAction(event->{
             if(loadedFile != null){
                 try(FileInputStream fis = new FileInputStream(loadedFile)){
                     ObjectInputStream ois = new ObjectInputStream(fis);
@@ -124,7 +124,7 @@ public class MainMenuController implements DataInitializable<List<String>>{
             playBtn.setVisible(true);
         });
 
-        playBtn.setOnAction((ActionEvent event) -> {
+        playBtn.setOnAction(event -> {
             LinkedList<Player> players = new LinkedList<>();
             //Check that all names and classes have been input before proceding
             for(int i = 0; i < numPlayers; i++){if((names.get(i).isVisible() && names.get(i).getText() == null) || classes.get(i).valueProperty() == null) return;}
@@ -167,5 +167,5 @@ public class MainMenuController implements DataInitializable<List<String>>{
         } catch(ViewException e){
             FileLogger.getInstance().error(e.getMessage());
         }
-    };
+    }
 }

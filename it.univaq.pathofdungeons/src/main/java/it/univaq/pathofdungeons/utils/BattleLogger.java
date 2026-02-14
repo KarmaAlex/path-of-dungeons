@@ -10,7 +10,7 @@ public class BattleLogger implements Logger{
     private static Text flow;
     private static BattleLogger bl = new BattleLogger();
 
-    private BattleLogger(){};
+    private BattleLogger(){}
 
     public static void initPane(TextFlow f){ 
         flow = new Text();
@@ -21,19 +21,19 @@ public class BattleLogger implements Logger{
 
     @Override
     public void info(String msg) {
-        flow.setText(flow.getText().concat(String.format("[%s][INFO] %s\n", DateFormat.getTimeInstance().format(new Date()), msg)));
+        flow.setText(flow.getText().concat(String.format("[%s][INFO] %s%n", DateFormat.getTimeInstance().format(new Date()), msg)));
         FileLogger.getInstance().info(msg);
     }
 
     @Override
     public void error(String msg) {
-        flow.setText(flow.getText().concat(String.format("[%s][ERROR] %s\n", DateFormat.getTimeInstance().format(new Date()), msg)));
+        flow.setText(flow.getText().concat(String.format("[%s][ERROR] %s%n", DateFormat.getTimeInstance().format(new Date()), msg)));
         FileLogger.getInstance().error(msg);
     }
 
     @Override
     public void debug(String msg) {
-        flow.setText(flow.getText().concat(String.format("[%s][DEBUG] %s\n", DateFormat.getTimeInstance().format(new Date()), msg)));
+        flow.setText(flow.getText().concat(String.format("[%s][DEBUG] %s%n", DateFormat.getTimeInstance().format(new Date()), msg)));
         FileLogger.getInstance().debug(msg);
     }
 }

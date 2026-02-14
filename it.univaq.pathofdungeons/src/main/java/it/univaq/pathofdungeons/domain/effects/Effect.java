@@ -9,13 +9,13 @@ public abstract class Effect implements Serializable{
     private boolean stackable;
     private int duration;
 
-    public Effect(Effects effect, boolean stackable){
+    protected Effect(Effects effect, boolean stackable){
         this.effectType = effect;
         this.stackable = stackable;
         this.duration = 0;
     }
 
-    public Effect(Effects effect, boolean stackable, int dur){
+    protected Effect(Effects effect, boolean stackable, int dur){
         this(effect, stackable);
         this.duration = dur;
     }

@@ -1,6 +1,7 @@
 package it.univaq.pathofdungeons.domain.items.equippable;
 
 import java.util.HashMap;
+import java.util.Map;
 
 import it.univaq.pathofdungeons.domain.effects.Effects;
 import it.univaq.pathofdungeons.domain.entity.EntityStats;
@@ -15,10 +16,10 @@ public abstract class Equippable extends Item{
     BaseItem item;
     Spells spell;
 
-    public Equippable(BaseItem base, HashMap<EntityStats, Integer> stats, Effects effect, Rarities rarity, Spells spell){
+    protected Equippable(BaseItem base, Map<EntityStats, Integer> stats, Effects effect, Rarities rarity, Spells spell){
         super(1,1, "test");
         this.item = base;
-        this.itemStats = stats;
+        this.itemStats = new HashMap<>(stats);
         this.onHitEffect = effect;
         this.rarity = rarity;
         this.spell = spell;
@@ -28,8 +29,9 @@ public abstract class Equippable extends Item{
     public EquipSlots getSlot(){ return this.item.getSlot(); }
     public int getStat(EntityStats es){ return itemStats.get(es) != null ? itemStats.get(es) : 0; }
     public Effects getEffect(){ return this.onHitEffect; }
-    public HashMap<EntityStats, Integer> getStats(){ return this.itemStats; }
+    public Map<EntityStats, Integer> getStats(){ return this.itemStats; }
     public Rarities getRarity(){ return this.rarity; }
+    @Override
     public String getName(){ return this.item.getName(); }
     public BaseItem getBase(){ return this.item; }
     public void setBase(BaseItem b){ this.item = b; }
@@ -38,16 +40,16 @@ public abstract class Equippable extends Item{
     @Override
     public String toString(){
         StringBuilder sb = new StringBuilder();
-        for(EntityStats s: this.itemStats.keySet()){
-            sb.append(String.format("  %s: %d\n", s, itemStats.get(s)));
+        for(Map.Entry<EntityStats, Integer> e: this.itemStats.entrySet()){
+            sb.append(String.format("  %s: %d%n", e.getKey(), e.getValue()));
         }
         return String.format(
-            "Rarity: %s\nName: %s\nSlot: %s\nStats:\n%s%s%s", 
+            "Rarity: %s%nName: %s%nSlot: %s%nStats:%n%s%s%s", 
             rarity,
             item.getName(),
             item.getSlot(),
             sb.toString(),
-            onHitEffect != null ? String.format("Effect: %s\n", onHitEffect) : "",
+            onHitEffect != null ? String.format("Effect: %s%n", onHitEffect) : "",
             spell != null ? String.format("Spell: %s", this.spell) : "");
     }
 }
