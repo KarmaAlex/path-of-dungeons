@@ -1,3 +1,6 @@
+# Utilizzo
+Eseguire il progetto con ```mvn javafx:run```
+
 # COMPILARE
 
 ```mvn clean compile```
