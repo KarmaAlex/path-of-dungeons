@@ -97,14 +97,25 @@ public class ViewDispatcher {
      */
     public void previousView(){
         this.stage.getScene().setRoot(this.lastView);
-        this.lastController.postInitialize();
+        DataInitializable<?> c = this.currentController;
+        this.currentController = this.lastController;
+        this.lastController = c;
+        this.currentController.postInitialize();
     }
 
+    /**
+     * Go to game over screen
+     * @throws ViewException when the .fxml file for the view fails to load
+     */
     public void gameOver() throws ViewException{
         this.stage.setScene(new Scene(loadView(LOSE_SCREEN).getParent()));
         this.stage.show();
     }
 
+    /**
+     * Go to win screen
+     * @throws ViewException when the .fxml file for the view fails to load
+     */
     public void winScreen() throws ViewException{
         this.stage.setScene(new Scene(loadView(WIN_SCREEN).getParent()));
         this.stage.show();
@@ -122,8 +133,12 @@ public class ViewDispatcher {
         view.getController().initialize(data);
         Parent curView = view.getParent();
         this.lastView = this.stage.getScene().getRoot();
+        System.out.println(lastController);
+        System.out.println(currentController);
         this.lastController = this.currentController;
         this.currentController = view.getController();
+        System.out.println(lastController);
+        System.out.println(currentController);
         this.stage.getScene().setRoot(curView);
         view.getController().postInitialize();
     }

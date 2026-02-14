@@ -6,6 +6,9 @@ import java.util.Date;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 
+/**
+ * Implementation of {@link Logger} that updates the side log in the battle menu before logging to file using {@link FileLogger}
+ */
 public class BattleLogger implements Logger{
     private static Text flow;
     private static BattleLogger bl = new BattleLogger();

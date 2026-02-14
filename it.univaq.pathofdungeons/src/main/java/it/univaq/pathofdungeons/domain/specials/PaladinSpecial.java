@@ -14,7 +14,7 @@ public class PaladinSpecial extends SpecialAttack{
     private static final String PALADIN_SPECIAL = "Protect";
 
     public PaladinSpecial(){
-        super(TargetTypes.ALL_BUT_SELF, PALADIN_SPECIAL, 0);
+        super(TargetTypes.ALLY, PALADIN_SPECIAL, 0);
     }
 
     @Override

@@ -11,6 +11,9 @@ import it.univaq.pathofdungeons.game.BattleService;
 import it.univaq.pathofdungeons.game.impl.BattleServiceImpl;
 import it.univaq.pathofdungeons.utils.FileLogger;
 
+/**
+ * Class that represents a battle, including enemies, players and battleService
+ */
 public class Battle {
     private LinkedList<Player> players;
     private LinkedList<Enemy> enemies;

@@ -143,10 +143,12 @@ public class GameViewController implements DataInitializable<Game>{
 
     @Override
     public void postInitialize(){
+        System.out.println("\nPost initialize\n");
         //Focus the root element so key bindings work, this seems to break sometimes though, unsure why
         root.requestFocus();
         this.updateStatus();
         this.roomInfoLabel.setText(this.game.getDungeon().getCurrentRoom().getInfo());
+        System.out.println("\n" + this.game.getDungeon().getCurrentRoom().getRoomType() + "\n");
         if(this.game.getDungeon().getCurrentRoom().getRoomType().equals(RoomTypes.BOSS)){
             //We've just returned to the game view while currently in a boss room, meaning players have won the battle
             try{

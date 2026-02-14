@@ -1,0 +1,16 @@
+it.univaq.pathofdungeons
+it.univaq.pathofdungeons.controller
+it.univaq.pathofdungeons.domain
+it.univaq.pathofdungeons.domain.dungeon
+it.univaq.pathofdungeons.domain.dungeon.rooms
+it.univaq.pathofdungeons.domain.effects
+it.univaq.pathofdungeons.domain.entity
+it.univaq.pathofdungeons.domain.entity.enemies
+it.univaq.pathofdungeons.domain.entity.player
+it.univaq.pathofdungeons.domain.items
+it.univaq.pathofdungeons.domain.items.equippable
+it.univaq.pathofdungeons.domain.spells
+it.univaq.pathofdungeons.game
+it.univaq.pathofdungeons.game.impl
+it.univaq.pathofdungeons.test
+it.univaq.pathofdungeons.view

@@ -8,7 +8,11 @@ import java.nio.file.Path;
 import java.text.DateFormat;
 import java.util.Date;
 
+/**
+ * Implementation of {@link Logger} that logs to a file in the current directory 
+ */
 public class FileLogger implements Logger{
+    //Setup for file logging, creates the logs folder and the file for the current session
     {
         Path root = Path.of(".").toAbsolutePath().normalize();
         try{
